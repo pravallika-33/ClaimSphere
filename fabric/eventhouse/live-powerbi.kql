@@ -1,0 +1,114 @@
+// ClaimSphere Live — the functions behind the Power BI "ClaimSphere Live" page (stage 10e).
+//
+// The Power BI model "ClaimSphere Live Model" reads each function below as a DirectQuery table, so every page refresh
+// asks eh_live again. The functions do the time and "latest status" work here, in New Jersey time, so Power BI only
+// counts and adds up. They build on LiveEvents() and NewJerseyTodayStart() from live-dashboard.kql (run those first).
+//
+// Run once in the eh_live database's query window: each ".create-or-alter function" command on its own.
+//
+// The tables join on segmentKey ("Personal Auto|NJ"): one row per product and state in PbiSegments, which is where the
+// page's Family, Product and State filters live, so every visual follows them.
+
+
+// Every event once, with New Jersey time and the flags the page counts by.
+.create-or-alter function with (folder = "ClaimSphere Live (Power BI)", docstring = "Live events with New Jersey time and today/yesterday/last-hour flags")
+PbiEvents() {
+    let tz = "America/New_York";
+    let todayStart = NewJerseyTodayStart();
+    let sinceMidnight = now() - todayStart;
+    LiveEvents()
+    | extend occurredNJ = datetime_utc_to_local(occurredAt, tz)
+    | extend segmentKey = strcat(product, "|", state),
+             isToday = occurredAt >= todayStart,
+             isYesterdayToNow = occurredAt >= todayStart - 1d and occurredAt < todayStart - 1d + sinceMidnight,
+             inLastHour = occurredAt > ago(1h),
+             hourLabel = strcat(format_datetime(occurredNJ, "HH"), ":00"),
+             slot5NJ = bin(occurredNJ, 5m),
+             timeLabel = format_datetime(occurredNJ, "HH:mm:ss"),
+             eventLabel = case(eventType == "claim_reported", "Claim reported",
+                               eventType == "claim_status_changed", "Status changed",
+                               eventType == "reserve_changed", "Reserve changed",
+                               eventType == "payment_made", "Payment made",
+                               eventType == "recovery_made", "Recovery",
+                               eventType == "policy_issued", "Policy issued",
+                               eventType == "policy_cancelled", "Policy cancelled",
+                               eventType == "term_renewed", "Term renewed",
+                               eventType),
+             number = iff(isnotempty(claimNumber), claimNumber, policyNumber)
+}
+
+// One row per product and state seen in the stream: the page's filters.
+.create-or-alter function with (folder = "ClaimSphere Live (Power BI)", docstring = "Product and state combinations, for the filters")
+PbiSegments() {
+    LiveEvents()
+    | where isnotempty(product) and isnotempty(state)
+    | distinct family, product, state
+    | extend segmentKey = strcat(product, "|", state)
+}
+
+// Each claim the stream has seen, with its latest status: "Open claims now".
+.create-or-alter function with (folder = "ClaimSphere Live (Power BI)", docstring = "Latest status of each claim seen by the stream")
+PbiClaims() {
+    LiveEvents()
+    | where isnotempty(claimNumber) and isnotempty(status)
+    | summarize arg_max(occurredAt, status, product, state) by claimNumber
+    | extend segmentKey = strcat(product, "|", state), isOpen = status !in ("Closed", "Denied")
+    | project claimNumber, status, isOpen, segmentKey
+}
+
+// Open claims at the end of each hour today, per product and state: "Open claims through the day".
+.create-or-alter function with (folder = "ClaimSphere Live (Power BI)", docstring = "Open claims at each hour today")
+PbiOpenByHour() {
+    let tz = "America/New_York";
+    let today = NewJerseyTodayStart();
+    let statuses = LiveEvents()
+        | where isnotempty(claimNumber) and isnotempty(status) and occurredAt < now()
+        | project claimNumber, occurredAt, status, segmentKey = strcat(product, "|", state);
+    range HourEnd from today + 1h to now() + 1h step 1h
+    | extend HourEnd = iff(HourEnd > now(), now(), HourEnd), joinKey = 1
+    | join kind=inner (statuses | extend joinKey = 1) on joinKey
+    | where occurredAt <= HourEnd
+    | summarize arg_max(occurredAt, status, segmentKey) by HourEnd, claimNumber
+    | summarize openClaims = countif(status !in ("Closed", "Denied")) by HourEnd, segmentKey
+    | extend hourNJ = datetime_utc_to_local(HourEnd, tz)
+    | project hourNJ, segmentKey, openClaims
+}
+
+// Money paid so far today at each 5 minutes, per product and state: "Paid today · running total". Each product and
+// state has a row at every 5 minutes, so adding up the chosen ones gives the right total for any filter.
+.create-or-alter function with (folder = "ClaimSphere Live (Power BI)", docstring = "Running total paid today, every 5 minutes")
+PbiPaidRunningToday() {
+    let tz = "America/New_York";
+    let today = NewJerseyTodayStart();
+    let segments = PbiSegments() | project segmentKey;
+    let paid = LiveEvents()
+        | where eventType == "payment_made" and occurredAt >= today
+        | summarize paid = sum(amount) by segmentKey = strcat(product, "|", state), slot = bin(occurredAt, 5m);
+    range slot from bin(today, 5m) to now() step 5m
+    | extend joinKey = 1
+    | join kind=inner (segments | extend joinKey = 1) on joinKey
+    | join kind=leftouter paid on segmentKey, slot
+    | extend paid = iff(isnull(paid), 0.0, todouble(paid))
+    | order by segmentKey asc, slot asc
+    | extend paidToDate = row_cumsum(paid, segmentKey != prev(segmentKey))
+    | project slotNJ = datetime_utc_to_local(slot, tz), segmentKey, paidToDate
+}
+
+// One row: is the stream running, when the page last asked, and the "usual pace" divisor.
+.create-or-alter function with (folder = "ClaimSphere Live (Power BI)", docstring = "Stream health and clock for the page header")
+PbiStream() {
+    let tz = "America/New_York";
+    let today = NewJerseyTodayStart();
+    claim_events
+    | summarize lastEvent = max(ingestion_time())
+    | extend secondsAgo = datetime_diff("second", now(), lastEvent)
+    | extend isRunning = isnotnull(lastEvent) and secondsAgo < 300
+    | extend lastNJ = datetime_utc_to_local(lastEvent, tz)
+    | extend streamText = case(isRunning, strcat("Stream running · last event at ", format_datetime(lastNJ, "HH:mm:ss")),
+                               isnull(lastEvent), "No events yet: check the app is running",
+                               strcat("No events since ", format_datetime(lastNJ, "MM/dd HH:mm"), ": check the app is running")),
+             updatedText = strcat("Updated ", format_datetime(datetime_utc_to_local(now(), tz), "HH:mm:ss")),
+             dateText = format_datetime(datetime_utc_to_local(now(), tz), "MM/dd/yyyy"),
+             slotsSince8 = max_of(1.0, (now() - (today + 8h)) / 5m)
+    | project streamText, isRunning, secondsAgo, updatedText, dateText, slotsSince8
+}

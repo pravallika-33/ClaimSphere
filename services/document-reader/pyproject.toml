@@ -1,0 +1,17 @@
+[project]
+name = "claimsphere-document-reader"
+version = "0.1.0"
+description = "Reads ClaimSphere claim documents and returns what they say; never decides anything."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+# Errors, pyflakes, import order, modern syntax, common bugs.
+select = ["E", "F", "I", "UP", "B"]

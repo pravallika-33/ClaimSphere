@@ -1,0 +1,31 @@
+.customer-hub-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.customer-hub-body {
+  display: flex;
+  align-items: stretch;
+  flex: 1;
+}
+
+/* One frame for every customer hub page: full width, shared padding, the customer
+   gradient. Pages don't set their own width, padding or background. */
+.customer-hub-content {
+  flex: 1;
+  min-width: 0;
+  padding: var(--page-padding);
+  background: var(--page-bg-customer);
+}
+
+@media (max-width: 720px) {
+  .customer-hub-body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .customer-hub-content {
+    padding: var(--page-padding-mobile);
+  }
+}

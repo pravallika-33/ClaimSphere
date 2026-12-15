@@ -1,0 +1,53 @@
+{
+  "file": "sample-documents/CL13/attached/civic-repair-estimate.pdf",
+  "readableText": true,
+  "layout": {
+    "shopName": "Northgate Collision Center",
+    "estimateNumber": "E-31060",
+    "estimateDate": "2026-09-17",
+    "customerName": "Elena Garcia",
+    "claimNumber": "CL13",
+    "policyNumber": "PA04",
+    "vin": "2HGCS23C4PH000005",
+    "plate": "NJ-CV2305",
+    "vehicleYear": 2023,
+    "vehicleMake": "Honda",
+    "vehicleModel": "Civic",
+    "dateOfLoss": "2026-09-16",
+    "typeOfLoss": "Collision - fixed object",
+    "pointOfImpact": "Front",
+    "total": 24200.00,
+    "lines": [
+      {
+        "description": "Frame straightening and structural repair",
+        "category": "Other",
+        "amount": 14500.00
+      },
+      {
+        "description": "Airbag and SRS module replacement",
+        "category": "Other",
+        "amount": 3800.00
+      },
+      {
+        "description": "Front body panels",
+        "category": "BodyExterior",
+        "amount": 2400.00
+      },
+      {
+        "description": "Headlamp assemblies, both",
+        "category": "Lighting",
+        "amount": 1100.00
+      },
+      {
+        "description": "ADAS calibration",
+        "category": "CalibrationElectronics",
+        "amount": 950.00
+      },
+      {
+        "description": "Refinish front end",
+        "category": "PaintRefinish",
+        "amount": 1450.00
+      }
+    ]
+  }
+}

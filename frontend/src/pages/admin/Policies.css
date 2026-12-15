@@ -1,0 +1,382 @@
+/* Admin Policies list and New policy form, on the adjusters' frame. */
+.ap-nowrap {
+  white-space: nowrap;
+}
+
+.ap-car {
+  display: block;
+}
+
+.cs-table tbody tr.ap-new td {
+  background: rgba(223, 241, 229, 0.9);
+}
+
+.ap-issued {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: #dff1e5;
+  color: #2f4a3a;
+}
+
+.ap-issued-num {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #2f7a4a;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.ap-issued span:last-child {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.ap-form {
+  max-width: 920px;
+}
+
+.ap-form label {
+  margin-bottom: 0;
+}
+
+.ap-lead {
+  margin: -4px 0 12px;
+}
+
+.ap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.ap-covs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ap-cov {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.ap-off .ap-cov-amounts {
+  opacity: 0.4;
+}
+
+.ap-check {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px !important;
+  color: #2a2438 !important;
+  align-self: center;
+}
+
+.ap-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: #6b4fa0;
+}
+
+.ap-cov-amounts {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ap-amount {
+  font-size: 0.8rem;
+}
+
+.ap-amount input {
+  width: 120px;
+}
+
+.ap-cars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ap-car-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.ap-car-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ap-decoded,
+.ap-warn {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+.ap-decoded {
+  background: #ece5fa;
+  color: #5a3f8f;
+}
+
+.ap-warn {
+  background: #f6d3d0;
+  color: #8f2b26;
+}
+
+.ap-add {
+  margin-top: 12px;
+}
+
+.ap-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* LOB Phase 4a: product choice, home details, review summary. */
+.ap-products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.ap-product {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 190px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(107, 79, 160, 0.25);
+  background: rgba(255, 255, 255, 0.7);
+  /* The app's global button style is white text on purple; these choices are dark text on white. */
+  color: #2a2438;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.ap-product b {
+  font-size: 0.95rem;
+  color: #2a2438;
+}
+.ap-product span {
+  font-size: 12px;
+  color: #4b4458;
+}
+.ap-product[aria-pressed='true'] {
+  border-color: #6b4fa0;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(107, 79, 160, 0.15);
+}
+.ap-wide {
+  grid-column: span 2;
+}
+.ap-gap {
+  margin-top: 12px;
+}
+.ap-cov-desc {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #4b4458;
+}
+.ap-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px 20px;
+}
+.ap-summary span {
+  display: block;
+  font-size: 11.5px;
+  color: #544d62;
+}
+.ap-summary b {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 720px) {
+  .ap-wide {
+    grid-column: auto;
+  }
+}
+.ap-sep {
+  width: 1px;
+  height: 22px;
+  margin: 0 4px;
+  background: rgba(42, 36, 56, 0.2);
+}
+.ap-badge-auto {
+  background: #ece5fa;
+  color: #5a3f8f;
+}
+.ap-badge-home {
+  background: #e6f0ea;
+  color: #2f5f45;
+}
+
+/* Stage 5: Liability and Workers' Comp products; rows open the policy page */
+.ap-badge-liability {
+  background: #fde9e0;
+  color: #8a3b1c;
+}
+
+.ap-badge-wc {
+  background: #e3f0f7;
+  color: #1f5a78;
+}
+
+.ap-row {
+  cursor: pointer;
+}
+
+.ap-row:hover td {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* Stage 6: term length (6 or 12 months), laid out like a label in the form grid. */
+.ap-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+.ap-seg {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+}
+.ap-seg button {
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: transparent;
+  color: #6b4fa0;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ap-seg button[aria-pressed='true'] {
+  background: #6b4fa0;
+  color: #fff;
+}
+.ap-state-from-home {
+  color: #202124;
+  font-size: 1rem;
+}
+
+/* Stage 6: notes about an existing customer or a car ClaimSphere already knows. */
+.ap-note {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.ap-note-info {
+  background: #e7eff8;
+  color: #1f4a66;
+}
+.ap-note-ok {
+  background: #e3f3e8;
+  color: #22603a;
+}
+
+/* Stage 8d: sortable headings, the product and rows-per-page dropdowns, and the pager (mockup of 28 Oct). */
+.ap-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.ap-arrow {
+  font-size: 10px;
+  opacity: 0.45;
+}
+.ap-sort-on .ap-arrow {
+  opacity: 1;
+}
+.ap-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #4b4458;
+}
+.ap-select {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #5a3f8f;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ap-busy {
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+.ap-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  font-size: 13px;
+}
+.ap-count {
+  color: #4b4458;
+}
+.ap-pages {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.ap-pg {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  color: #5a3f8f;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.ap-pg-on {
+  background: #6b4fa0;
+  color: #fff;
+}
+.ap-dots {
+  padding: 0 4px;
+  color: #4b4458;
+}

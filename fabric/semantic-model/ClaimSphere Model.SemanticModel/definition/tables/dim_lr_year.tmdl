@@ -1,0 +1,13 @@
+/// Loss run: the years in its tables and charts. Measures read it as a policy year or a loss year.
+table dim_lr_year
+
+	column year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year
+
+	partition dim_lr_year = entity
+		mode: directLake
+		source
+			entityName: dim_lr_year
+			expressionSource: 'DirectLake - lh_gold'

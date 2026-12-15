@@ -1,0 +1,96 @@
+{
+  "sources": [
+    {
+      "name": "claimsphere-app",
+      "type": "CustomEndpoint",
+      "properties": {}
+    }
+  ],
+  "destinations": [
+    {
+      "name": "live_events",
+      "type": "Eventhouse",
+      "properties": {
+        "dataIngestionMode": "ProcessedIngestion",
+        "workspaceId": "2c1eb165-765a-4ce4-a86b-03e41e9aa014",
+        "itemId": "9cefcaa2-48a4-40e4-b286-67f632c4515f",
+        "databaseName": "eh_live",
+        "tableName": "claim_events",
+        "inputSerialization": {
+          "type": "Json",
+          "properties": {
+            "encoding": "UTF8"
+          }
+        }
+      },
+      "inputNodes": [
+        {
+          "name": "es_live-stream"
+        }
+      ],
+      "inputSchemas": [
+        {
+          "name": "es_live-stream",
+          "schema": {
+            "columns": [
+              {
+                "name": "eventType",
+                "type": "Nvarchar(max)"
+              },
+              {
+                "name": "occurredAt",
+                "type": "DateTime"
+              },
+              {
+                "name": "claimNumber",
+                "type": "Nvarchar(max)"
+              },
+              {
+                "name": "policyNumber",
+                "type": "Nvarchar(max)"
+              },
+              {
+                "name": "product",
+                "type": "Nvarchar(max)"
+              },
+              {
+                "name": "family",
+                "type": "Nvarchar(max)"
+              },
+              {
+                "name": "state",
+                "type": "Nvarchar(max)"
+              },
+              {
+                "name": "status",
+                "type": "Nvarchar(max)"
+              },
+              {
+                "name": "amount",
+                "type": "Float"
+              },
+              {
+                "name": "moneyType",
+                "type": "Nvarchar(max)"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "name": "es_live-stream",
+      "type": "DefaultStream",
+      "properties": {},
+      "inputNodes": [
+        {
+          "name": "claimsphere-app"
+        }
+      ]
+    }
+  ],
+  "operators": [],
+  "compatibilityLevel": "1.0"
+}

@@ -1,0 +1,55 @@
+.employees-table-card {
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+
+.employees-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+
+.capacity-input {
+  width: 70px;
+}
+
+.inline-checkbox {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.inline-checkbox input {
+  width: auto;
+}
+
+.employee-row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.add-employee-form {
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+}
+
+.add-employee-card .cs-label {
+  margin-bottom: 14px;
+}
+
+.add-employee-form .ae-submit {
+  align-self: flex-start;
+}
+
+/* Which kinds of claim an adjuster handles (LOB Phase 4b) */
+.employee-specialties {
+  display: flex;
+  gap: 12px;
+}
+
+.employee-specialties .inline-checkbox {
+  margin: 0;
+  color: var(--color-text);
+}

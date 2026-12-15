@@ -1,0 +1,136 @@
+.customer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #dba3d1 0%, #9b8bc4 100%);
+  padding: 14px 24px;
+}
+
+.customer-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+}
+
+.customer-header-logo {
+  color: #fff;
+}
+
+.customer-header-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.customer-header-tagline {
+  margin: 0;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.customer-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.customer-header-greeting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.customer-header-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.customer-header-avatar:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+
+
+.customer-header-signout {
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.customer-header-signout:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Messages bell with the unread count. */
+.customer-header-bell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.customer-header-bell:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.32);
+}
+
+.customer-header-count {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #c0453f;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* Phone: logo and name, then the bell, profile and Sign Out, all on one line. */
+@media (max-width: 720px) {
+  .customer-header {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .customer-header-tagline,
+  .customer-header-hello {
+    display: none;
+  }
+
+  .customer-header-actions {
+    gap: 10px;
+  }
+
+  .customer-header-signout {
+    white-space: nowrap;
+    padding: 6px 12px;
+  }
+}

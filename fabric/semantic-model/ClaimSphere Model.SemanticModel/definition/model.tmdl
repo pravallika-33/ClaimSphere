@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+
+ref table dim_date
+ref table dim_product
+ref table dim_state
+ref table dim_customer
+ref table dim_policy
+ref table dim_adjuster
+ref table dim_valuation_date
+ref table fact_term
+ref table fact_claim
+ref table fact_money
+ref table fact_claim_status_change
+ref table fact_open_claims_monthly
+ref table fact_customer_monthly
+ref table etl_refresh
+ref table dim_claim_band
+ref table dim_claim
+ref table dim_lr_basis
+ref table dim_lr_years
+ref table dim_lr_status
+ref table dim_lr_size
+ref table dim_lr_show
+ref table dim_lr_year
+ref table dim_lr_month
+ref table Comparison

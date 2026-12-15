@@ -1,0 +1,254 @@
+/// Every live event once, with New Jersey time and today / yesterday / last-hour flags. Read live from eh_live on every refresh.
+table Events
+
+	/// Change detection: the page refreshes when this number changes
+	measure 'Events received' = COUNTROWS ( Events )
+		formatString: #,0
+		displayFolder: Header
+
+	/// Claims reported since midnight (New Jersey)
+	measure 'Reported today' = CALCULATE ( COUNTROWS ( Events ), Events[eventType] = "claim_reported", Events[isToday] = TRUE () ) + 0
+		formatString: #,0
+		displayFolder: 1 Coming in
+
+	/// Claims reported yesterday up to the same time
+	measure 'Reported yesterday so far' = CALCULATE ( COUNTROWS ( Events ), Events[eventType] = "claim_reported", Events[isYesterdayToNow] = TRUE () ) + 0
+		formatString: #,0
+		displayFolder: Comparisons
+
+	/// The change against yesterday up to the same time
+	measure 'Reported vs yesterday' =
+			VAR now_ = [Reported today]
+			VAR then_ = [Reported yesterday so far]
+			VAR change = now_ - then_
+			RETURN
+			    IF ( change = 0, "Same as yesterday",
+			        IF ( change > 0, "▲ ", "▼ " ) & FORMAT ( ABS ( change ), "#,0" ) & " vs yesterday" )
+		displayFolder: Comparisons
+
+	/// Claims reported in the last 60 minutes
+	measure 'Reported last hour' = CALCULATE ( COUNTROWS ( Events ), Events[eventType] = "claim_reported", Events[inLastHour] = TRUE () ) + 0
+		formatString: #,0
+		displayFolder: 1 Coming in
+
+	/// Caption under the card
+	measure 'Reported last hour note' = "Claims reported"
+		displayFolder: 1 Coming in
+
+	/// Claims approved or denied since midnight
+	measure 'Decided today' = CALCULATE ( COUNTROWS ( Events ), Events[eventType] = "claim_status_changed", Events[status] IN { "Approved", "Denied" }, Events[isToday] = TRUE () ) + 0
+		formatString: #,0
+		displayFolder: 2 Being decided
+
+	measure 'Decided yesterday so far' = CALCULATE ( COUNTROWS ( Events ), Events[eventType] = "claim_status_changed", Events[status] IN { "Approved", "Denied" }, Events[isYesterdayToNow] = TRUE () ) + 0
+		formatString: #,0
+		displayFolder: Comparisons
+
+	/// The change against yesterday up to the same time
+	measure 'Decided vs yesterday' =
+			VAR now_ = [Decided today]
+			VAR then_ = [Decided yesterday so far]
+			VAR change = now_ - then_
+			RETURN
+			    IF ( change = 0, "Same as yesterday",
+			        IF ( change > 0, "▲ ", "▼ " ) & FORMAT ( ABS ( change ), "#,0" ) & " vs yesterday" )
+		displayFolder: Comparisons
+
+	measure 'Approved today' = CALCULATE ( COUNTROWS ( Events ), Events[eventType] = "claim_status_changed", Events[status] = "Approved", Events[isToday] = TRUE () ) + 0
+		formatString: #,0
+		displayFolder: 2 Being decided
+
+	/// Share of today's decisions that were approvals
+	measure 'Approved share' = DIVIDE ( [Approved today], [Decided today] )
+		formatString: 0%
+		displayFolder: 2 Being decided
+
+	measure 'Approved share note' = IF ( [Decided today] = 0, "No decisions yet today", FORMAT ( [Approved share], "0%" ) & " approved" )
+		displayFolder: 2 Being decided
+
+	measure 'Closed or denied today' = CALCULATE ( COUNTROWS ( Events ), Events[eventType] = "claim_status_changed", Events[status] IN { "Closed", "Denied" }, Events[isToday] = TRUE () ) + 0
+		formatString: #,0
+		displayFolder: 2 Being decided
+
+	/// Claims added and finished today
+	measure 'Open today note' = "+" & FORMAT ( [Reported today], "#,0" ) & " · −" & FORMAT ( [Closed or denied today], "#,0" ) & " today"
+		displayFolder: 2 Being decided
+
+	/// Payments since midnight
+	measure 'Paid today' = CALCULATE ( SUM ( Events[amount] ), Events[eventType] = "payment_made", Events[isToday] = TRUE () ) + 0
+		formatString: $#,0
+		displayFolder: 3 Money out
+
+	measure 'Paid yesterday so far' = CALCULATE ( SUM ( Events[amount] ), Events[eventType] = "payment_made", Events[isYesterdayToNow] = TRUE () ) + 0
+		formatString: $#,0
+		displayFolder: Comparisons
+
+	/// The change against yesterday up to the same time
+	measure 'Paid vs yesterday' =
+			VAR now_ = [Paid today]
+			VAR then_ = [Paid yesterday so far]
+			VAR change = now_ - then_
+			RETURN
+			    IF ( change = 0, "Same as yesterday",
+			        IF ( change > 0, "▲ ", "▼ " ) & FORMAT ( ABS ( change ), "$#,0" ) & " vs yesterday" )
+		displayFolder: Comparisons
+
+	/// Claims closed since midnight
+	measure 'Closed today' = CALCULATE ( COUNTROWS ( Events ), Events[eventType] = "claim_status_changed", Events[status] = "Closed", Events[isToday] = TRUE () ) + 0
+		formatString: #,0
+		displayFolder: 3 Money out
+
+	measure 'Closed yesterday so far' = CALCULATE ( COUNTROWS ( Events ), Events[eventType] = "claim_status_changed", Events[status] = "Closed", Events[isYesterdayToNow] = TRUE () ) + 0
+		formatString: #,0
+		displayFolder: Comparisons
+
+	/// The change against yesterday up to the same time
+	measure 'Closed vs yesterday' =
+			VAR now_ = [Closed today]
+			VAR then_ = [Closed yesterday so far]
+			VAR change = now_ - then_
+			RETURN
+			    IF ( change = 0, "Same as yesterday",
+			        IF ( change > 0, "▲ ", "▼ " ) & FORMAT ( ABS ( change ), "#,0" ) & " vs yesterday" )
+		displayFolder: Comparisons
+
+	/// Payments in the last 60 minutes
+	measure 'Paid last hour' = CALCULATE ( SUM ( Events[amount] ), Events[eventType] = "payment_made", Events[inLastHour] = TRUE () ) + 0
+		formatString: $#,0
+		displayFolder: 3 Money out
+
+	measure 'Payments last hour note' = FORMAT ( CALCULATE ( COUNTROWS ( Events ), Events[eventType] = "payment_made", Events[inLastHour] = TRUE () ) + 0, "#,0" ) & " payments"
+		displayFolder: 3 Money out
+
+	/// Today's average paid per 5 minutes since 8 am
+	measure 'Usual pace' = DIVIDE ( [Paid today], MAX ( Stream[slotsSince8] ) )
+		formatString: $#,0
+		displayFolder: 3 Money out
+
+	/// Chart: claims reported today
+	measure 'Claims reported' = CALCULATE ( COUNTROWS ( Events ), Events[eventType] = "claim_reported", Events[isToday] = TRUE () )
+		formatString: #,0
+		displayFolder: Charts
+
+	/// Chart: approvals and denials today
+	measure 'Decisions' = CALCULATE ( COUNTROWS ( Events ), Events[eventType] = "claim_status_changed", Events[status] IN { "Approved", "Denied" }, Events[isToday] = TRUE () )
+		formatString: #,0
+		displayFolder: Charts
+
+	/// Chart: paid in each 5 minutes of the last hour
+	measure 'Paid per 5 minutes' = CALCULATE ( SUM ( Events[amount] ), Events[eventType] = "payment_made", Events[inLastHour] = TRUE () )
+		formatString: $#,0
+		displayFolder: Charts
+
+	/// Chart: the usual pace beside each 5 minutes paid
+	measure 'Usual pace line' = IF ( NOT ISBLANK ( [Paid per 5 minutes] ), [Usual pace] )
+		formatString: $#,0
+		displayFolder: Charts
+
+	column eventType
+		dataType: string
+		sourceColumn: eventType
+		summarizeBy: none
+
+	column occurredAt
+		dataType: dateTime
+		sourceColumn: occurredAt
+		summarizeBy: none
+
+	column claimNumber
+		dataType: string
+		sourceColumn: claimNumber
+		summarizeBy: none
+
+	column policyNumber
+		dataType: string
+		sourceColumn: policyNumber
+		summarizeBy: none
+
+	column product
+		dataType: string
+		sourceColumn: product
+		summarizeBy: none
+
+	column family
+		dataType: string
+		sourceColumn: family
+		summarizeBy: none
+
+	column state
+		dataType: string
+		sourceColumn: state
+		summarizeBy: none
+
+	column status
+		dataType: string
+		sourceColumn: status
+		summarizeBy: none
+
+	column amount
+		dataType: double
+		sourceColumn: amount
+		summarizeBy: none
+
+	column moneyType
+		dataType: string
+		sourceColumn: moneyType
+		summarizeBy: none
+
+	column occurredNJ
+		dataType: dateTime
+		sourceColumn: occurredNJ
+		summarizeBy: none
+
+	column segmentKey
+		dataType: string
+		sourceColumn: segmentKey
+		summarizeBy: none
+
+	column isToday
+		dataType: boolean
+		sourceColumn: isToday
+		summarizeBy: none
+
+	column isYesterdayToNow
+		dataType: boolean
+		sourceColumn: isYesterdayToNow
+		summarizeBy: none
+
+	column inLastHour
+		dataType: boolean
+		sourceColumn: inLastHour
+		summarizeBy: none
+
+	column hourLabel
+		dataType: string
+		sourceColumn: hourLabel
+		summarizeBy: none
+
+	column slot5NJ
+		dataType: dateTime
+		sourceColumn: slot5NJ
+		summarizeBy: none
+
+	column timeLabel
+		dataType: string
+		sourceColumn: timeLabel
+		summarizeBy: none
+
+	column eventLabel
+		dataType: string
+		sourceColumn: eventLabel
+		summarizeBy: none
+
+	column number
+		dataType: string
+		sourceColumn: number
+		summarizeBy: none
+
+	partition Events = m
+		mode: directQuery
+		source =
+				let
+				    Source = AzureDataExplorer.Contents("https://trd-e3r2xvjmme2291stgg.z3.kusto.fabric.microsoft.com", "eh_live", "PbiEvents()", [MaxRows=null, MaxSize=null, NoTruncate=null, AdditionalSetStatements=null])
+				in
+				    Source

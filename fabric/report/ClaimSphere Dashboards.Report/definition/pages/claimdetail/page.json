@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "claimdetail",
+  "displayName": "Claim detail",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "type": "Drillthrough",
+  "pageBinding": {
+    "name": "claimdetail_binding",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "claim",
+        "boundFilter": "dt_claim",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_claim"
+              }
+            },
+            "Property": "claim_number"
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "dt_claim",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_claim"
+              }
+            },
+            "Property": "claim_number"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  }
+}

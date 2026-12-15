@@ -1,0 +1,91 @@
+/// Policies with their product, state, status and cancellation.
+table dim_policy
+
+	column policy_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: policy_id
+
+	column policy_number
+		dataType: string
+		summarizeBy: none
+		sourceColumn: policy_number
+
+	column product_code
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_code
+
+	column product
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: product
+
+	column family
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: family
+
+	column state
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: state
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	column cancelled_on
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: cancelled_on
+
+	column end_reason
+		dataType: string
+		summarizeBy: none
+		sourceColumn: end_reason
+
+	column customer_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column business_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: business_name
+
+	column industry
+		dataType: string
+		summarizeBy: none
+		sourceColumn: industry
+
+	column home_city
+		dataType: string
+		summarizeBy: none
+		sourceColumn: home_city
+
+	column home_zip
+		dataType: string
+		summarizeBy: none
+		sourceColumn: home_zip
+
+	column first_term_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: first_term_start
+
+	partition dim_policy = entity
+		mode: directLake
+		source
+			entityName: dim_policy
+			expressionSource: 'DirectLake - lh_gold'

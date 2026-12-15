@@ -1,0 +1,35 @@
+/// Each claim the stream has seen, with its latest status. Read live from eh_live on every refresh.
+table Claims
+
+	/// Claims the stream has seen whose latest status isn't Closed or Denied
+	measure 'Open now' = CALCULATE ( COUNTROWS ( Claims ), Claims[isOpen] = TRUE () ) + 0
+		formatString: #,0
+		displayFolder: 2 Being decided
+
+	column claimNumber
+		dataType: string
+		sourceColumn: claimNumber
+		summarizeBy: none
+
+	column status
+		dataType: string
+		sourceColumn: status
+		summarizeBy: none
+
+	column isOpen
+		dataType: boolean
+		sourceColumn: isOpen
+		summarizeBy: none
+
+	column segmentKey
+		dataType: string
+		sourceColumn: segmentKey
+		summarizeBy: none
+
+	partition Claims = m
+		mode: directQuery
+		source =
+				let
+				    Source = AzureDataExplorer.Contents("https://trd-e3r2xvjmme2291stgg.z3.kusto.fabric.microsoft.com", "eh_live", "PbiClaims()", [MaxRows=null, MaxSize=null, NoTruncate=null, AdditionalSetStatements=null])
+				in
+				    Source

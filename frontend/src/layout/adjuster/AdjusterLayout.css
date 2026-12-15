@@ -1,0 +1,33 @@
+.adjuster-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.adjuster-layout-body {
+  display: flex;
+  align-items: stretch;
+  flex: 1;
+}
+
+/* One frame for every adjuster page: full width, shared padding, the adjuster gradient.
+   Pages don't set their own width, padding or background. */
+.adjuster-layout-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--page-padding);
+  background: var(--page-bg-adjuster);
+}
+
+@media (max-width: 720px) {
+  .adjuster-layout-body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .adjuster-layout-content {
+    padding: var(--page-padding-mobile);
+  }
+}

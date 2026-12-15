@@ -1,0 +1,96 @@
+/// One row per claim: its number and the words in the Loss run's claim lists, in one table so the lists stay fast.
+table dim_claim
+
+	column claim_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: claim_id
+
+	column claim_number
+		dataType: string
+		summarizeBy: none
+		sourceColumn: claim_number
+
+	column customer
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer
+
+	column policy_number
+		dataType: string
+		summarizeBy: none
+		sourceColumn: policy_number
+
+	column product
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product
+
+	column state_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state_name
+
+	column cause
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cause
+
+	column what_happened
+		dataType: string
+		summarizeBy: none
+		sourceColumn: what_happened
+
+	column claimant_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: claimant_type
+
+	column claimant
+		dataType: string
+		summarizeBy: none
+		sourceColumn: claimant
+
+	column injury
+		dataType: string
+		summarizeBy: none
+		sourceColumn: injury
+
+	column body_part
+		dataType: string
+		summarizeBy: none
+		sourceColumn: body_part
+
+	column adjuster
+		dataType: string
+		summarizeBy: none
+		sourceColumn: adjuster
+
+	column in_suit
+		dataType: string
+		summarizeBy: none
+		sourceColumn: in_suit
+
+	column policy_year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: policy_year
+
+	column date_of_loss
+		dataType: dateTime
+		formatString: m/d/yy
+		summarizeBy: none
+		sourceColumn: date_of_loss
+
+	column reported_on
+		dataType: dateTime
+		formatString: m/d/yy
+		summarizeBy: none
+		sourceColumn: reported_on
+
+	partition dim_claim = entity
+		mode: directLake
+		source
+			entityName: dim_claim
+			expressionSource: 'DirectLake - lh_gold'

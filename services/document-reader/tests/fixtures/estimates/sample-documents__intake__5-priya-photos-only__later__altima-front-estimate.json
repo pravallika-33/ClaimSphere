@@ -1,0 +1,43 @@
+{
+  "file": "sample-documents/intake/5-priya-photos-only/later/altima-front-estimate.pdf",
+  "readableText": true,
+  "layout": {
+    "shopName": "Bayside Auto Body",
+    "estimateNumber": "E-24447",
+    "estimateDate": "2026-10-07",
+    "customerName": "Priya Nair",
+    "claimNumber": null,
+    "policyNumber": "PA02",
+    "vin": "1N4CS23B7PC000002",
+    "plate": "NJ-AL2302",
+    "vehicleYear": 2023,
+    "vehicleMake": "Nissan",
+    "vehicleModel": "Altima",
+    "dateOfLoss": "2026-10-05",
+    "typeOfLoss": "Collision",
+    "pointOfImpact": "Front",
+    "total": 2390.00,
+    "lines": [
+      {
+        "description": "Front bumper cover repair",
+        "category": "BodyExterior",
+        "amount": 880.00
+      },
+      {
+        "description": "Grille replacement",
+        "category": "BodyExterior",
+        "amount": 340.00
+      },
+      {
+        "description": "Headlamp assembly, right",
+        "category": "Lighting",
+        "amount": 610.00
+      },
+      {
+        "description": "Refinish front bumper",
+        "category": "PaintRefinish",
+        "amount": 560.00
+      }
+    ]
+  }
+}

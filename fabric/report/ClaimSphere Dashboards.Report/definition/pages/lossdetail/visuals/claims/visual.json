@@ -1,0 +1,381 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "claims",
+  "position": {
+    "x": 20,
+    "y": 274,
+    "z": 1500,
+    "width": 1560,
+    "height": 610,
+    "tabOrder": 1500
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "claim_number"
+                }
+              },
+              "queryRef": "dim_claim.claim_number",
+              "displayName": "Claim"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "customer"
+                }
+              },
+              "queryRef": "dim_claim.customer",
+              "displayName": "Customer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "policy_number"
+                }
+              },
+              "queryRef": "dim_claim.policy_number",
+              "displayName": "Policy"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "product"
+                }
+              },
+              "queryRef": "dim_claim.product",
+              "displayName": "Product"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "state_name"
+                }
+              },
+              "queryRef": "dim_claim.state_name",
+              "displayName": "State"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "cause"
+                }
+              },
+              "queryRef": "dim_claim.cause",
+              "displayName": "Cause"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "date_of_loss"
+                }
+              },
+              "queryRef": "dim_claim.date_of_loss",
+              "displayName": "Date of loss"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "reported_on"
+                }
+              },
+              "queryRef": "dim_claim.reported_on",
+              "displayName": "Reported"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_money"
+                    }
+                  },
+                  "Property": "Status on the date"
+                }
+              },
+              "queryRef": "fact_money.Status on the date",
+              "displayName": "Status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_money"
+                    }
+                  },
+                  "Property": "Paid indemnity/property (as of)"
+                }
+              },
+              "queryRef": "fact_money.Paid indemnity/property (as of)",
+              "displayName": "Indemnity/property"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_money"
+                    }
+                  },
+                  "Property": "Paid medical (as of)"
+                }
+              },
+              "queryRef": "fact_money.Paid medical (as of)",
+              "displayName": "Medical"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_money"
+                    }
+                  },
+                  "Property": "Paid expense (as of)"
+                }
+              },
+              "queryRef": "fact_money.Paid expense (as of)",
+              "displayName": "Expense"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_money"
+                    }
+                  },
+                  "Property": "Recovered (as of)"
+                }
+              },
+              "queryRef": "fact_money.Recovered (as of)",
+              "displayName": "Recovered"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_money"
+                    }
+                  },
+                  "Property": "Still to pay (as of)"
+                }
+              },
+              "queryRef": "fact_money.Still to pay (as of)",
+              "displayName": "Still to pay"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_money"
+                    }
+                  },
+                  "Property": "Total cost (as of)"
+                }
+              },
+              "queryRef": "fact_money.Total cost (as of)",
+              "displayName": "Total incurred"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_money"
+                    }
+                  },
+                  "Property": "Last activity (as of)"
+                }
+              },
+              "queryRef": "fact_money.Last activity (as of)",
+              "displayName": "Last activity"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_money"
+                  }
+                },
+                "Property": "Total cost (as of)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.0D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Claims · click a heading to sort · ⋯ exports to Excel · right-click a claim to open it'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "in_loss_run",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_money"
+              }
+            },
+            "Property": "Claims (as of)"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "fact_money",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 1,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "t"
+                        }
+                      },
+                      "Property": "Claims (as of)"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "0L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

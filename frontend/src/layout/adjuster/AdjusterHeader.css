@@ -1,0 +1,86 @@
+.adjuster-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(120deg, #6b4fa0 0%, #3f8f5c 100%);
+  padding: 12px 24px;
+}
+
+.adjuster-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+}
+
+.adjuster-header-logo {
+  flex-shrink: 0;
+}
+
+.adjuster-header-title {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.adjuster-header-tagline {
+  display: block;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.adjuster-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.adjuster-header-greeting {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+
+
+.adjuster-header-profile-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.adjuster-header-profile-link:hover {
+  opacity: 0.85;
+}
+
+.adjuster-header-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #6b4fa0;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.adjuster-header-signout {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.adjuster-header-signout:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.24);
+}

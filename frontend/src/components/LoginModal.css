@@ -1,0 +1,164 @@
+.login-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(32, 33, 36, 0.4);
+  backdrop-filter: blur(2px);
+  padding: 16px;
+}
+
+.login-modal {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+}
+
+.login-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  border: none;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.login-modal-close:hover {
+  opacity: 1;
+  color: var(--color-text);
+}
+
+.login-modal h2 {
+  margin-bottom: 20px;
+}
+
+.login-modal-password-row {
+  display: flex;
+  gap: 8px;
+}
+
+.login-modal-password-row input {
+  flex: 1;
+}
+
+.login-modal-show-password {
+  background-color: #ffffff;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.login-modal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.login-modal-remember {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0;
+}
+
+.login-modal-remember input {
+  width: auto;
+}
+
+.login-modal-forgot {
+  font-size: 0.85rem;
+  color: var(--color-primary);
+}
+
+.login-modal button[type='submit'] {
+  width: 100%;
+}
+
+/* Shown after an inactivity / expired-session sign-out. */
+.login-modal-notice {
+  margin: 8px 0 4px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: #fdf8ef;
+  border: 1px solid #f1d9a8;
+  color: #6b3a07;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+/* Create your account (C1): the same window, a little wider. */
+.register-modal {
+  max-width: 460px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+.register-modal h2 {
+  margin-bottom: 6px;
+}
+
+.register-sub {
+  margin: 0 0 16px;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+.register-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.register-error {
+  display: block;
+  margin-top: 4px;
+  color: #c0453f;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.register-hint {
+  margin: -4px 0 16px;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.register-switch {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.register-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: inherit;
+}
+
+@media (max-width: 480px) {
+  .register-row {
+    grid-template-columns: 1fr;
+  }
+}

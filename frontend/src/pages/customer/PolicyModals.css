@@ -1,0 +1,88 @@
+/* Add a policy / add or remove a vehicle (C1, C2): the sign-in window's look. */
+.pm-modal {
+  max-width: 420px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+.pm-wide {
+  max-width: 480px;
+}
+
+.pm-modal h2 {
+  margin-bottom: 6px;
+}
+
+.pm-sub {
+  margin: 0 0 16px;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+.pm-hint {
+  margin: -4px 0 14px;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.pm-modal form > button[type='submit'] + .pm-hint {
+  margin: 12px 0 0;
+}
+
+.pm-decoded {
+  margin: -4px 0 14px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: #f2eefa;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.pm-decoded b {
+  color: var(--color-text);
+}
+
+.pm-three {
+  grid-template-columns: 0.7fr 1fr 1fr;
+}
+
+.pm-checks {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.pm-checks li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 6px;
+}
+
+.pm-checks small {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+}
+
+.pm-yes {
+  color: #2f7a4a;
+  font-weight: 800;
+}
+
+.pm-no {
+  color: #c0453f;
+  font-weight: 800;
+}
+
+.pm-done {
+  width: 100%;
+}
+
+.pm-sample {
+  align-self: flex-start;
+  margin: -6px 0 10px;
+  font-size: 0.85rem;
+}

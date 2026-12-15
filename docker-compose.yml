@@ -1,0 +1,50 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: claimsphere-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "ClaimSphere_Dev123"
+    ports:
+      - "1434:1433"
+    volumes:
+      - claimsphere-sql-data:/var/opt/mssql
+
+  # Test inbox: catches every email ClaimSphere sends (SMTP on 1025) and shows it at
+  # http://localhost:8025. Nothing reaches real inboxes.
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: claimsphere-mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  # Python Document Reader (services/document-reader): reads repair estimates for the C# API when
+  # DocumentReader:Engine is Python. Only on this computer (127.0.0.1). Keys come from your shell,
+  # never from this file:  export READER_SHARED_KEY=... READER_AI_GROQ_TOKEN=...
+  # Without READER_SHARED_KEY it starts but reads nothing, and the API keeps using its C# reader.
+  document-reader:
+    build: ./services/document-reader
+    container_name: claimsphere-document-reader
+    environment:
+      READER_SHARED_KEY: ${READER_SHARED_KEY:-}
+      READER_AI_GROQ_BASE_URL: https://api.groq.com/openai/v1
+      READER_AI_GROQ_TOKEN: ${READER_AI_GROQ_TOKEN:-}
+    ports:
+      - "127.0.0.1:5050:5050"
+
+  # Reverse proxy in front of the backend (dotnet run, :5019) and frontend (npm run dev,
+  # :5173) dev servers — both keep running on the host exactly as before; this just adds
+  # routing in front of them so the app is reachable as one origin at :8080.
+  nginx:
+    image: nginx:alpine
+    container_name: claimsphere-nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  claimsphere-sql-data:

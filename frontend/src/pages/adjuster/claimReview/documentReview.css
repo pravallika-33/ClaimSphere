@@ -1,0 +1,38 @@
+/* A document's ClaimSphere review and AI review (Verification tab), opened under its row. */
+.dr-panel td { background: rgba(255, 255, 255, 0.8) !important; padding: 14px 16px 16px; }
+.dr-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.dr-switch { display: inline-flex; gap: 3px; padding: 3px; background: rgba(107, 79, 160, 0.1); border-radius: 999px; flex-wrap: wrap; }
+.dr-switch button { border: 0; background: none; border-radius: 999px; padding: 5px 13px; font-weight: 800; font-size: 12px; color: #5a3f8f; cursor: pointer; }
+.dr-switch button[aria-selected='true'] { background: #fff; color: #2a2438; box-shadow: 0 1px 3px rgba(42, 36, 56, 0.14); }
+.dr-summary { font-size: 13px; color: #4b4458; margin: 0 0 10px; max-width: 80ch; }
+.dr-summary b { color: #2a2438; }
+.dr-facts { display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; gap: 7px 14px; font-size: 13px; align-items: baseline; }
+.dr-facts .dr-k { color: #6b6478; font-size: 12px; }
+.dr-facts small { display: block; color: #6b6478; font-size: 11.5px; }
+.dr-who { font-size: 11.5px; color: #6b6478; margin: 12px 0 0; }
+.dr-empty { font-size: 13px; color: #4b4458; display: grid; gap: 10px; justify-items: start; }
+.dr-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(42, 36, 56, 0.12); }
+.dr-actions p { margin: 0; }
+.dr-open { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .dr-facts { grid-template-columns: 1fr; gap: 2px; }
+  .dr-facts .dr-k { margin-top: 8px; }
+}
+
+/* The two readings side by side (B1c). */
+.dr-cmp { display: grid; grid-template-columns: 140px minmax(0, 1fr) minmax(0, 1fr) auto; gap: 6px 14px; font-size: 13px; align-items: baseline; }
+.dr-cmp .dr-h { font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #6b4fa0; }
+.dr-cmp .dr-k { color: #6b6478; font-size: 12px; }
+.dr-cmp .dr-diff { color: #8f2b26; font-weight: 800; }
+.dr-ag { font-size: 11px; font-weight: 800; border-radius: 999px; padding: 2px 8px; background: rgba(255, 255, 255, 0.9); justify-self: start; white-space: nowrap; }
+.dr-ag-yes { color: #2f7a4a; }
+.dr-ag-no { color: #c0453f; }
+.dr-ag-one { color: #5c5568; }
+.dr-state { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; }
+.dr-state-auto { color: #2f7a4a; }
+.dr-state-need { color: #8f2b26; }
+.dr-why { display: block; font-size: 12px; color: #6b6478; font-weight: 600; margin-top: 2px; max-width: 46ch; }
+@media (max-width: 720px) {
+  .dr-cmp { grid-template-columns: 1fr 1fr; }
+  .dr-cmp .dr-k { grid-column: 1 / -1; margin-top: 6px; }
+}

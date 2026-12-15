@@ -1,0 +1,707 @@
+{
+  "$schema": "https://pbiadx.powerbi.com/static/d/schema/89/dashboard.json",
+  "id": "31fdea32-9ee2-4934-8e22-c42fdc6136b0",
+  "eTag": "\"3ed4be7bcc9c4742bc43283d22885eb4\"",
+  "title": "ClaimSphere_Live",
+  "schema_version": 89,
+  "flavor": "RTDashboard_Regular",
+  "changeDetection": {
+    "kind": "liveUpdates",
+    "minRefreshRate": "30s",
+    "fallbackRefreshRate": "1m",
+    "minRefreshRate_V2": "30s"
+  },
+  "tiles": [
+    {
+      "id": "6bdea65c-169f-5386-80a8-e4456d9e4fe7",
+      "title": "Stream",
+      "visualType": "card",
+      "pageId": "6c0746f6-a329-4dc5-b0f7-4eb4652c778c",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 24,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "34020556-85de-5059-b100-60fbe6591506"
+      },
+      "visualOptions": {
+        "colorRulesDisabled": true,
+        "colorRules": [],
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "9c5c1747-5933-5f8f-855e-a56dd75842ec",
+      "title": "1 Coming in · Reported today",
+      "visualType": "card",
+      "pageId": "6c0746f6-a329-4dc5-b0f7-4eb4652c778c",
+      "layout": {
+        "x": 0,
+        "y": 3,
+        "width": 4,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "d9c57d5b-b6d9-55c4-bf92-c2ac108fc64d"
+      },
+      "visualOptions": {
+        "colorRulesDisabled": true,
+        "colorRules": [],
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "d1671f3c-bf0d-57be-b17a-2dca55362da6",
+      "title": "1 Coming in · In the last hour",
+      "visualType": "card",
+      "pageId": "6c0746f6-a329-4dc5-b0f7-4eb4652c778c",
+      "layout": {
+        "x": 4,
+        "y": 3,
+        "width": 4,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "71a3898a-e196-5b64-b42b-d0b52141da56"
+      },
+      "visualOptions": {
+        "colorRulesDisabled": true,
+        "colorRules": [],
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "6a5de5a9-3e1b-57fb-8d7f-309f6919779d",
+      "title": "Claims reported per hour",
+      "visualType": "column",
+      "pageId": "6c0746f6-a329-4dc5-b0f7-4eb4652c778c",
+      "layout": {
+        "x": 0,
+        "y": 7,
+        "width": 8,
+        "height": 8
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "8019a6f4-c1a1-5962-ab81-c9fe1a050eb2"
+      },
+      "visualOptions": {
+        "hideLegend": true,
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "3685d0af-cf06-5870-b8a8-e44f64707aaa",
+      "title": "Claims by product (today)",
+      "visualType": "bar",
+      "pageId": "6c0746f6-a329-4dc5-b0f7-4eb4652c778c",
+      "layout": {
+        "x": 0,
+        "y": 15,
+        "width": 8,
+        "height": 9
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "0b57bded-a809-5980-a19f-91881543bc15"
+      },
+      "visualOptions": {
+        "hideLegend": true,
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "0b61a7bb-19e4-5876-9ebd-b729fbd3c23b",
+      "title": "2 Being decided · Decided today",
+      "visualType": "card",
+      "pageId": "6c0746f6-a329-4dc5-b0f7-4eb4652c778c",
+      "layout": {
+        "x": 8,
+        "y": 3,
+        "width": 4,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "39845cae-a5d9-51ff-ac25-46acbf8794d6"
+      },
+      "visualOptions": {
+        "colorRulesDisabled": true,
+        "colorRules": [],
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "fe6cb832-3e71-5b26-b350-69373179d0d9",
+      "title": "2 Being decided · Open claims now",
+      "visualType": "card",
+      "pageId": "6c0746f6-a329-4dc5-b0f7-4eb4652c778c",
+      "layout": {
+        "x": 12,
+        "y": 3,
+        "width": 4,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "e341e18c-77cb-52b3-8575-7479f52ac734"
+      },
+      "visualOptions": {
+        "colorRulesDisabled": true,
+        "colorRules": [],
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "5569f660-22a7-5d00-a60b-2e05207d82d3",
+      "title": "Open claims through the day",
+      "visualType": "area",
+      "pageId": "6c0746f6-a329-4dc5-b0f7-4eb4652c778c",
+      "layout": {
+        "x": 8,
+        "y": 7,
+        "width": 8,
+        "height": 8
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "d1731c8a-33ec-5b7d-ae8a-cc71a56e273c"
+      },
+      "visualOptions": {
+        "hideLegend": true,
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "d563e7f1-55cd-5161-93e2-e76fde4c7f26",
+      "title": "Decisions today",
+      "visualType": "pie",
+      "pageId": "6c0746f6-a329-4dc5-b0f7-4eb4652c778c",
+      "layout": {
+        "x": 8,
+        "y": 15,
+        "width": 8,
+        "height": 9
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "24078d79-fefd-5e3d-bcf2-9c9ac50ce410"
+      },
+      "visualOptions": {
+        "hideLegend": false,
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "b48051cf-3b24-524b-b7ed-fd8b37d8ae72",
+      "title": "3 Money out · Paid today ($)",
+      "visualType": "card",
+      "pageId": "6c0746f6-a329-4dc5-b0f7-4eb4652c778c",
+      "layout": {
+        "x": 16,
+        "y": 3,
+        "width": 4,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "a5565e7f-c2dc-543a-a12e-83dffe4187e2"
+      },
+      "visualOptions": {
+        "colorRulesDisabled": true,
+        "colorRules": [],
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "2e219d72-2951-58bf-b20a-4eacf606cafb",
+      "title": "3 Money out · Closed today",
+      "visualType": "card",
+      "pageId": "6c0746f6-a329-4dc5-b0f7-4eb4652c778c",
+      "layout": {
+        "x": 20,
+        "y": 3,
+        "width": 4,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "f63aba7b-a475-5b4a-9829-292ba0eb30fb"
+      },
+      "visualOptions": {
+        "colorRulesDisabled": true,
+        "colorRules": [],
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "e7beeb81-e523-5185-b112-05ca3644a63c",
+      "title": "Paid today · running total ($)",
+      "visualType": "area",
+      "pageId": "6c0746f6-a329-4dc5-b0f7-4eb4652c778c",
+      "layout": {
+        "x": 16,
+        "y": 7,
+        "width": 8,
+        "height": 8
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "6e4f90e2-da07-541b-a03f-5947cf0e6409"
+      },
+      "visualOptions": {
+        "hideLegend": true,
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "89fea4aa-d987-56d7-af23-baf65bab1003",
+      "title": "Paid in the last hour ($)",
+      "visualType": "card",
+      "pageId": "6c0746f6-a329-4dc5-b0f7-4eb4652c778c",
+      "layout": {
+        "x": 16,
+        "y": 15,
+        "width": 8,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "6322661d-82a1-5cd3-ad6e-a814bd8b0e13"
+      },
+      "visualOptions": {
+        "colorRulesDisabled": true,
+        "colorRules": [],
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "595c974e-207a-5149-bcff-07c663919a4b",
+      "title": "Payments in the last hour · per 5 minutes vs usual pace ($)",
+      "visualType": "column",
+      "pageId": "6c0746f6-a329-4dc5-b0f7-4eb4652c778c",
+      "layout": {
+        "x": 16,
+        "y": 18,
+        "width": 8,
+        "height": 6
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "8edb0c6b-c320-5363-9461-09624e1a9eb8"
+      },
+      "visualOptions": {
+        "hideLegend": false,
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "c1bb8564-fc9b-5c8f-a4b6-c9f279043555",
+      "title": "Latest events · newest first · numbers only, no names",
+      "visualType": "table",
+      "pageId": "6c0746f6-a329-4dc5-b0f7-4eb4652c778c",
+      "layout": {
+        "x": 0,
+        "y": 24,
+        "width": 24,
+        "height": 10
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "f426571b-de20-52fa-8ded-188a2938b172"
+      },
+      "visualOptions": {
+        "table__enableRenderLinks": true,
+        "colorRulesDisabled": true,
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": [],
+        "table__renderLinks": [],
+        "colorRules": []
+      }
+    }
+  ],
+  "baseQueries": [],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "09ef4f97-cf81-44c2-b588-daba20fd2a01",
+      "displayName": "Time range",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    },
+    {
+      "kind": "string",
+      "id": "2468960c-1ef5-496f-b4c0-6d3f6e8c764b",
+      "displayName": "Family",
+      "description": "",
+      "variableName": "_family",
+      "selectionType": "scalar",
+      "includeAllOption": true,
+      "defaultValue": {
+        "kind": "all"
+      },
+      "dataSource": {
+        "kind": "query",
+        "columns": {
+          "value": "family"
+        },
+        "queryRef": {
+          "kind": "query",
+          "queryId": "2a57a36b-d227-4304-b847-ef7da36a47c1"
+        },
+        "autoReset": true
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    },
+    {
+      "kind": "string",
+      "id": "c526b519-4b65-4dbf-92c6-048ca365d5d6",
+      "displayName": "Product",
+      "description": "",
+      "variableName": "_product",
+      "selectionType": "scalar",
+      "includeAllOption": true,
+      "defaultValue": {
+        "kind": "all"
+      },
+      "dataSource": {
+        "kind": "query",
+        "columns": {
+          "value": "product"
+        },
+        "queryRef": {
+          "kind": "query",
+          "queryId": "4b5485c1-29e2-441d-99cd-ae447ff1e8c9"
+        },
+        "autoReset": true
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    },
+    {
+      "kind": "string",
+      "id": "58fd8a27-d1c2-4b45-8ebf-c6bb33e2610c",
+      "displayName": "State",
+      "description": "",
+      "variableName": "_state",
+      "selectionType": "scalar",
+      "includeAllOption": true,
+      "defaultValue": {
+        "kind": "all"
+      },
+      "dataSource": {
+        "kind": "query",
+        "columns": {
+          "value": "state"
+        },
+        "queryRef": {
+          "kind": "query",
+          "queryId": "5fbc17b0-abf5-4e3f-a584-72b1cdef24a7"
+        },
+        "autoReset": true
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "kind": "kusto-trident",
+      "clusterUri": "https://trd-e3r2xvjmme2291stgg.z3.kusto.fabric.microsoft.com",
+      "name": "eh_live",
+      "databaseArtifactId": "9cefcaa2-48a4-40e4-b286-67f632c4515f",
+      "database": "9cefcaa2-48a4-40e4-b286-67f632c4515f",
+      "workspace": "00000000-0000-0000-0000-000000000000",
+      "id": "9f5808f1-2e7e-422f-8e68-386a4995c953"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Live",
+      "id": "6c0746f6-a329-4dc5-b0f7-4eb4652c778c"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "9f5808f1-2e7e-422f-8e68-386a4995c953"
+      },
+      "text": "// Please enter your KQL query (Example):\n// <table name>\n// | where <datetime column> between (['_startTime'] .. ['_endTime']) // Time range filtering\n// | take 100\n\nLiveEvents() | distinct family | where isnotempty(family) | order by family asc",
+      "id": "2a57a36b-d227-4304-b847-ef7da36a47c1",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "9f5808f1-2e7e-422f-8e68-386a4995c953"
+      },
+      "text": "// Please enter your KQL query (Example):\n// <table name>\n// | where <datetime column> between (['_startTime'] .. ['_endTime']) // Time range filtering\n// | where isempty(['_family']) or <column name> == ['_family'] // Single selection filtering\n// | take 100\nLiveEvents() | distinct product | where isnotempty(product) | order by product asc",
+      "id": "4b5485c1-29e2-441d-99cd-ae447ff1e8c9",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "9f5808f1-2e7e-422f-8e68-386a4995c953"
+      },
+      "text": "// Please enter your KQL query (Example):\n// <table name>\n// | where <datetime column> between (['_startTime'] .. ['_endTime']) // Time range filtering\n// | where isempty(['_family']) or <column name> == ['_family'] // Single selection filtering\n// | where isempty(['_Product']) or <column name> == ['_Product'] // Single selection filtering\n// | take 100\nLiveEvents() | distinct state | where isnotempty(state) | order by state asc",
+      "id": "5fbc17b0-abf5-4e3f-a584-72b1cdef24a7",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "9f5808f1-2e7e-422f-8e68-386a4995c953"
+      },
+      "text": "claim_events\n| summarize LastEvent = max(ingestion_time())\n| extend SecondsAgo = datetime_diff(\"second\", now(), LastEvent)\n| project Stream = iff(isnull(LastEvent) or SecondsAgo >= 300,\n        \"No events for 5 minutes: check the app is running\",\n        strcat(\"Stream running · last event \", SecondsAgo, \" s ago\"))",
+      "id": "34020556-85de-5059-b100-60fbe6591506",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "9f5808f1-2e7e-422f-8e68-386a4995c953"
+      },
+      "text": "LiveEventsFor(_family, _product, _state)\n| where eventType == \"claim_reported\" and occurredAt >= NewJerseyTodayStart()\n| summarize ReportedToday = count()",
+      "id": "d9c57d5b-b6d9-55c4-bf92-c2ac108fc64d",
+      "usedVariables": [
+        "_family",
+        "_product",
+        "_state"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "9f5808f1-2e7e-422f-8e68-386a4995c953"
+      },
+      "text": "LiveEventsFor(_family, _product, _state)\n| where eventType == \"claim_reported\" and occurredAt > ago(1h)\n| summarize ClaimsReported = count()",
+      "id": "71a3898a-e196-5b64-b42b-d0b52141da56",
+      "usedVariables": [
+        "_family",
+        "_product",
+        "_state"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "9f5808f1-2e7e-422f-8e68-386a4995c953"
+      },
+      "text": "let today = NewJerseyTodayStart();\nLiveEventsFor(_family, _product, _state)\n| where eventType == \"claim_reported\" and occurredAt >= today\n| summarize Claims = count() by HourUtc = bin(occurredAt, 1h)\n| make-series Claims = sum(Claims) default = 0 on HourUtc from today to now() step 1h\n| mv-expand HourUtc to typeof(datetime), Claims to typeof(long)\n| project Hour = strcat(format_datetime(datetime_utc_to_local(HourUtc, \"America/New_York\"), \"HH\"), \":00\"), Claims",
+      "id": "8019a6f4-c1a1-5962-ab81-c9fe1a050eb2",
+      "usedVariables": [
+        "_family",
+        "_product",
+        "_state"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "9f5808f1-2e7e-422f-8e68-386a4995c953"
+      },
+      "text": "LiveEventsFor(_family, _product, _state)\n| where eventType == \"claim_reported\" and occurredAt >= NewJerseyTodayStart()\n| summarize Claims = count() by product\n| order by Claims desc",
+      "id": "0b57bded-a809-5980-a19f-91881543bc15",
+      "usedVariables": [
+        "_family",
+        "_product",
+        "_state"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "9f5808f1-2e7e-422f-8e68-386a4995c953"
+      },
+      "text": "LiveEventsFor(_family, _product, _state)\n| where eventType == \"claim_status_changed\" and status in (\"Approved\", \"Denied\") and occurredAt >= NewJerseyTodayStart()\n| summarize DecidedToday = count()",
+      "id": "39845cae-a5d9-51ff-ac25-46acbf8794d6",
+      "usedVariables": [
+        "_family",
+        "_product",
+        "_state"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "9f5808f1-2e7e-422f-8e68-386a4995c953"
+      },
+      "text": "LiveEventsFor(_family, _product, _state)\n| where isnotempty(claimNumber) and isnotempty(status)\n| summarize arg_max(occurredAt, status) by claimNumber\n| where status !in (\"Closed\", \"Denied\")\n| summarize OpenNow = count()",
+      "id": "e341e18c-77cb-52b3-8575-7479f52ac734",
+      "usedVariables": [
+        "_family",
+        "_product",
+        "_state"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "9f5808f1-2e7e-422f-8e68-386a4995c953"
+      },
+      "text": "let today = NewJerseyTodayStart();\nlet statuses = LiveEventsFor(_family, _product, _state)\n    | where isnotempty(claimNumber) and isnotempty(status) and occurredAt < now()\n    | project claimNumber, occurredAt, status;\nrange HourEnd from today + 1h to now() + 1h step 1h\n| extend HourEnd = iff(HourEnd > now(), now(), HourEnd)\n| extend joinKey = 1\n| join kind=inner (statuses | extend joinKey = 1) on joinKey\n| where occurredAt <= HourEnd\n| summarize arg_max(occurredAt, status) by HourEnd, claimNumber\n| summarize Open = countif(status !in (\"Closed\", \"Denied\")) by HourEnd\n| project Hour = datetime_utc_to_local(HourEnd, \"America/New_York\"), Open\n| order by Hour asc",
+      "id": "d1731c8a-33ec-5b7d-ae8a-cc71a56e273c",
+      "usedVariables": [
+        "_family",
+        "_product",
+        "_state"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "9f5808f1-2e7e-422f-8e68-386a4995c953"
+      },
+      "text": "LiveEventsFor(_family, _product, _state)\n| where eventType == \"claim_status_changed\" and status in (\"Approved\", \"Denied\") and occurredAt >= NewJerseyTodayStart()\n| summarize Claims = count() by Decision = status",
+      "id": "24078d79-fefd-5e3d-bcf2-9c9ac50ce410",
+      "usedVariables": [
+        "_family",
+        "_product",
+        "_state"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "9f5808f1-2e7e-422f-8e68-386a4995c953"
+      },
+      "text": "LiveEventsFor(_family, _product, _state)\n| where eventType == \"payment_made\" and occurredAt >= NewJerseyTodayStart()\n| summarize PaidToday = sum(amount)",
+      "id": "a5565e7f-c2dc-543a-a12e-83dffe4187e2",
+      "usedVariables": [
+        "_family",
+        "_product",
+        "_state"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "9f5808f1-2e7e-422f-8e68-386a4995c953"
+      },
+      "text": "LiveEventsFor(_family, _product, _state)\n| where eventType == \"claim_status_changed\" and status == \"Closed\" and occurredAt >= NewJerseyTodayStart()\n| summarize ClosedToday = count()",
+      "id": "f63aba7b-a475-5b4a-9829-292ba0eb30fb",
+      "usedVariables": [
+        "_family",
+        "_product",
+        "_state"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "9f5808f1-2e7e-422f-8e68-386a4995c953"
+      },
+      "text": "let today = NewJerseyTodayStart();\nLiveEventsFor(_family, _product, _state)\n| where eventType == \"payment_made\" and occurredAt >= today\n| summarize Paid = sum(amount) by Slot = bin(occurredAt, 5m)\n| make-series Paid = sum(Paid) default = 0 on Slot from today to now() step 5m\n| mv-expand Slot to typeof(datetime), Paid to typeof(real)\n| order by Slot asc\n| extend PaidToday = row_cumsum(Paid)\n| project Time = datetime_utc_to_local(Slot, \"America/New_York\"), PaidToday",
+      "id": "6e4f90e2-da07-541b-a03f-5947cf0e6409",
+      "usedVariables": [
+        "_family",
+        "_product",
+        "_state"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "9f5808f1-2e7e-422f-8e68-386a4995c953"
+      },
+      "text": "LiveEventsFor(_family, _product, _state)\n| where eventType == \"payment_made\" and occurredAt > ago(1h)\n| summarize PaidLastHour = sum(amount)",
+      "id": "6322661d-82a1-5cd3-ad6e-a814bd8b0e13",
+      "usedVariables": [
+        "_family",
+        "_product",
+        "_state"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "9f5808f1-2e7e-422f-8e68-386a4995c953"
+      },
+      "text": "let today = NewJerseyTodayStart();\nlet workStart = today + 8h;\nlet paidToday = toscalar(LiveEventsFor(_family, _product, _state)\n    | where eventType == \"payment_made\" and occurredAt >= today | summarize sum(amount));\nlet slotsSince8 = max_of(1.0, (now() - workStart) / 5m);\nLiveEventsFor(_family, _product, _state)\n| where eventType == \"payment_made\" and occurredAt > ago(1h)\n| summarize Paid = sum(amount) by Slot = bin(occurredAt, 5m)\n| make-series Paid = sum(Paid) default = 0 on Slot from bin(ago(1h), 5m) to now() step 5m\n| mv-expand Slot to typeof(datetime), Paid to typeof(real)\n| extend UsualPace = round(todouble(paidToday) / slotsSince8, 0)\n| project Time = format_datetime(datetime_utc_to_local(Slot, \"America/New_York\"), \"HH:mm\"), Paid, UsualPace",
+      "id": "8edb0c6b-c320-5363-9461-09624e1a9eb8",
+      "usedVariables": [
+        "_family",
+        "_product",
+        "_state"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "9f5808f1-2e7e-422f-8e68-386a4995c953"
+      },
+      "text": "LiveEventsFor(_family, _product, _state)\n| top 25 by occurredAt desc\n| project Time = format_datetime(datetime_utc_to_local(occurredAt, \"America/New_York\"), \"HH:mm:ss\"),\n          Event = case(eventType == \"claim_reported\", \"Claim reported\",\n                       eventType == \"claim_status_changed\", \"Status changed\",\n                       eventType == \"reserve_changed\", \"Reserve changed\",\n                       eventType == \"payment_made\", \"Payment made\",\n                       eventType == \"recovery_made\", \"Recovery\",\n                       eventType == \"policy_issued\", \"Policy issued\",\n                       eventType == \"policy_cancelled\", \"Policy cancelled\",\n                       eventType == \"term_renewed\", \"Term renewed\",\n                       eventType),\n          Number = iff(isnotempty(claimNumber), claimNumber, policyNumber),\n          Product = product, State = state, Status = status, Amount = amount",
+      "id": "f426571b-de20-52fa-8ded-188a2938b172",
+      "usedVariables": [
+        "_family",
+        "_product",
+        "_state"
+      ]
+    }
+  ],
+  "embeddedApps": []
+}

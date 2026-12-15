@@ -1,0 +1,155 @@
+relationship fact_term_policy_id_dim_policy
+	fromColumn: fact_term.policy_id
+	toColumn: dim_policy.policy_id
+
+relationship fact_term_customer_id_dim_customer
+	fromColumn: fact_term.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship fact_term_product_code_dim_product
+	fromColumn: fact_term.product_code
+	toColumn: dim_product.product_code
+
+relationship fact_term_state_dim_state
+	fromColumn: fact_term.state
+	toColumn: dim_state.state
+
+relationship fact_claim_policy_id_dim_policy
+	fromColumn: fact_claim.policy_id
+	toColumn: dim_policy.policy_id
+
+relationship fact_claim_customer_id_dim_customer
+	fromColumn: fact_claim.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship fact_claim_product_code_dim_product
+	fromColumn: fact_claim.product_code
+	toColumn: dim_product.product_code
+
+relationship fact_claim_state_dim_state
+	fromColumn: fact_claim.state
+	toColumn: dim_state.state
+
+relationship fact_claim_adjuster_id_dim_adjuster
+	fromColumn: fact_claim.adjuster_id
+	toColumn: dim_adjuster.adjuster_id
+
+relationship fact_money_policy_id_dim_policy
+	fromColumn: fact_money.policy_id
+	toColumn: dim_policy.policy_id
+
+relationship fact_money_customer_id_dim_customer
+	fromColumn: fact_money.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship fact_money_product_code_dim_product
+	fromColumn: fact_money.product_code
+	toColumn: dim_product.product_code
+
+relationship fact_money_state_dim_state
+	fromColumn: fact_money.state
+	toColumn: dim_state.state
+
+relationship fact_money_adjuster_id_dim_adjuster
+	fromColumn: fact_money.adjuster_id
+	toColumn: dim_adjuster.adjuster_id
+
+relationship fact_claim_status_change_policy_id_dim_policy
+	fromColumn: fact_claim_status_change.policy_id
+	toColumn: dim_policy.policy_id
+
+relationship fact_claim_status_change_customer_id_dim_customer
+	fromColumn: fact_claim_status_change.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship fact_claim_status_change_product_code_dim_product
+	fromColumn: fact_claim_status_change.product_code
+	toColumn: dim_product.product_code
+
+relationship fact_claim_status_change_state_dim_state
+	fromColumn: fact_claim_status_change.state
+	toColumn: dim_state.state
+
+relationship fact_claim_status_change_adjuster_id_dim_adjuster
+	fromColumn: fact_claim_status_change.adjuster_id
+	toColumn: dim_adjuster.adjuster_id
+
+relationship fact_open_claims_monthly_policy_id_dim_policy
+	fromColumn: fact_open_claims_monthly.policy_id
+	toColumn: dim_policy.policy_id
+
+relationship fact_open_claims_monthly_customer_id_dim_customer
+	fromColumn: fact_open_claims_monthly.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship fact_open_claims_monthly_product_code_dim_product
+	fromColumn: fact_open_claims_monthly.product_code
+	toColumn: dim_product.product_code
+
+relationship fact_open_claims_monthly_state_dim_state
+	fromColumn: fact_open_claims_monthly.state
+	toColumn: dim_state.state
+
+relationship fact_open_claims_monthly_adjuster_id_dim_adjuster
+	fromColumn: fact_open_claims_monthly.adjuster_id
+	toColumn: dim_adjuster.adjuster_id
+
+relationship fact_customer_monthly_customer_id_dim_customer
+	fromColumn: fact_customer_monthly.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship fact_claim_date_of_loss_dim_date
+	fromColumn: fact_claim.date_of_loss
+	toColumn: dim_date.date
+
+relationship fact_claim_reported_on_dim_date
+	fromColumn: fact_claim.reported_on
+	toColumn: dim_date.date
+	isActive: false
+
+relationship fact_claim_decided_on_dim_date
+	fromColumn: fact_claim.decided_on
+	toColumn: dim_date.date
+	isActive: false
+
+relationship fact_claim_closed_on_dim_date
+	fromColumn: fact_claim.closed_on
+	toColumn: dim_date.date
+	isActive: false
+
+relationship fact_term_effective_date_dim_date
+	fromColumn: fact_term.effective_date
+	toColumn: dim_date.date
+
+relationship fact_term_expiration_date_dim_date
+	fromColumn: fact_term.expiration_date
+	toColumn: dim_date.date
+	isActive: false
+
+relationship fact_money_effective_date_dim_date
+	fromColumn: fact_money.effective_date
+	toColumn: dim_date.date
+
+relationship fact_claim_status_change_changed_on_dim_date
+	fromColumn: fact_claim_status_change.changed_on
+	toColumn: dim_date.date
+
+relationship fact_open_claims_monthly_snapshot_date_dim_date
+	fromColumn: fact_open_claims_monthly.snapshot_date
+	toColumn: dim_date.date
+
+relationship fact_customer_monthly_snapshot_date_dim_date
+	fromColumn: fact_customer_monthly.snapshot_date
+	toColumn: dim_date.date
+
+relationship fact_claim_claim_id_dim_claim
+	fromColumn: fact_claim.claim_id
+	toColumn: dim_claim.claim_id
+
+relationship fact_money_claim_id_dim_claim
+	fromColumn: fact_money.claim_id
+	toColumn: dim_claim.claim_id
+
+relationship fact_claim_status_change_claim_id_dim_claim
+	fromColumn: fact_claim_status_change.claim_id
+	toColumn: dim_claim.claim_id

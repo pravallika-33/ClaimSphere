@@ -1,0 +1,45 @@
+/// Employees who handle claims.
+table dim_adjuster
+
+	column adjuster_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: adjuster_id
+
+	column name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: name
+
+	column role
+		dataType: string
+		summarizeBy: none
+		sourceColumn: role
+
+	column level
+		dataType: string
+		summarizeBy: none
+		sourceColumn: level
+
+	column specialties
+		dataType: string
+		summarizeBy: none
+		sourceColumn: specialties
+
+	column active
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: active
+
+	column is_system
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_system
+
+	partition dim_adjuster = entity
+		mode: directLake
+		source
+			entityName: dim_adjuster
+			expressionSource: 'DirectLake - lh_gold'

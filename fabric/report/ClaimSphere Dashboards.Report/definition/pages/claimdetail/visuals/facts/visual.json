@@ -1,0 +1,242 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "facts",
+  "position": {
+    "x": 20,
+    "y": 214,
+    "z": 1100,
+    "width": 500,
+    "height": 670,
+    "tabOrder": 1100
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "customer"
+                }
+              },
+              "queryRef": "dim_claim.customer",
+              "displayName": "Customer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "policy_number"
+                }
+              },
+              "queryRef": "dim_claim.policy_number",
+              "displayName": "Policy"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "product"
+                }
+              },
+              "queryRef": "dim_claim.product",
+              "displayName": "Product"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "policy_year"
+                }
+              },
+              "queryRef": "dim_claim.policy_year",
+              "displayName": "Policy year"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "state_name"
+                }
+              },
+              "queryRef": "dim_claim.state_name",
+              "displayName": "State"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "adjuster"
+                }
+              },
+              "queryRef": "dim_claim.adjuster",
+              "displayName": "Adjuster"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "cause"
+                }
+              },
+              "queryRef": "dim_claim.cause",
+              "displayName": "Cause"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "what_happened"
+                }
+              },
+              "queryRef": "dim_claim.what_happened",
+              "displayName": "What happened"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "claimant_type"
+                }
+              },
+              "queryRef": "dim_claim.claimant_type",
+              "displayName": "Claimant"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "injury"
+                }
+              },
+              "queryRef": "dim_claim.injury",
+              "displayName": "Injury"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "body_part"
+                }
+              },
+              "queryRef": "dim_claim.body_part",
+              "displayName": "Body part"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "in_suit"
+                }
+              },
+              "queryRef": "dim_claim.in_suit",
+              "displayName": "In suit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "date_of_loss"
+                }
+              },
+              "queryRef": "dim_claim.date_of_loss",
+              "displayName": "Date of loss"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_claim"
+                    }
+                  },
+                  "Property": "reported_on"
+                }
+              },
+              "queryRef": "dim_claim.reported_on",
+              "displayName": "Reported"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'About the claim'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "file": "sample-documents/intake/6-elena-dates-dont-fit/gle-repair-estimate.pdf",
+  "readableText": true,
+  "layout": {
+    "shopName": "Northgate Collision Center",
+    "estimateNumber": "E-31262",
+    "estimateDate": "2026-10-03",
+    "customerName": "Elena Garcia",
+    "claimNumber": null,
+    "policyNumber": "PA04",
+    "vin": "4JGCS25E6SB000006",
+    "plate": "NJ-MG2506",
+    "vehicleYear": 2025,
+    "vehicleMake": "Mercedes-Benz",
+    "vehicleModel": "GLE",
+    "dateOfLoss": "2026-10-06",
+    "typeOfLoss": "Collision - sideswipe",
+    "pointOfImpact": "Right side",
+    "total": 2780.00,
+    "lines": [
+      {
+        "description": "Right front door repair",
+        "category": "BodyExterior",
+        "amount": 1300.00
+      },
+      {
+        "description": "Side mirror assembly, right",
+        "category": "BodyExterior",
+        "amount": 480.00
+      },
+      {
+        "description": "Refinish right doors",
+        "category": "PaintRefinish",
+        "amount": 1000.00
+      }
+    ]
+  }
+}

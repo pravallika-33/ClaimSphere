@@ -1,0 +1,38 @@
+{
+  "file": "sample-documents/intake/2-elena-hail-no-report/civic-hail-estimate.pdf",
+  "readableText": true,
+  "layout": {
+    "shopName": "Bayside Auto Body",
+    "estimateNumber": "E-24422",
+    "estimateDate": "2026-10-05",
+    "customerName": "Elena Garcia",
+    "claimNumber": null,
+    "policyNumber": "PA04",
+    "vin": "2HGCS23C4PH000005",
+    "plate": "NJ-CV2305",
+    "vehicleYear": 2023,
+    "vehicleMake": "Honda",
+    "vehicleModel": "Civic",
+    "dateOfLoss": "2026-10-03",
+    "typeOfLoss": "Hail",
+    "pointOfImpact": "Hood and roof",
+    "total": 3670.00,
+    "lines": [
+      {
+        "description": "Paintless dent repair, hood",
+        "category": "BodyExterior",
+        "amount": 1250.00
+      },
+      {
+        "description": "Paintless dent repair, roof",
+        "category": "BodyExterior",
+        "amount": 1600.00
+      },
+      {
+        "description": "Refinish hood",
+        "category": "PaintRefinish",
+        "amount": 820.00
+      }
+    ]
+  }
+}

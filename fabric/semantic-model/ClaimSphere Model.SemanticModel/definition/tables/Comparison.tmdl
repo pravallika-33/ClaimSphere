@@ -1,0 +1,54 @@
+/// Calculation group: shows any measure for this period, the same period last year (to the same day while the period isn't over), and the change.
+table Comparison
+
+	calculationGroup
+		precedence: 10
+
+		/// The measure for the chosen period.
+		calculationItem 'This period' = SELECTEDMEASURE ()
+			ordinal: 0
+
+		/// The measure for the same days a year earlier: the chosen period's days up to today, moved back one year (1 Jan–30 Oct 2026 → 1 Jan–30 Oct 2025).
+		calculationItem 'Same period last year' =
+				VAR firstDay = MIN ( dim_date[date] )
+				VAR asOf = MAX ( etl_refresh[data_as_of] )
+				VAR lastDay = MIN ( MAX ( dim_date[date] ), asOf )
+				RETURN
+				    IF (
+				        firstDay <= asOf,
+				        CALCULATE ( SELECTEDMEASURE (), DATEADD ( DATESBETWEEN ( dim_date[date], firstDay, lastDay ), -1, YEAR ) )
+				    )
+			ordinal: 1
+
+		/// This period − same period last year (for a ratio, in points: 61.2% vs 64.0% is −2.8 points).
+		calculationItem Change =
+				VAR firstDay = MIN ( dim_date[date] )
+				VAR asOf = MAX ( etl_refresh[data_as_of] )
+				VAR lastDay = MIN ( MAX ( dim_date[date] ), asOf )
+				VAR lastYear =
+				    CALCULATE ( SELECTEDMEASURE (), DATEADD ( DATESBETWEEN ( dim_date[date], firstDay, lastDay ), -1, YEAR ) )
+				RETURN IF ( firstDay <= asOf && NOT ISBLANK ( lastYear ), SELECTEDMEASURE () - lastYear )
+			ordinal: 2
+
+		/// (This period − same period last year) ÷ same period last year.
+		calculationItem 'Change %' =
+				VAR firstDay = MIN ( dim_date[date] )
+				VAR asOf = MAX ( etl_refresh[data_as_of] )
+				VAR lastDay = MIN ( MAX ( dim_date[date] ), asOf )
+				VAR lastYear =
+				    CALCULATE ( SELECTEDMEASURE (), DATEADD ( DATESBETWEEN ( dim_date[date], firstDay, lastDay ), -1, YEAR ) )
+				RETURN IF ( firstDay <= asOf, DIVIDE ( SELECTEDMEASURE () - lastYear, lastYear ) )
+			ordinal: 3
+			formatStringDefinition = "0.0%"
+
+	column Comparison
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+	column Ordinal
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Ordinal

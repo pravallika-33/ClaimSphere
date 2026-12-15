@@ -1,0 +1,380 @@
+/* Evaluation and Decision tabs — approved mockup (artifact KBSvauGiyeERgj1GNov8PA, v2).
+   Page structure uses the shared cs-* classes from index.css; this file only adds what is
+   specific to repair lines, benchmark checks, the financial summary and decisions. */
+
+.ev-main {
+  display: grid;
+  /* One column that never grows past the page column: wide tables scroll inside it. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  min-width: 0;
+}
+
+.ev-label {
+  margin: 0 0 10px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #6b4fa0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ev-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #413a4e;
+}
+
+.ev-muted {
+  color: #544d62;
+}
+
+/* Status pills: solid tint, dark text */
+.ev-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ev-pill-green { background: #d7eedd; color: #1f5c37; }
+.ev-pill-amber { background: #f8e3bf; color: #7a4a00; }
+.ev-pill-red { background: #f6d3d0; color: #8f2b26; }
+.ev-pill-grey { background: #e4e0ea; color: #3f3a4a; }
+
+.ev-override {
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #b9761f;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+/* Readiness chips */
+.ev-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ev-chips span {
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ev-chip-ok { color: #1f5c37; }
+.ev-chip-ok::before { content: '✓ '; }
+.ev-chip-no { color: #8f2b26; }
+.ev-chip-no::before { content: '✕ '; }
+
+/* Notices */
+.ev-notice {
+  display: grid;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #413a4e;
+}
+
+.ev-notice b { color: #27243b; }
+.ev-notice-warn { background: rgba(253, 240, 216, 0.9); border-left: 4px solid #b9761f; }
+.ev-notice-bad { background: rgba(250, 222, 220, 0.9); border-left: 4px solid #c0453f; }
+.ev-notice-info { background: rgba(255, 255, 255, 0.72); border-left: 4px solid #3d6e78; }
+
+.ev-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Repair lines table: translucent rows on the page background */
+.ev-table-wrap {
+  overflow-x: auto;
+}
+
+.ev-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+  font-size: 13px;
+}
+
+.ev-table th {
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.4);
+  color: #6b4fa0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ev-table td {
+  padding: 10px 12px;
+  vertical-align: middle;
+}
+
+.ev-table th:first-child,
+.ev-table td:first-child { border-radius: 8px 0 0 8px; }
+.ev-table th:last-child,
+.ev-table td:last-child { border-radius: 0 8px 8px 0; }
+.ev-table tbody tr:nth-child(odd) td { background: rgba(255, 255, 255, 0.55); }
+.ev-table tbody tr:nth-child(even) td { background: rgba(255, 255, 255, 0.32); }
+.ev-table tbody tr.ev-editing td { background: rgba(255, 255, 255, 0.92); }
+
+.ev-table .ev-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ev-second {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #544d62;
+}
+
+.ev-reason {
+  max-width: 26ch;
+  font-size: 12.5px;
+  color: #413a4e;
+}
+
+.ev-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  width: auto;
+  color: #6b4fa0;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Benchmark check */
+.ev-check {
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ev-check small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #413a4e;
+}
+
+.ev-check-within { color: #1f5c37; }
+.ev-check-over { color: #7a4a00; }
+.ev-check-none { color: #544d62; }
+
+/* Line editor */
+.ev-form {
+  display: grid;
+  gap: 12px;
+}
+
+.ev-form-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.3fr 1fr;
+  gap: 10px 14px;
+}
+
+.ev-field {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: #544d62;
+}
+
+.ev-field-wide {
+  grid-column: 1 / -1;
+}
+
+.ev-field input,
+.ev-field select,
+.ev-field textarea {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 11px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #27243b;
+  font: inherit;
+  font-size: 13.5px;
+}
+
+.ev-field textarea {
+  min-height: 56px;
+  resize: vertical;
+}
+
+.ev-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ev-seg button {
+  width: auto;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #5a3f8f;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ev-seg button[aria-pressed='true'] {
+  background: #6b4fa0;
+  color: #fff;
+}
+
+.ev-required {
+  color: #8f2b26;
+  font-weight: 700;
+}
+
+/* Financial summary */
+.ev-money > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.ev-money .ev-total {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(42, 36, 56, 0.12);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.ev-line-ok,
+.ev-line-bad {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.ev-line-ok { color: #1f5c37; }
+.ev-line-bad { color: #8f2b26; }
+
+.ev-blockers {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  color: #8f2b26;
+}
+
+.ev-blockers li::before { content: '• '; }
+
+.ev-full {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.ev-feed {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.ev-feed small {
+  display: block;
+  color: #544d62;
+  font-size: 11.5px;
+}
+
+/* Decision options */
+.ev-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ev-option {
+  display: grid;
+  gap: 4px;
+  width: auto;
+  padding: 12px 14px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #27243b;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ev-option b { font-size: 14px; }
+.ev-option span { font-size: 12px; color: #413a4e; }
+.ev-option em { font-size: 11.5px; font-style: normal; font-weight: 700; color: #8f2b26; }
+.ev-option[aria-checked='true'] { border-color: #6b4fa0; background: rgba(255, 255, 255, 0.92); }
+.ev-option:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.ev-explain {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 12.5px;
+  color: #413a4e;
+}
+
+.ev-explain b { color: #27243b; }
+
+@media (max-width: 960px) {
+  .ev-form-grid,
+  .ev-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Verification tab: withdrawing an information request. */
+.vt-withdrawn {
+  color: #544d62;
+  text-decoration: line-through;
+}
+
+.vt-withdraw-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  max-width: 460px;
+}
+
+.vt-withdraw-actions {
+  display: flex;
+  gap: 8px;
+}

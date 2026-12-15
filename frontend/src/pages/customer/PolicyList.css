@@ -1,0 +1,87 @@
+/* "My policies" list on the customer Profile page. */
+
+.policy-row-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.policy-row-list li + li {
+  margin-top: 4px;
+}
+
+.policy-row {
+  border-left: 3px solid transparent;
+  border-radius: var(--radius);
+  padding: 16px 12px;
+}
+
+.policy-row-active {
+  border-left-color: var(--color-success);
+  background-color: color-mix(in srgb, var(--color-success) 8%, white);
+}
+
+.policy-row-inactive {
+  border-left-color: var(--color-warning);
+  background-color: color-mix(in srgb, var(--color-warning) 8%, white);
+}
+
+.policy-row-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.policy-row-icon {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.policy-row-active .policy-row-icon {
+  color: var(--color-success);
+}
+
+.policy-row-inactive .policy-row-icon {
+  color: var(--color-warning);
+}
+
+.policy-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.policy-row-vehicle {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+.policy-row-number {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.policy-row-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.policy-row-details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.policy-row-details-link svg {
+  width: 12px;
+  height: 12px;
+}

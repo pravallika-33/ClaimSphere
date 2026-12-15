@@ -1,0 +1,33 @@
+{
+  "file": "sample-documents/intake/5-priya-photos-only/later/altima-rear-estimate.pdf",
+  "readableText": true,
+  "layout": {
+    "shopName": "Bayside Auto Body",
+    "estimateNumber": "E-24440",
+    "estimateDate": "2026-10-07",
+    "customerName": "Priya Nair",
+    "claimNumber": null,
+    "policyNumber": "PA02",
+    "vin": "1N4CS23B7PC000002",
+    "plate": "NJ-AL2302",
+    "vehicleYear": 2023,
+    "vehicleMake": "Nissan",
+    "vehicleModel": "Altima",
+    "dateOfLoss": "2026-10-05",
+    "typeOfLoss": "Collision - parked",
+    "pointOfImpact": "Rear",
+    "total": 1180.00,
+    "lines": [
+      {
+        "description": "Rear bumper dent repair",
+        "category": "BodyExterior",
+        "amount": 620.00
+      },
+      {
+        "description": "Refinish rear bumper",
+        "category": "PaintRefinish",
+        "amount": 560.00
+      }
+    ]
+  }
+}

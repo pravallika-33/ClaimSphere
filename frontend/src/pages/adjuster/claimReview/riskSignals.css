@@ -1,0 +1,219 @@
+/* Risk signals panel (Verification tab). */
+.rs-summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.rs-summary b {
+  font-size: 16px;
+}
+
+.rs-group {
+  margin-top: 10px;
+}
+
+.rs-group-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b6478;
+  margin: 0 0 4px;
+}
+
+.rs-signal {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  gap: 4px 12px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(42, 36, 56, 0.12);
+}
+
+.rs-group .rs-signal:first-of-type {
+  border-top: 0;
+}
+
+.rs-strength {
+  font-size: 10.5px;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 3px 0;
+  text-align: center;
+  align-self: start;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.rs-high {
+  background: #c0453f;
+  color: #fff;
+}
+
+.rs-medium {
+  background: #f3d9a8;
+  color: #6b4300;
+}
+
+.rs-low {
+  background: rgba(255, 255, 255, 0.85);
+  color: #5c5568;
+}
+
+.rs-title {
+  font-weight: 800;
+}
+
+.rs-reason {
+  color: #4b4458;
+  font-size: 13px;
+  max-width: 80ch;
+}
+
+.rs-related {
+  font-size: 12px;
+  color: #6b6478;
+  margin-top: 2px;
+}
+
+.rs-related b {
+  color: #6b4fa0;
+}
+
+.rs-next {
+  display: flex;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-top: 6px;
+  font-size: 12.5px;
+}
+
+.rs-next-text {
+  color: #2a2438;
+  font-weight: 700;
+}
+
+.rs-actions {
+  display: inline-flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.rs-folded {
+  margin-top: 10px;
+}
+
+.rs-folded summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: #6b4fa0;
+  font-size: 12.5px;
+}
+
+.rs-checks {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: #4b4458;
+  columns: 2;
+}
+
+@media (max-width: 640px) {
+  .rs-signal {
+    grid-template-columns: 1fr;
+  }
+
+  .rs-strength {
+    justify-self: start;
+    padding: 3px 10px;
+  }
+
+  .rs-checks {
+    columns: 1;
+  }
+}
+
+/* Which algorithm found a signal, and its evidence. */
+.rs-method {
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #ece5fa;
+  color: #5a3f8f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 2px;
+}
+
+.rs-more {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.rs-details {
+  list-style: none;
+  margin: 8px 0 2px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.75);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+  max-width: 80ch;
+}
+
+.rs-details li {
+  display: grid;
+  grid-template-columns: minmax(130px, 210px) minmax(0, 1fr);
+  gap: 2px 12px;
+  align-items: center;
+}
+
+.rs-detail-label {
+  color: #6b6478;
+  font-weight: 700;
+}
+
+.rs-bar {
+  grid-column: 2;
+  height: 7px;
+  border-radius: 999px;
+  background: #e9e5f0;
+  overflow: hidden;
+}
+
+.rs-bar span {
+  display: block;
+  height: 100%;
+  background: #6b4fa0;
+}
+
+.rs-bar .rs-bar-hot {
+  background: #c0453f;
+}
+
+.rs-bar .rs-bar-low {
+  background: #2f7a4a;
+}
+
+.rs-detail-text {
+  grid-column: 2;
+  color: #2a2438;
+}
+
+@media (max-width: 640px) {
+  .rs-details li {
+    grid-template-columns: 1fr;
+  }
+
+  .rs-bar,
+  .rs-detail-text {
+    grid-column: 1;
+  }
+}

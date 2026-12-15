@@ -1,0 +1,4 @@
+# What tests and the code checker need, on top of requirements.txt.
+-r requirements.txt
+pytest==9.2.0
+ruff==0.17.7

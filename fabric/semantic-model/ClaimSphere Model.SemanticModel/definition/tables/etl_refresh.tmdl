@@ -1,0 +1,525 @@
+/// When gold was last built: "Last refreshed" and the data date (no relationships).
+table etl_refresh
+
+	/// "Today" for every measure: the New Jersey date gold was last built (not the clock, which is UTC in Fabric).
+	measure 'Data as of' = MAX ( etl_refresh[data_as_of] )
+		formatString: yyyy-mm-dd
+		isHidden
+		displayFolder: Helpers
+
+	/// First day of the chosen period.
+	measure 'Period start' = MIN ( dim_date[date] )
+		formatString: yyyy-mm-dd
+		isHidden
+		displayFolder: Helpers
+
+	/// Last day of the chosen period, or today if the period isn't over (so "2026" stops today); blank for a period that hasn't started.
+	measure 'Period end' =
+			VAR lastDay = MAX ( dim_date[date] )
+			VAR asOf = [Data as of]
+			RETURN IF ( MIN ( dim_date[date] ) <= asOf, IF ( lastDay < asOf, lastDay, asOf ) )
+		formatString: yyyy-mm-dd
+		isHidden
+		displayFolder: Helpers
+
+	/// Shown on every page: when gold was last built.
+	measure 'Last refreshed' = "Last refreshed " & MAX ( etl_refresh[refreshed_text] )
+		displayFolder: Refresh info
+
+	/// Loss ratio target: 65% or lower.
+	measure 'Loss ratio target' = 0.65
+		formatString: 0%
+		displayFolder: Targets
+
+	/// 1 (blue) when the loss ratio is at or below 65%, 0 (orange) above it.
+	measure 'Loss ratio on track' = IF ( NOT ISBLANK ( [Loss ratio] ), IF ( [Loss ratio] <= [Loss ratio target], 1, 0 ) )
+		formatString: 0
+		displayFolder: Targets
+
+	/// Days to decide target: 60 for liability, 10 for the other families (car, home, workers' comp); blank when both kinds are shown together.
+	measure 'Days to decide target' =
+			IF ( HASONEVALUE ( dim_product[is_liability] ), IF ( VALUES ( dim_product[is_liability] ), 60, 10 ) )
+		formatString: 0
+		displayFolder: Targets
+
+	/// 1 (blue) when every family shown decides within its own target (10 days, or 60 for liability), 0 (orange) otherwise.
+	measure 'Days to decide on track' =
+			VAR byKind =
+			    ADDCOLUMNS ( VALUES ( dim_product[is_liability] ), "@days", [Average days to decide] )
+			VAR late = FILTER ( byKind, NOT ISBLANK ( [@days] ) && [@days] > IF ( dim_product[is_liability], 60, 10 ) )
+			RETURN IF ( NOT ISBLANK ( [Average days to decide] ), IF ( ISEMPTY ( late ), 1, 0 ) )
+		formatString: 0
+		displayFolder: Targets
+
+	/// Open over 90 days target: under 10% of open claims.
+	measure 'Open over 90 days target' = 0.10
+		formatString: 0%
+		displayFolder: Targets
+
+	/// 1 (blue) when under 10% of open claims are over 90 days old, 0 (orange) otherwise.
+	measure 'Open over 90 days on track' =
+			IF ( NOT ISBLANK ( [Open over 90 days %] ), IF ( [Open over 90 days %] < [Open over 90 days target], 1, 0 ) )
+		formatString: 0
+		displayFolder: Targets
+
+	/// Retention target: 85% or higher.
+	measure 'Retention target' = 0.85
+		formatString: 0%
+		displayFolder: Targets
+
+	/// 1 (blue) when retention is 85% or higher, 0 (orange) below it.
+	measure 'Retention on track' = IF ( NOT ISBLANK ( [Retention] ), IF ( [Retention] >= [Retention target], 1, 0 ) )
+		formatString: 0
+		displayFolder: Targets
+
+	/// "▲ 29% · last year $11.15M": Written premium against the same period last year, for the KPI card.
+	measure 'Written premium vs last year' =
+			VAR now = [Written premium]
+			VAR lastYear = CALCULATE ( [Written premium], Comparison[Comparison] = "Same period last year" )
+			VAR diff = DIVIDE ( now - lastYear, lastYear )
+			VAR arrow = IF ( diff > 0.0005, "▲ ", IF ( diff < -0.0005, "▼ ", "■ " ) )
+			RETURN IF ( NOT ISBLANK ( lastYear ) && NOT ISBLANK ( now ), arrow & FORMAT ( ABS ( diff ), "0%" ) & "   ·   last year " & IF ( ABS ( lastYear ) >= 1000000, FORMAT ( lastYear / 1000000, "$#,0.00" ) & "M", FORMAT ( lastYear, "$#,0" ) ), "No earlier period to compare" )
+		displayFolder: Report text
+
+	/// Colour of the change line: blue when Written premium moved the good way, orange the bad way, grey for no judgement.
+	measure 'Written premium vs last year color' =
+			VAR now = [Written premium]
+			VAR lastYear = CALCULATE ( [Written premium], Comparison[Comparison] = "Same period last year" )
+			VAR diff = now - lastYear
+			RETURN IF ( ISBLANK ( lastYear ) || ABS ( now - lastYear ) < 0.0000001, "#5b6675", IF ( diff > 0, "#1c5cab", "#c4501f" ) )
+		displayFolder: Report text
+
+	/// "▲ 29% · last year $11.15M": Earned premium against the same period last year, for the KPI card.
+	measure 'Earned premium vs last year' =
+			VAR now = [Earned premium]
+			VAR lastYear = CALCULATE ( [Earned premium], Comparison[Comparison] = "Same period last year" )
+			VAR diff = DIVIDE ( now - lastYear, lastYear )
+			VAR arrow = IF ( diff > 0.0005, "▲ ", IF ( diff < -0.0005, "▼ ", "■ " ) )
+			RETURN IF ( NOT ISBLANK ( lastYear ) && NOT ISBLANK ( now ), arrow & FORMAT ( ABS ( diff ), "0%" ) & "   ·   last year " & IF ( ABS ( lastYear ) >= 1000000, FORMAT ( lastYear / 1000000, "$#,0.00" ) & "M", FORMAT ( lastYear, "$#,0" ) ), "No earlier period to compare" )
+		displayFolder: Report text
+
+	/// Colour of the change line: blue when Earned premium moved the good way, orange the bad way, grey for no judgement.
+	measure 'Earned premium vs last year color' =
+			VAR now = [Earned premium]
+			VAR lastYear = CALCULATE ( [Earned premium], Comparison[Comparison] = "Same period last year" )
+			VAR diff = now - lastYear
+			RETURN IF ( ISBLANK ( lastYear ) || ABS ( now - lastYear ) < 0.0000001, "#5b6675", IF ( diff > 0, "#1c5cab", "#c4501f" ) )
+		displayFolder: Report text
+
+	/// "▲ 29% · last year $11.15M": Total cost of claims against the same period last year, for the KPI card.
+	measure 'Total cost of claims vs last year' =
+			VAR now = [Total cost of claims]
+			VAR lastYear = CALCULATE ( [Total cost of claims], Comparison[Comparison] = "Same period last year" )
+			VAR diff = DIVIDE ( now - lastYear, lastYear )
+			VAR arrow = IF ( diff > 0.0005, "▲ ", IF ( diff < -0.0005, "▼ ", "■ " ) )
+			RETURN IF ( NOT ISBLANK ( lastYear ) && NOT ISBLANK ( now ), arrow & FORMAT ( ABS ( diff ), "0%" ) & "   ·   last year " & IF ( ABS ( lastYear ) >= 1000000, FORMAT ( lastYear / 1000000, "$#,0.00" ) & "M", FORMAT ( lastYear, "$#,0" ) ), "No earlier period to compare" )
+		displayFolder: Report text
+
+	/// Colour of the change line: blue when Total cost of claims moved the good way, orange the bad way, grey for no judgement.
+	measure 'Total cost of claims vs last year color' =
+			VAR now = [Total cost of claims]
+			VAR lastYear = CALCULATE ( [Total cost of claims], Comparison[Comparison] = "Same period last year" )
+			VAR diff = lastYear - now
+			RETURN IF ( ISBLANK ( lastYear ) || ABS ( now - lastYear ) < 0.0000001, "#5b6675", IF ( diff > 0, "#1c5cab", "#c4501f" ) )
+		displayFolder: Report text
+
+	/// "▲ 29% · last year $11.15M": Loss ratio against the same period last year, for the KPI card.
+	measure 'Loss ratio vs last year' =
+			VAR now = [Loss ratio]
+			VAR lastYear = CALCULATE ( [Loss ratio], Comparison[Comparison] = "Same period last year" )
+			VAR diff = now - lastYear
+			VAR arrow = IF ( diff > 0.0005, "▲ ", IF ( diff < -0.0005, "▼ ", "■ " ) )
+			RETURN IF ( NOT ISBLANK ( lastYear ) && NOT ISBLANK ( now ), arrow & FORMAT ( ABS ( diff ) * 100, "0.0" ) & " pts" & "   ·   last year " & FORMAT ( lastYear, "0.0%" ), "No earlier period to compare" )
+		displayFolder: Report text
+
+	/// Colour of the change line: blue when Loss ratio moved the good way, orange the bad way, grey for no judgement.
+	measure 'Loss ratio vs last year color' =
+			VAR now = [Loss ratio]
+			VAR lastYear = CALCULATE ( [Loss ratio], Comparison[Comparison] = "Same period last year" )
+			VAR diff = lastYear - now
+			RETURN IF ( ISBLANK ( lastYear ) || ABS ( now - lastYear ) < 0.0000001, "#5b6675", IF ( diff > 0, "#1c5cab", "#c4501f" ) )
+		displayFolder: Report text
+
+	/// "▲ 29% · last year $11.15M": Policies in force against the same period last year, for the KPI card.
+	measure 'Policies in force vs last year' =
+			VAR now = [Policies in force]
+			VAR lastYear = CALCULATE ( [Policies in force], Comparison[Comparison] = "Same period last year" )
+			VAR diff = DIVIDE ( now - lastYear, lastYear )
+			VAR arrow = IF ( diff > 0.0005, "▲ ", IF ( diff < -0.0005, "▼ ", "■ " ) )
+			RETURN IF ( NOT ISBLANK ( lastYear ) && NOT ISBLANK ( now ), arrow & FORMAT ( ABS ( diff ), "0%" ) & "   ·   last year " & FORMAT ( lastYear, "#,0" ), "No earlier period to compare" )
+		displayFolder: Report text
+
+	/// Colour of the change line: blue when Policies in force moved the good way, orange the bad way, grey for no judgement.
+	measure 'Policies in force vs last year color' =
+			VAR now = [Policies in force]
+			VAR lastYear = CALCULATE ( [Policies in force], Comparison[Comparison] = "Same period last year" )
+			VAR diff = now - lastYear
+			RETURN IF ( ISBLANK ( lastYear ) || ABS ( now - lastYear ) < 0.0000001, "#5b6675", IF ( diff > 0, "#1c5cab", "#c4501f" ) )
+		displayFolder: Report text
+
+	/// "▲ 29% · last year $11.15M": Claims reported against the same period last year, for the KPI card.
+	measure 'Claims reported vs last year' =
+			VAR now = [Claims reported]
+			VAR lastYear = CALCULATE ( [Claims reported], Comparison[Comparison] = "Same period last year" )
+			VAR diff = DIVIDE ( now - lastYear, lastYear )
+			VAR arrow = IF ( diff > 0.0005, "▲ ", IF ( diff < -0.0005, "▼ ", "■ " ) )
+			RETURN IF ( NOT ISBLANK ( lastYear ) && NOT ISBLANK ( now ), arrow & FORMAT ( ABS ( diff ), "0%" ) & "   ·   last year " & FORMAT ( lastYear, "#,0" ), "No earlier period to compare" )
+		displayFolder: Report text
+
+	/// Colour of the change line: always grey, Claims reported going up is neither good nor bad.
+	measure 'Claims reported vs last year color' = "#5b6675"
+		displayFolder: Report text
+
+	/// "▲ 29% · last year $11.15M": Claims closed against the same period last year, for the KPI card.
+	measure 'Claims closed vs last year' =
+			VAR now = [Claims closed]
+			VAR lastYear = CALCULATE ( [Claims closed], Comparison[Comparison] = "Same period last year" )
+			VAR diff = DIVIDE ( now - lastYear, lastYear )
+			VAR arrow = IF ( diff > 0.0005, "▲ ", IF ( diff < -0.0005, "▼ ", "■ " ) )
+			RETURN IF ( NOT ISBLANK ( lastYear ) && NOT ISBLANK ( now ), arrow & FORMAT ( ABS ( diff ), "0%" ) & "   ·   last year " & FORMAT ( lastYear, "#,0" ), "No earlier period to compare" )
+		displayFolder: Report text
+
+	/// Colour of the change line: blue when Claims closed moved the good way, orange the bad way, grey for no judgement.
+	measure 'Claims closed vs last year color' =
+			VAR now = [Claims closed]
+			VAR lastYear = CALCULATE ( [Claims closed], Comparison[Comparison] = "Same period last year" )
+			VAR diff = now - lastYear
+			RETURN IF ( ISBLANK ( lastYear ) || ABS ( now - lastYear ) < 0.0000001, "#5b6675", IF ( diff > 0, "#1c5cab", "#c4501f" ) )
+		displayFolder: Report text
+
+	/// "▲ 29% · last year $11.15M": Open claims against the same period last year, for the KPI card.
+	measure 'Open claims vs last year' =
+			VAR now = [Open claims]
+			VAR lastYear = CALCULATE ( [Open claims], Comparison[Comparison] = "Same period last year" )
+			VAR diff = DIVIDE ( now - lastYear, lastYear )
+			VAR arrow = IF ( diff > 0.0005, "▲ ", IF ( diff < -0.0005, "▼ ", "■ " ) )
+			RETURN IF ( NOT ISBLANK ( lastYear ) && NOT ISBLANK ( now ), arrow & FORMAT ( ABS ( diff ), "0%" ) & "   ·   last year " & FORMAT ( lastYear, "#,0" ), "No earlier period to compare" )
+		displayFolder: Report text
+
+	/// Colour of the change line: blue when Open claims moved the good way, orange the bad way, grey for no judgement.
+	measure 'Open claims vs last year color' =
+			VAR now = [Open claims]
+			VAR lastYear = CALCULATE ( [Open claims], Comparison[Comparison] = "Same period last year" )
+			VAR diff = lastYear - now
+			RETURN IF ( ISBLANK ( lastYear ) || ABS ( now - lastYear ) < 0.0000001, "#5b6675", IF ( diff > 0, "#1c5cab", "#c4501f" ) )
+		displayFolder: Report text
+
+	/// "▲ 29% · last year $11.15M": Average days to decide against the same period last year, for the KPI card.
+	measure 'Average days to decide vs last year' =
+			VAR now = [Average days to decide]
+			VAR lastYear = CALCULATE ( [Average days to decide], Comparison[Comparison] = "Same period last year" )
+			VAR diff = DIVIDE ( now - lastYear, lastYear )
+			VAR arrow = IF ( diff > 0.0005, "▲ ", IF ( diff < -0.0005, "▼ ", "■ " ) )
+			RETURN IF ( NOT ISBLANK ( lastYear ) && NOT ISBLANK ( now ), arrow & FORMAT ( ABS ( diff ), "0%" ) & "   ·   last year " & FORMAT ( lastYear, "0.0" ), "No earlier period to compare" )
+		displayFolder: Report text
+
+	/// Colour of the change line: blue when Average days to decide moved the good way, orange the bad way, grey for no judgement.
+	measure 'Average days to decide vs last year color' =
+			VAR now = [Average days to decide]
+			VAR lastYear = CALCULATE ( [Average days to decide], Comparison[Comparison] = "Same period last year" )
+			VAR diff = lastYear - now
+			RETURN IF ( ISBLANK ( lastYear ) || ABS ( now - lastYear ) < 0.0000001, "#5b6675", IF ( diff > 0, "#1c5cab", "#c4501f" ) )
+		displayFolder: Report text
+
+	/// "▲ 29% · last year $11.15M": Still to pay on open claims against the same period last year, for the KPI card.
+	measure 'Still to pay on open claims vs last year' =
+			VAR now = [Still to pay on open claims]
+			VAR lastYear = CALCULATE ( [Still to pay on open claims], Comparison[Comparison] = "Same period last year" )
+			VAR diff = DIVIDE ( now - lastYear, lastYear )
+			VAR arrow = IF ( diff > 0.0005, "▲ ", IF ( diff < -0.0005, "▼ ", "■ " ) )
+			RETURN IF ( NOT ISBLANK ( lastYear ) && NOT ISBLANK ( now ), arrow & FORMAT ( ABS ( diff ), "0%" ) & "   ·   last year " & IF ( ABS ( lastYear ) >= 1000000, FORMAT ( lastYear / 1000000, "$#,0.00" ) & "M", FORMAT ( lastYear, "$#,0" ) ), "No earlier period to compare" )
+		displayFolder: Report text
+
+	/// Colour of the change line: always grey, Still to pay on open claims going up is neither good nor bad.
+	measure 'Still to pay on open claims vs last year color' = "#5b6675"
+		displayFolder: Report text
+
+	/// "▲ 29% · last year $11.15M": Active customers against the same period last year, for the KPI card.
+	measure 'Active customers vs last year' =
+			VAR now = [Active customers]
+			VAR lastYear = CALCULATE ( [Active customers], Comparison[Comparison] = "Same period last year" )
+			VAR diff = DIVIDE ( now - lastYear, lastYear )
+			VAR arrow = IF ( diff > 0.0005, "▲ ", IF ( diff < -0.0005, "▼ ", "■ " ) )
+			RETURN IF ( NOT ISBLANK ( lastYear ) && NOT ISBLANK ( now ), arrow & FORMAT ( ABS ( diff ), "0%" ) & "   ·   last year " & FORMAT ( lastYear, "#,0" ), "No earlier period to compare" )
+		displayFolder: Report text
+
+	/// Colour of the change line: blue when Active customers moved the good way, orange the bad way, grey for no judgement.
+	measure 'Active customers vs last year color' =
+			VAR now = [Active customers]
+			VAR lastYear = CALCULATE ( [Active customers], Comparison[Comparison] = "Same period last year" )
+			VAR diff = now - lastYear
+			RETURN IF ( ISBLANK ( lastYear ) || ABS ( now - lastYear ) < 0.0000001, "#5b6675", IF ( diff > 0, "#1c5cab", "#c4501f" ) )
+		displayFolder: Report text
+
+	/// "▲ 29% · last year $11.15M": New customers against the same period last year, for the KPI card.
+	measure 'New customers vs last year' =
+			VAR now = [New customers]
+			VAR lastYear = CALCULATE ( [New customers], Comparison[Comparison] = "Same period last year" )
+			VAR diff = DIVIDE ( now - lastYear, lastYear )
+			VAR arrow = IF ( diff > 0.0005, "▲ ", IF ( diff < -0.0005, "▼ ", "■ " ) )
+			RETURN IF ( NOT ISBLANK ( lastYear ) && NOT ISBLANK ( now ), arrow & FORMAT ( ABS ( diff ), "0%" ) & "   ·   last year " & FORMAT ( lastYear, "#,0" ), "No earlier period to compare" )
+		displayFolder: Report text
+
+	/// Colour of the change line: blue when New customers moved the good way, orange the bad way, grey for no judgement.
+	measure 'New customers vs last year color' =
+			VAR now = [New customers]
+			VAR lastYear = CALCULATE ( [New customers], Comparison[Comparison] = "Same period last year" )
+			VAR diff = now - lastYear
+			RETURN IF ( ISBLANK ( lastYear ) || ABS ( now - lastYear ) < 0.0000001, "#5b6675", IF ( diff > 0, "#1c5cab", "#c4501f" ) )
+		displayFolder: Report text
+
+	/// "▲ 29% · last year $11.15M": Retention against the same period last year, for the KPI card.
+	measure 'Retention vs last year' =
+			VAR now = [Retention]
+			VAR lastYear = CALCULATE ( [Retention], Comparison[Comparison] = "Same period last year" )
+			VAR diff = now - lastYear
+			VAR arrow = IF ( diff > 0.0005, "▲ ", IF ( diff < -0.0005, "▼ ", "■ " ) )
+			RETURN IF ( NOT ISBLANK ( lastYear ) && NOT ISBLANK ( now ), arrow & FORMAT ( ABS ( diff ) * 100, "0.0" ) & " pts" & "   ·   last year " & FORMAT ( lastYear, "0.0%" ), "No earlier period to compare" )
+		displayFolder: Report text
+
+	/// Colour of the change line: blue when Retention moved the good way, orange the bad way, grey for no judgement.
+	measure 'Retention vs last year color' =
+			VAR now = [Retention]
+			VAR lastYear = CALCULATE ( [Retention], Comparison[Comparison] = "Same period last year" )
+			VAR diff = now - lastYear
+			RETURN IF ( ISBLANK ( lastYear ) || ABS ( now - lastYear ) < 0.0000001, "#5b6675", IF ( diff > 0, "#1c5cab", "#c4501f" ) )
+		displayFolder: Report text
+
+	/// "▲ 29% · last year $11.15M": Cancellations against the same period last year, for the KPI card.
+	measure 'Cancellations vs last year' =
+			VAR now = [Cancellations]
+			VAR lastYear = CALCULATE ( [Cancellations], Comparison[Comparison] = "Same period last year" )
+			VAR diff = DIVIDE ( now - lastYear, lastYear )
+			VAR arrow = IF ( diff > 0.0005, "▲ ", IF ( diff < -0.0005, "▼ ", "■ " ) )
+			RETURN IF ( NOT ISBLANK ( lastYear ) && NOT ISBLANK ( now ), arrow & FORMAT ( ABS ( diff ), "0%" ) & "   ·   last year " & FORMAT ( lastYear, "#,0" ), "No earlier period to compare" )
+		displayFolder: Report text
+
+	/// Colour of the change line: blue when Cancellations moved the good way, orange the bad way, grey for no judgement.
+	measure 'Cancellations vs last year color' =
+			VAR now = [Cancellations]
+			VAR lastYear = CALCULATE ( [Cancellations], Comparison[Comparison] = "Same period last year" )
+			VAR diff = lastYear - now
+			RETURN IF ( ISBLANK ( lastYear ) || ABS ( now - lastYear ) < 0.0000001, "#5b6675", IF ( diff > 0, "#1c5cab", "#c4501f" ) )
+		displayFolder: Report text
+
+	/// "▲ 29% · last year $11.15M": Customers who claimed % against the same period last year, for the KPI card.
+	measure 'Customers who claimed % vs last year' =
+			VAR now = [Customers who claimed %]
+			VAR lastYear = CALCULATE ( [Customers who claimed %], Comparison[Comparison] = "Same period last year" )
+			VAR diff = now - lastYear
+			VAR arrow = IF ( diff > 0.0005, "▲ ", IF ( diff < -0.0005, "▼ ", "■ " ) )
+			RETURN IF ( NOT ISBLANK ( lastYear ) && NOT ISBLANK ( now ), arrow & FORMAT ( ABS ( diff ) * 100, "0.0" ) & " pts" & "   ·   last year " & FORMAT ( lastYear, "0.0%" ), "No earlier period to compare" )
+		displayFolder: Report text
+
+	/// Colour of the change line: always grey, Customers who claimed % going up is neither good nor bad.
+	measure 'Customers who claimed % vs last year color' = "#5b6675"
+		displayFolder: Report text
+
+	/// Loss ratio bars and values: blue at or below the 65% target, orange above it.
+	measure 'Loss ratio color' = IF ( [Loss ratio] > [Loss ratio target], "#eb6834", "#2a78d6" )
+		displayFolder: Report text
+
+	/// The chosen period in words, with the same period last year: "Jan 1 – Nov 3, 2026 vs Jan 1 – Nov 3, 2025".
+	measure 'Period label' =
+			VAR firstDay = [Period start]
+			VAR lastDay = [Period end]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( lastDay ),
+			        FORMAT ( firstDay, "mmm d" ) & " – " & FORMAT ( lastDay, "mmm d, yyyy" ) & "  vs  "
+			            & FORMAT ( EDATE ( firstDay, -12 ), "mmm d" ) & " – " & FORMAT ( EDATE ( lastDay, -12 ), "mmm d, yyyy" )
+			    )
+		displayFolder: Report text
+
+	/// One sentence on what changed: the loss ratio against last year, the family (or, within one family, the product) whose loss ratio changed most, and written premium.
+	measure 'Business summary' =
+			VAR lr = [Loss ratio]
+			VAR lrLastYear = CALCULATE ( [Loss ratio], Comparison[Comparison] = "Same period last year" )
+			VAR written = [Written premium]
+			VAR writtenLastYear = CALCULATE ( [Written premium], Comparison[Comparison] = "Same period last year" )
+			VAR byFamily =
+			    FILTER (
+			        ADDCOLUMNS (
+			            ADDCOLUMNS (
+			                VALUES ( dim_product[family] ),
+			                "@now", [Loss ratio],
+			                "@last", CALCULATE ( [Loss ratio], Comparison[Comparison] = "Same period last year" )
+			            ),
+			            "@diff", [@now] - [@last]
+			        ),
+			        NOT ISBLANK ( [@now] ) && NOT ISBLANK ( [@last] )
+			    )
+			VAR byProduct =
+			    FILTER (
+			        ADDCOLUMNS (
+			            ADDCOLUMNS (
+			                VALUES ( dim_product[product] ),
+			                "@now", [Loss ratio],
+			                "@last", CALCULATE ( [Loss ratio], Comparison[Comparison] = "Same period last year" )
+			            ),
+			            "@diff", [@now] - [@last]
+			        ),
+			        NOT ISBLANK ( [@now] ) && NOT ISBLANK ( [@last] )
+			    )
+			VAR oneFamily = COUNTROWS ( byFamily ) = 1
+			VAR leadingFamily = TOPN ( 1, byFamily, ABS ( [@diff] ), DESC )
+			VAR leadingProduct = TOPN ( 1, byProduct, ABS ( [@diff] ), DESC )
+			VAR movers = IF ( oneFamily, COUNTROWS ( byProduct ), COUNTROWS ( byFamily ) )
+			VAR topName = IF ( oneFamily, MAXX ( leadingProduct, dim_product[product] ), MAXX ( leadingFamily, dim_product[family] ) )
+			VAR topNow = IF ( oneFamily, MAXX ( leadingProduct, [@now] ), MAXX ( leadingFamily, [@now] ) )
+			VAR topDiff = IF ( oneFamily, MAXX ( leadingProduct, [@diff] ), MAXX ( leadingFamily, [@diff] ) )
+			VAR writtenChange = DIVIDE ( written - writtenLastYear, writtenLastYear )
+			RETURN
+			    IF (
+			        ISBLANK ( lr ),
+			        "No earned premium in this selection.",
+			        "Loss ratio " & FORMAT ( lr, "0.0%" )
+			            & IF (
+			                NOT ISBLANK ( lrLastYear ),
+			                IF ( lr >= lrLastYear, ", up ", ", down " ) & FORMAT ( ABS ( lr - lrLastYear ) * 100, "0.0" ) & " pts on last year ("
+			                    & FORMAT ( lrLastYear, "0.0%" ) & ")"
+			            )
+			            & IF ( lr > [Loss ratio target], ", above the 65% target", ", within the 65% target" )
+			            & IF (
+			                NOT ISBLANK ( topName ) && movers > 1,
+			                ". Biggest change: " & topName & ", " & FORMAT ( topNow, "0.0%" ) & " ("
+			                    & IF ( topDiff >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( topDiff ) * 100, "0.0" ) & " pts)"
+			            )
+			            & IF (
+			                NOT ISBLANK ( writtenLastYear ),
+			                ". Written premium " & IF ( writtenChange >= 0, "up ", "down " ) & FORMAT ( ABS ( writtenChange ), "0%" )
+			            )
+			            & "."
+			    )
+		displayFolder: Report text
+
+	/// Average days to decide: orange when any family shown decides slower than its target (10 days; 60 for liability).
+	measure 'Days to decide color' = IF ( [Days to decide on track] == 0, "#c4501f", "#1b2430" )
+		displayFolder: Report text
+
+	/// Open claims by age: the "Over 90" column orange, the others blue.
+	measure 'Age bucket color' = IF ( SELECTEDVALUE ( fact_open_claims_monthly[age_bucket] ) = "Over 90", "#eb6834", "#2a78d6" )
+		displayFolder: Report text
+
+	/// One sentence on the claims workload: reported against closed (is the pile growing?), open claims and how many are old, and the family slowest against its own target.
+	measure 'Claims summary' =
+			VAR reported = [Claims reported]
+			VAR closed = [Claims closed]
+			VAR openNow = [Open claims]
+			VAR byFamily =
+			    FILTER (
+			        ADDCOLUMNS (
+			            VALUES ( dim_product[family] ),
+			            "@days", [Average days to decide],
+			            "@target", IF ( CALCULATE ( COUNTROWS ( dim_product ), dim_product[is_liability] ) > 0, 60, 10 )
+			        ),
+			        NOT ISBLANK ( [@days] ) && NOT ISBLANK ( dim_product[family] )
+			    )
+			VAR slowest = TOPN ( 1, byFamily, [@days] - [@target], DESC )
+			VAR slowName = MAXX ( slowest, dim_product[family] )
+			VAR slowDays = MAXX ( slowest, [@days] )
+			VAR slowTarget = MAXX ( slowest, [@target] )
+			RETURN
+			    IF (
+			        ISBLANK ( reported ) && ISBLANK ( openNow ),
+			        "No claims in this selection.",
+			        FORMAT ( reported + 0, "#,0" ) & " claims reported, " & FORMAT ( closed + 0, "#,0" ) & " closed or denied: "
+			            & IF (
+			                reported > closed,
+			                FORMAT ( reported - closed, "#,0" ) & " more in the pile",
+			                FORMAT ( closed - reported, "#,0" ) & " fewer in the pile"
+			            )
+			            & ". " & FORMAT ( openNow + 0, "#,0" ) & " open at the period end, "
+			            & FORMAT ( [Open over 90 days %], "0%" ) & " of them over 90 days (target under 10%)"
+			            & IF (
+			                NOT ISBLANK ( slowName ) && slowDays > slowTarget,
+			                ". Slowest against its target: " & slowName & ", " & FORMAT ( slowDays, "0" ) & " days to decide (target "
+			                    & slowTarget & ")",
+			                IF ( NOT ISBLANK ( slowName ), ". Every family decides within its target" )
+			            )
+			            & "."
+			    )
+		displayFolder: Report text
+
+	/// Claims over the 5 years up to the period's last day (as a loss run looks back), for the "most claims" table.
+	measure 'Claims, last 5 years' =
+			VAR lastDay = [Period end]
+			RETURN IF ( NOT ISBLANK ( lastDay ), CALCULATE ( [Claims], DATESBETWEEN ( dim_date[date], EDATE ( lastDay, -60 ) + 1, lastDay ) ) )
+		formatString: #,0
+		displayFolder: Customers
+
+	/// Total cost of claims over the 5 years up to the period's last day (as a loss run looks back), for the "most claims" table.
+	measure 'Total cost, last 5 years' =
+			VAR lastDay = [Period end]
+			RETURN IF ( NOT ISBLANK ( lastDay ), CALCULATE ( [Total cost of claims], DATESBETWEEN ( dim_date[date], EDATE ( lastDay, -60 ) + 1, lastDay ) ) )
+		formatString: \$#,0
+		displayFolder: Customers
+
+	/// Earned premium over the 5 years up to the period's last day (as a loss run looks back), for the "most claims" table.
+	measure 'Earned premium, last 5 years' =
+			VAR lastDay = [Period end]
+			RETURN IF ( NOT ISBLANK ( lastDay ), CALCULATE ( [Earned premium], DATESBETWEEN ( dim_date[date], EDATE ( lastDay, -60 ) + 1, lastDay ) ) )
+		formatString: \$#,0
+		displayFolder: Customers
+
+	/// Total cost ÷ earned premium over the 5 years up to the period's last day.
+	measure 'Loss ratio, last 5 years' = DIVIDE ( [Total cost, last 5 years], [Earned premium, last 5 years] )
+		formatString: 0.0%
+		displayFolder: Customers
+
+	/// Loss ratio over 5 years: orange above the 65% target.
+	measure 'Loss ratio, last 5 years color' = IF ( [Loss ratio, last 5 years] > [Loss ratio target], "#c4501f", "#1b2430" )
+		displayFolder: Report text
+
+	/// Retention: orange below the 85% target.
+	measure 'Retention color' = IF ( NOT ISBLANK ( [Retention] ) && [Retention] < [Retention target], "#c4501f", "#1b2430" )
+		displayFolder: Report text
+
+	/// One sentence on customers: active (and the change on last year), new and lost, retention against its target, who claimed, and how many have many claims.
+	measure 'Customers summary' =
+			VAR active = [Active customers]
+			VAR activeLastYear = CALCULATE ( [Active customers], Comparison[Comparison] = "Same period last year" )
+			VAR change = DIVIDE ( active - activeLastYear, activeLastYear )
+			VAR retention = [Retention]
+			RETURN
+			    IF (
+			        ISBLANK ( active ),
+			        "No customers in this selection.",
+			        FORMAT ( active, "#,0" ) & " active customers"
+			            & IF ( NOT ISBLANK ( activeLastYear ), " (" & IF ( change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( change ), "0%" ) & " on last year)" )
+			            & ": " & FORMAT ( [New customers] + 0, "#,0" ) & " new, " & FORMAT ( [Lost customers] + 0, "#,0" ) & " lost"
+			            & IF (
+			                NOT ISBLANK ( retention ),
+			                ". Retention " & FORMAT ( retention, "0.0%" )
+			                    & IF ( retention >= [Retention target], ", on target (85%)", ", below the 85% target" )
+			            )
+			            & ". " & FORMAT ( [Customers who claimed %], "0.0%" ) & " of them claimed in the period; "
+			            & FORMAT ( [Customers with 3+ claims] + 0, "#,0" ) & " have 3 or more claims in 5 years."
+			    )
+		displayFolder: Report text
+
+	column refreshed_at
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: refreshed_at
+
+	column refreshed_text
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: refreshed_text
+
+	column data_as_of
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: data_as_of
+
+	partition etl_refresh = entity
+		mode: directLake
+		source
+			entityName: etl_refresh
+			expressionSource: 'DirectLake - lh_gold'

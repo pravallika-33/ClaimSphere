@@ -1,0 +1,51 @@
+/// Customers on each snapshot day: policies in force, active, new, lost.
+table fact_customer_monthly
+
+	column customer_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column snapshot_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: snapshot_date
+
+	column is_today
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_today
+
+	column policies_in_force
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: policies_in_force
+
+	column is_active
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_active
+
+	column is_new
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_new
+
+	column is_lost
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_lost
+
+	partition fact_customer_monthly = entity
+		mode: directLake
+		source
+			entityName: fact_customer_monthly
+			expressionSource: 'DirectLake - lh_gold'

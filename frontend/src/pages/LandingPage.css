@@ -1,0 +1,116 @@
+.landing-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+}
+
+.landing-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 32px;
+  background-color: var(--color-primary-light);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-primary);
+}
+
+.landing-logo {
+  width: 30px;
+  height: 30px;
+}
+
+.landing-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.landing-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  padding: 24px;
+}
+
+.landing-tagline {
+  color: var(--color-text-secondary);
+  font-size: 1.05rem;
+  margin: 0 0 8px;
+}
+
+.landing-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.landing-cta:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.landing-cta:active {
+  transform: scale(0.98);
+}
+
+.landing-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 20px;
+  background-color: var(--color-primary-light);
+  border-top: 1px solid var(--color-border);
+}
+
+.landing-footer-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.landing-footer-link:hover {
+  opacity: 1;
+  color: var(--color-primary-hover);
+}
+
+/* "New to ClaimSphere? Create an account" (C1) */
+.landing-new {
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+}
+
+.landing-new-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

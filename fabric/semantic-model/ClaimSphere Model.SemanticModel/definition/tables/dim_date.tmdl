@@ -1,0 +1,91 @@
+/// Calendar, every day 2021–2027 (the marked date table).
+table dim_date
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date
+
+	column date_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column quarter_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quarter_label
+		sortByColumn: quarter
+
+	column year_quarter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: year_quarter
+
+	column month
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: month
+
+	column month_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+	column year_month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column month_end
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: month_end
+
+	column day_of_year
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: day_of_year
+
+	column is_to_date
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_to_date
+
+	column is_past
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_past
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			expressionSource: 'DirectLake - lh_gold'

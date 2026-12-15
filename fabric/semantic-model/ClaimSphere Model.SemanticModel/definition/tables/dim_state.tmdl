@@ -1,0 +1,18 @@
+/// States the policies are written in.
+table dim_state
+
+	column state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state
+
+	column state_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state_name
+
+	partition dim_state = entity
+		mode: directLake
+		source
+			entityName: dim_state
+			expressionSource: 'DirectLake - lh_gold'

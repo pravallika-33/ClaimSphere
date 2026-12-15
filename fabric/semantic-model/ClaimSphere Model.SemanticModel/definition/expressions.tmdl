@@ -1,0 +1,6 @@
+/// lh_gold in OneLake (workspace "ClaimSphere Analytics"). Direct Lake on OneLake reads its Delta tables.
+expression 'DirectLake - lh_gold' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/2c1eb165-765a-4ce4-a86b-03e41e9aa014/2d1b502b-e1be-4be1-940d-61bfbcd1d78a", [HierarchicalNavigation=true])
+		in
+		    Source

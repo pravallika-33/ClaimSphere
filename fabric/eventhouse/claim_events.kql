@@ -1,0 +1,3 @@
+// The table the Live dashboard reads: one row per event from ClaimSphere (stage 10). The first ten columns match LiveEvent
+// in the app; the last three are added by the Eventstream. Created before the first event, or the Eventstream guesses the types.
+.create-merge table claim_events (eventType:string, occurredAt:datetime, claimNumber:string, policyNumber:string, product:string, family:string, state:string, status:string, amount:real, moneyType:string, EventProcessedUtcTime:datetime, PartitionId:long, EventEnqueuedUtcTime:datetime)

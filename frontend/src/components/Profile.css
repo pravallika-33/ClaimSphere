@@ -1,0 +1,87 @@
+.profile-header-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.profile-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c6bb0 0%, #4e3f75 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.profile-name {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.profile-role {
+  margin: 2px 0 0;
+}
+
+.profile-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile-card h3 {
+  margin-bottom: 16px;
+}
+
+.profile-card-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.profile-card-heading-row h3 {
+  margin-bottom: 0;
+}
+
+.profile-form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.profile-password-row {
+  display: flex;
+  gap: 8px;
+}
+
+.profile-password-row input {
+  flex: 1;
+}
+
+.profile-show-password {
+  background-color: #ffffff;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* One label/value row in the Personal Details card. */
+.claim-detail {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  padding: 4px 0;
+}
+
+.claim-detail strong {
+  color: var(--color-text);
+}

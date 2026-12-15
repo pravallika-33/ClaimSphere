@@ -1,0 +1,121 @@
+{
+  "properties": {
+    "description": "Stage 9d: every 2 hours (not at 2 am): changed rows to bronze, then silver, gold, checks, then the dashboards' model",
+    "activities": [
+      {
+        "name": "Copy changes to bronze",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "c1622a8f-f6f6-4073-a21c-2c39898d274a",
+          "workspaceId": "2c1eb165-765a-4ce4-a86b-03e41e9aa014",
+          "parameters": {
+            "mode": {
+              "value": "changes",
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "Build silver",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Copy changes to bronze",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "a6c368f8-da94-468e-9119-4c2938c0d4bd",
+          "workspaceId": "2c1eb165-765a-4ce4-a86b-03e41e9aa014"
+        }
+      },
+      {
+        "name": "Build gold",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Build silver",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "5ab860f6-f176-45fb-b131-263f85797f1b",
+          "workspaceId": "2c1eb165-765a-4ce4-a86b-03e41e9aa014"
+        }
+      },
+      {
+        "name": "Check the layers agree",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Build gold",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "bdb982cc-f594-4bf1-8b0c-1e18f5a49c1d",
+          "workspaceId": "2c1eb165-765a-4ce4-a86b-03e41e9aa014"
+        }
+      },
+      {
+        "name": "Refresh the dashboards",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Check the layers agree",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:30:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "cb777507-cf15-47cd-8518-5a329e3cb525",
+          "workspaceId": "2c1eb165-765a-4ce4-a86b-03e41e9aa014"
+        }
+      }
+    ]
+  }
+}

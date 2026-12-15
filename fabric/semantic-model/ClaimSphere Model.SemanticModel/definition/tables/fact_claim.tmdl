@@ -1,0 +1,348 @@
+/// One row per claim: dates, status today, money today (paid, recovered, still to pay).
+table fact_claim
+
+	/// Payments on the claims with a date of loss in the period, as of today.
+	measure Paid = SUM ( fact_claim[paid_today] )
+		formatString: \$#,0
+		displayFolder: Claims cost
+
+	/// Money got back (e.g. from the other driver's insurer) on the claims with a date of loss in the period.
+	measure Recovered = SUM ( fact_claim[recovered_today] )
+		formatString: \$#,0
+		displayFolder: Claims cost
+
+	/// Still set aside for the claims with a date of loss in the period: reserves − payments, today.
+	measure 'Still to pay' = SUM ( fact_claim[still_to_pay_today] )
+		formatString: \$#,0
+		displayFolder: Claims cost
+
+	/// Paid − recovered + still to pay, today, for the claims with a date of loss in the period (decision 9.8).
+	measure 'Total cost of claims' = SUM ( fact_claim[total_cost_today] )
+		formatString: \$#,0
+		displayFolder: Claims cost
+
+	/// Total cost of claims ÷ earned premium. For liability it includes defence costs ("Loss & defence ratio").
+	measure 'Loss ratio' = DIVIDE ( [Total cost of claims], [Earned premium] )
+		formatString: 0.0%
+		displayFolder: Claims cost
+
+	/// "Loss & defence ratio" when only liability is chosen, otherwise "Loss ratio": the title for the ratio.
+	measure 'Ratio label' = SELECTEDVALUE ( dim_product[ratio_label], "Loss ratio" )
+		displayFolder: Claims cost
+
+	/// Claims with a date of loss in the period.
+	measure Claims = COUNTROWS ( fact_claim )
+		formatString: #,0
+		displayFolder: Claims cost
+
+	/// Claims per 100 policy-years (100 policies in force for a whole year).
+	measure Frequency = DIVIDE ( [Claims], [Policy-years] ) * 100
+		formatString: 0.0
+		displayFolder: Claims cost
+
+	/// Claims reported (created in the app) in the period, by New Jersey date.
+	measure 'Claims reported' = CALCULATE ( COUNTROWS ( fact_claim ), USERELATIONSHIP ( fact_claim[reported_on], dim_date[date] ) )
+		formatString: #,0
+		displayFolder: Claims operations
+
+	/// Claims that left the open pile in the period: closed (by closing date) or denied (by decision date; a denial has no closing date).
+	measure 'Claims closed' =
+			CALCULATE (
+			    COUNTROWS ( fact_claim ),
+			    USERELATIONSHIP ( fact_claim[closed_on], dim_date[date] ),
+			    NOT ISBLANK ( fact_claim[closed_on] )
+			)
+			    + CALCULATE (
+			        COUNTROWS ( fact_claim ),
+			        USERELATIONSHIP ( fact_claim[decided_on], dim_date[date] ),
+			        NOT ISBLANK ( fact_claim[decided_on] ),
+			        fact_claim[is_denied]
+			    )
+		formatString: #,0
+		displayFolder: Claims operations
+
+	/// Claims approved or denied in the period (by decision date).
+	measure 'Claims decided' =
+			CALCULATE (
+			    COUNTROWS ( fact_claim ),
+			    USERELATIONSHIP ( fact_claim[decided_on], dim_date[date] ),
+			    NOT ISBLANK ( fact_claim[decided_on] )
+			)
+		formatString: #,0
+		displayFolder: Claims operations
+
+	/// Average days from reported to the decision, for claims decided in the period. Target: 10 or fewer (car, home), 60 or fewer (liability).
+	measure 'Average days to decide' =
+			CALCULATE ( AVERAGE ( fact_claim[days_to_decide] ), USERELATIONSHIP ( fact_claim[decided_on], dim_date[date] ) )
+		formatString: 0.0
+		displayFolder: Claims operations
+
+	/// Average days from reported to closed, for claims closed in the period.
+	measure 'Average days to close' =
+			CALCULATE ( AVERAGE ( fact_claim[days_to_close] ), USERELATIONSHIP ( fact_claim[closed_on], dim_date[date] ) )
+		formatString: 0.0
+		displayFolder: Claims operations
+
+	/// Denied ÷ decided, for claims decided in the period.
+	measure '% denied' =
+			DIVIDE (
+			    CALCULATE ( [Claims decided], fact_claim[is_denied] ) + 0,
+			    [Claims decided]
+			)
+		formatString: 0.0%
+		displayFolder: Claims operations
+
+	/// Average cost of a claim that costs something: total cost ÷ claims with a total cost above $0 (denied and $0 claims left out).
+	measure Severity = DIVIDE ( [Total cost of claims], CALCULATE ( [Claims], fact_claim[total_cost_today] > 0 ) )
+		formatString: \$#,0
+		displayFolder: Claims cost
+
+	column claim_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: claim_id
+
+	column claim_number
+		dataType: string
+		summarizeBy: none
+		sourceColumn: claim_number
+
+	column policy_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: policy_id
+
+	column term_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: term_id
+
+	column customer_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column product_code
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_code
+
+	column state
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: state
+
+	column adjuster_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: adjuster_id
+
+	column claimant_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: claimant_type
+
+	column claimant
+		dataType: string
+		summarizeBy: none
+		sourceColumn: claimant
+
+	column cause
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cause
+
+	column what_happened
+		dataType: string
+		summarizeBy: none
+		sourceColumn: what_happened
+
+	column date_of_loss
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date_of_loss
+
+	column reported_on
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: reported_on
+
+	column decided_on
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: decided_on
+
+	column closed_on
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: closed_on
+
+	column days_to_decide
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: days_to_decide
+
+	column days_to_close
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: days_to_close
+
+	column report_delay_days
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: report_delay_days
+
+	column status_code
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: status_code
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	column first_decision
+		dataType: string
+		summarizeBy: none
+		sourceColumn: first_decision
+
+	column is_open
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_open
+
+	column is_denied
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_denied
+
+	column closed_without_payment
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: closed_without_payment
+
+	column is_liability
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_liability
+
+	column claimed
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: claimed
+
+	column estimated
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: estimated
+
+	column paid_today
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: paid
+
+	column recovered_today
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: recovered
+
+	column still_to_pay_today
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: still_to_pay
+
+	column total_cost_today
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: total_cost
+
+	column lawsuit_filed
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: lawsuit_filed
+
+	column injury
+		dataType: string
+		summarizeBy: none
+		sourceColumn: injury
+
+	column lost_time
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: lost_time
+
+	column term_year
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: term_year
+
+	column loss_year
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: loss_year
+
+	column term_start
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: term_start
+
+	column term_end
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: term_end
+
+	column lawsuit_filed_on
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: lawsuit_filed_on
+
+	column body_part
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: body_part
+
+	partition fact_claim = entity
+		mode: directLake
+		source
+			entityName: fact_claim
+			expressionSource: 'DirectLake - lh_gold'

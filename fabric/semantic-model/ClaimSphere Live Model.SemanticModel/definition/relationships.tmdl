@@ -1,0 +1,16 @@
+relationship events_segment
+	fromColumn: Events.segmentKey
+	toColumn: Segments.segmentKey
+
+relationship claims_segment
+	fromColumn: Claims.segmentKey
+	toColumn: Segments.segmentKey
+
+relationship openbyhour_segment
+	fromColumn: OpenByHour.segmentKey
+	toColumn: Segments.segmentKey
+
+relationship paidrunning_segment
+	fromColumn: PaidRunning.segmentKey
+	toColumn: Segments.segmentKey
+

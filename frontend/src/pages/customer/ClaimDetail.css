@@ -1,0 +1,392 @@
+.claim-detail-page {
+  max-width: 100%;
+}
+
+.claim-detail-back {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Title block */
+
+.claim-detail-titleblock {
+  margin-bottom: 32px;
+}
+
+.claim-detail-titleblock-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.claim-detail-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.claim-detail-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* Claim Progress timeline */
+
+/* Section blocks — light floating cards on the gradient background */
+
+.claim-detail-block {
+  background-color: rgba(255, 255, 255, 0.75);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.claim-detail-block:last-child {
+  margin-bottom: 0;
+}
+
+.claim-detail-block h4,
+.claim-detail-fact-block h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a15c86;
+  margin: 0 0 12px;
+}
+
+.claim-detail-heading-icon {
+  flex-shrink: 0;
+}
+
+.claim-detail-block-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.claim-detail-block-heading-row h4 {
+  margin-bottom: 0;
+}
+
+/* Narrative sections (Incident Details, Documents, Recent Updates) sit directly
+   on the page background — no card. */
+.claim-detail-block-plain {
+  background-color: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* Coverage & Decision keeps a tinted highlight — it's the section that carries
+   the actual outcome, worth more visual weight than plain narrative text. */
+.claim-detail-block-highlight {
+  background-color: #fdf1de;
+}
+
+.claim-detail-prose {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--color-text);
+  margin: 8px 0 0;
+}
+
+/* Action Required — the one section keeping a tinted inset container, full width */
+
+.claim-detail-action-required {
+  margin-bottom: 24px;
+  border: 1px solid rgba(236, 72, 153, 0.35);
+  background-color: #fdeef5;
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+
+.claim-detail-action-item {
+  padding: 12px 0;
+  border-top: 1px solid rgba(236, 72, 153, 0.2);
+}
+
+.claim-detail-action-item:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.claim-detail-action-message {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  margin-bottom: 10px;
+}
+
+.claim-detail-upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 360px;
+  margin-top: 12px;
+}
+
+.claim-detail-upload-form input[type='file'],
+.claim-detail-doctype-upload input[type='file'] {
+  max-width: 100%;
+}
+
+.claim-detail-doctype-upload {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.claim-detail-doctype-upload input[type='file'] {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Two-column body */
+
+.claim-detail-body {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 64px;
+}
+
+.claim-detail-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.claim-detail-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Documents table */
+
+.claim-detail-add-doc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.claim-detail-add-doc-btn:hover {
+  opacity: 1;
+  background-color: var(--color-primary-light);
+}
+
+.claim-detail-add-doc-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.claim-detail-document-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.claim-detail-document-table th {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  padding: 0 8px 8px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.claim-detail-document-table td {
+  padding: 10px 8px 10px 0;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.claim-detail-document-table tr:last-child td {
+  border-bottom: none;
+}
+
+.claim-detail-document-view,
+.claim-detail-document-upload-btn {
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Coverage & Decision */
+
+.claim-detail-coverage-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+
+.claim-detail-coverage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.9rem;
+}
+
+.claim-detail-coverage-row:first-child {
+  border-top: none;
+}
+
+.claim-detail-coverage-name {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.claim-detail-coverage-amounts {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+/* Sidebar fact blocks — light floating cards, matching .claim-detail-block */
+
+.claim-detail-fact-block {
+  background-color: #fdeef5;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 20px;
+}
+
+.claim-detail-fact-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.claim-detail-fact-sub {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  margin: 2px 0 0;
+}
+
+/* Recent Updates — full width, below the two-column body */
+
+.claim-detail-updates {
+  margin-top: 40px;
+}
+
+.claim-activity-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.claim-activity-item {
+  display: flex;
+  gap: 10px;
+}
+
+.claim-activity-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.claim-activity-text {
+  font-size: 0.85rem;
+  color: var(--color-text);
+  line-height: 1.4;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 1;
+}
+
+.claim-activity-date {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.claim-detail-view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.claim-detail-view-all-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+@media (max-width: 760px) {
+  .claim-detail-body {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .claim-detail-document-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+.claim-detail-settlement {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  background-color: var(--color-primary-light);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+}
+
+.claim-detail-settlement span {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+
+/* Home claims (LOB Phase 4c): paid now and after the repair */
+.claim-detail-payments {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+}

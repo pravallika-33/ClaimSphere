@@ -1,0 +1,48 @@
+{
+  "file": "sample-documents/CL03/to-upload/bmw-x5-repair-estimate.pdf",
+  "readableText": true,
+  "layout": {
+    "shopName": "Northgate Collision Center",
+    "estimateNumber": "E-30982",
+    "estimateDate": "2026-09-07",
+    "customerName": "Priya Nair",
+    "claimNumber": "CL03",
+    "policyNumber": "PA02",
+    "vin": "5UXCS25X9S0000003",
+    "plate": "NJ-BX2503",
+    "vehicleYear": 2025,
+    "vehicleMake": "BMW",
+    "vehicleModel": "X5",
+    "dateOfLoss": "2026-09-05",
+    "typeOfLoss": "Collision - multi-vehicle",
+    "pointOfImpact": "Front",
+    "total": 18200.00,
+    "lines": [
+      {
+        "description": "Front bumper / exterior repair",
+        "category": "BodyExterior",
+        "amount": 4500.00
+      },
+      {
+        "description": "Windshield / glass",
+        "category": "Glass",
+        "amount": 5400.00
+      },
+      {
+        "description": "Headlamp assembly",
+        "category": "Lighting",
+        "amount": 3000.00
+      },
+      {
+        "description": "Paint / refinish",
+        "category": "PaintRefinish",
+        "amount": 2500.00
+      },
+      {
+        "description": "Calibration / electronics (front camera, radar)",
+        "category": "CalibrationElectronics",
+        "amount": 2800.00
+      }
+    ]
+  }
+}

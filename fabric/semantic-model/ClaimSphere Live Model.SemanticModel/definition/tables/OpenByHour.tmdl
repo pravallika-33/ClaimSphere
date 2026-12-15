@@ -1,0 +1,29 @@
+/// Open claims at the end of each hour today. Read live from eh_live on every refresh.
+table OpenByHour
+
+	measure 'Open at hour' = SUM ( OpenByHour[openClaims] )
+		formatString: #,0
+		displayFolder: 2 Being decided
+
+	column hourNJ
+		dataType: dateTime
+		sourceColumn: hourNJ
+		summarizeBy: none
+
+	column segmentKey
+		dataType: string
+		sourceColumn: segmentKey
+		summarizeBy: none
+
+	column openClaims
+		dataType: int64
+		sourceColumn: openClaims
+		summarizeBy: none
+
+	partition OpenByHour = m
+		mode: directQuery
+		source =
+				let
+				    Source = AzureDataExplorer.Contents("https://trd-e3r2xvjmme2291stgg.z3.kusto.fabric.microsoft.com", "eh_live", "PbiOpenByHour()", [MaxRows=null, MaxSize=null, NoTruncate=null, AdditionalSetStatements=null])
+				in
+				    Source

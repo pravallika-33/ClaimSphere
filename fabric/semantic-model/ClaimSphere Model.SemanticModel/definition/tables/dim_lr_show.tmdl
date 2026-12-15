@@ -1,0 +1,19 @@
+/// Loss run: the cause chart's cost or claim count.
+table dim_lr_show
+
+	column show
+		dataType: string
+		summarizeBy: none
+		sourceColumn: show
+		sortByColumn: sort_order
+
+	column sort_order
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	partition dim_lr_show = entity
+		mode: directLake
+		source
+			entityName: dim_lr_show
+			expressionSource: 'DirectLake - lh_gold'

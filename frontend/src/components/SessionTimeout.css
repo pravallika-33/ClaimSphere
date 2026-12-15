@@ -1,0 +1,32 @@
+/* "Still there?" inactivity warning — same look as the app's other modals. */
+
+.session-timeout-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgba(32, 33, 36, 0.4);
+  backdrop-filter: blur(2px);
+}
+
+.session-timeout {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.session-timeout p {
+  line-height: 1.5;
+}
+
+.session-timeout-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}

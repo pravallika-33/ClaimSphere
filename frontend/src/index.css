@@ -1,0 +1,768 @@
+:root {
+  /* ClaimSphere design system palette. --color-accent is unchanged (still used by the
+     Adjuster/Admin Sidebar, which isn't redesigned yet). Everything else below matches
+     the agreed ClaimSphere UI/UX Design System. */
+  --color-primary: #5b4b8a;
+  --color-primary-hover: #7c6b83;
+  --color-primary-light: #f1eef7;
+  --color-bg: #fafaf9;
+  --color-accent: #84a98c;
+  --color-card: #ffffff;
+  --color-text: #202124;
+  --color-text-secondary: #686868;
+  --color-border: #e7e5e4;
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+  --color-error: #dc2626;
+  --color-info: #3b82f6;
+  --color-attention: #ec4899;
+
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Page frame: every page of a role shares one background and padding, set by its layout. */
+  --page-bg-adjuster: linear-gradient(180deg, #ceb8ea 0%, #a9d3d9 35%, #b9e0c2 70%, #d3edd8 100%);
+  /* Customer: the "Softer" option chosen 30 Nov 2026 (same pink → lavender, lighter). */
+  --page-bg-customer: linear-gradient(160deg, #f8edf5 0%, #ebe7f3 100%);
+  --page-padding: 28px 32px 32px;
+  --page-padding-mobile: 20px 16px 28px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+.card {
+  background-color: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 20px;
+}
+
+.page-heading {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.page-subtext {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.badge-success {
+  background-color: var(--color-success);
+}
+
+.badge-warning {
+  background-color: var(--color-warning);
+}
+
+.badge-error {
+  background-color: var(--color-error);
+}
+
+.badge-action-required {
+  background-color: var(--color-attention);
+}
+
+.error-text {
+  color: var(--color-error);
+}
+
+.success-text {
+  color: var(--color-success);
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 12px;
+}
+
+input,
+select,
+textarea {
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--color-text);
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.form-row label {
+  flex: 1;
+}
+
+button {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button.button-secondary {
+  background-color: #ffffff;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+button.button-danger {
+  background-color: var(--color-error);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stat-tile {
+  text-align: center;
+}
+
+.stat-tile .stat-value {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.stat-tile .stat-label {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+.dashboard-section-heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.workload-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 0.9rem;
+}
+
+.workload-row:last-child {
+  border-bottom: none;
+}
+
+/* ClaimSphere design system type scale, for new components. */
+.text-h1 {
+  font-size: 2rem; /* 32px */
+  font-weight: 700;
+}
+
+.text-h2 {
+  font-size: 1.5rem; /* 24px */
+  font-weight: 600;
+}
+
+.text-h3 {
+  font-size: 1.25rem; /* 20px */
+  font-weight: 600;
+}
+
+.text-h4 {
+  font-size: 1rem; /* 16px */
+  font-weight: 600;
+}
+
+.text-small {
+  font-size: 0.75rem; /* 12px */
+}
+
+.text-caption {
+  font-size: 0.6875rem; /* 11px */
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Shared page building blocks ----------
+   Content sits on the role gradient; group related fields in one translucent
+   cs-panel with hairline-separated cs-panel-section blocks instead of a card per group. */
+
+.cs-panel {
+  background: rgba(255, 255, 255, 0.62);
+  border-radius: 16px;
+}
+
+.cs-panel-section {
+  padding: 18px 22px;
+  border-top: 1px solid rgba(42, 36, 56, 0.12);
+}
+
+.cs-panel-section:first-child {
+  border-top: 0;
+}
+
+.cs-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #6b4fa0;
+}
+
+.cs-kv {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 24px;
+}
+
+.cs-kv > div > span {
+  display: block;
+  font-size: 0.75rem;
+  color: #544d62;
+}
+
+.cs-kv > div > b {
+  font-weight: 700;
+}
+
+.cs-kv .cs-wide {
+  grid-column: 1 / -1;
+}
+
+.cs-prose {
+  margin: 10px 0 0;
+  max-width: 78ch;
+  color: #4b4458;
+}
+
+.cs-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #4b4458;
+}
+
+/* Page header on the background: back link, title row, optional actions. */
+.cs-back {
+  color: #6b4fa0;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.cs-ph {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.cs-ph h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cs-ph-sub {
+  margin-top: 2px;
+  font-size: 13.5px;
+  color: #4b4458;
+}
+
+/* Buttons: pills. */
+.cs-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 12.5px;
+  background: #6b4fa0;
+  color: #fff;
+  cursor: pointer;
+}
+
+.cs-btn-ghost { background: rgba(255, 255, 255, 0.8); color: #6b4fa0; }
+.cs-btn-warn { background: #f6d3d0; color: #8f2b26; }
+.cs-btn-full { width: 100%; margin-top: 14px; }
+.cs-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.cs-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #6b4fa0;
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.cs-link:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.cs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Stat row: key facts with thin dividers (dashboard pattern). */
+.cs-stats {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
+
+.cs-stat {
+  padding: 0 24px;
+  border-left: 1px solid rgba(42, 36, 56, 0.18);
+}
+
+.cs-stat:first-child { padding-left: 0; border-left: 0; }
+
+.cs-stat-k {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b4fa0;
+}
+
+.cs-stat-v { margin-top: 2px; font-weight: 800; font-size: 15px; }
+.cs-stat-big { font-size: 22px; }
+
+/* Badges (status), dots (severity), tags (vehicle class, AI). */
+.cs-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.cs-badge-purple { background: rgba(107, 79, 160, 0.88); color: #fff; }
+.cs-badge-green { color: #2f7a4a; }
+.cs-badge-amber { color: #a0610f; }
+.cs-badge-red { color: #b23a34; }
+.cs-badge-teal { color: #3d6e78; }
+.cs-badge-grey { color: #5c5568; }
+
+.cs-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.cs-dot-high { background: #c0453f; }
+.cs-dot-med { background: #b9761f; }
+.cs-dot-low { background: #2f7a4a; }
+
+.cs-tag {
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #6b4fa0;
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.cs-tag-ai { background: #ece5fa; color: #5a3f8f; }
+
+/* Tabs and filters: pill tracks. */
+.cs-tabs {
+  display: inline-flex;
+  gap: 4px;
+  max-width: 100%;
+  padding: 4px;
+  overflow-x: auto;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.cs-tab {
+  border: 0;
+  background: none;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 13px;
+  color: #5a3f8f;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cs-tab-on { background: #fff; color: #2a2438; box-shadow: 0 1px 4px rgba(42, 36, 56, 0.12); }
+
+.cs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.cs-search {
+  flex: 1 1 220px;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 16px;
+  background: rgba(255, 255, 255, 0.6);
+  font: inherit;
+  font-size: 13px;
+}
+
+.cs-filter {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.55);
+  color: #5a3f8f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cs-filter-on { background: #6b4fa0; color: #fff; }
+
+/* Admin pages: the adjusters' frame, one column with even spacing. */
+.admin-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Admin dashboard workload. */
+.ad-workload-hint {
+  margin: -4px 0 8px;
+}
+
+.ad-full {
+  color: #b23a34;
+  font-weight: 700;
+}
+
+/* Admin fraud detection panel. */
+.fp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fp-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(42, 36, 56, 0.12);
+}
+
+.fp-list li:first-child {
+  border-top: 0;
+}
+
+.fp-progress {
+  display: block;
+  max-width: 320px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: #e9e5f0;
+  overflow: hidden;
+}
+
+.fp-progress span {
+  display: block;
+  height: 100%;
+  background: #6b4fa0;
+}
+
+.fp-actions {
+  margin-top: 12px;
+}
+
+/* Tables sit on the background: translucent alternating rows, no card around them. */
+.cs-table-wrap { overflow-x: auto; }
+
+.cs-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+  font-size: 13px;
+}
+
+.cs-table th {
+  padding: 9px 14px;
+  background: rgba(255, 255, 255, 0.4);
+  color: #6b4fa0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cs-table td { padding: 11px 14px; vertical-align: middle; }
+.cs-table th:first-child, .cs-table td:first-child { border-radius: 8px 0 0 8px; }
+.cs-table th:last-child, .cs-table td:last-child { border-radius: 0 8px 8px 0; }
+.cs-table tbody tr:nth-child(odd) td { background: rgba(255, 255, 255, 0.55); }
+.cs-table tbody tr:nth-child(even) td { background: rgba(255, 255, 255, 0.32); }
+.cs-table tfoot td { background: rgba(255, 255, 255, 0.75); font-weight: 800; }
+.cs-table .cs-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cs-table .cs-strong { font-weight: 800; }
+.cs-table .cs-actions { text-align: right; white-space: nowrap; }
+.cs-table .cs-actions > * + * { margin-left: 12px; }
+
+/* Several row actions: wrap onto a second line instead of overflowing the table. */
+.cs-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.cs-second {
+  display: block;
+  font-size: 12px;
+  color: #6b6478;
+}
+
+.cs-go {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #6b4fa0;
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Rail content: progress steps, activity feed, notes, checklists. */
+.cs-steps { list-style: none; margin: 0; padding: 0; }
+.cs-steps li { position: relative; padding: 0 0 12px 22px; font-size: 13px; }
+.cs-steps li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid rgba(42, 36, 56, 0.25);
+  border-radius: 50%;
+  background: #fff;
+}
+.cs-steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 16px;
+  bottom: 0;
+  width: 1px;
+  background: rgba(42, 36, 56, 0.18);
+}
+.cs-steps li.cs-done::before { background: #2f7a4a; border-color: #2f7a4a; }
+.cs-steps li.cs-now { font-weight: 800; }
+.cs-steps li.cs-now::before { background: #6b4fa0; border-color: #6b4fa0; }
+.cs-steps li.cs-todo { color: #6b6478; }
+.cs-steps small { margin-left: 4px; font-weight: 400; color: #6b6478; }
+
+.cs-feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 13px; }
+.cs-feed small { display: block; font-size: 11.5px; color: #6b6478; }
+
+.cs-note {
+  margin-bottom: 10px;
+  padding: 2px 0 2px 10px;
+  border-left: 3px solid rgba(107, 79, 160, 0.45);
+  font-size: 13px;
+}
+
+.cs-note small { color: #6b6478; }
+
+.cs-textarea {
+  width: 100%;
+  min-height: 60px;
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.85);
+  font: inherit;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.cs-checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 13px; }
+.cs-checklist li { display: grid; grid-template-columns: 18px 1fr; gap: 6px; }
+.cs-checklist .cs-ok { color: #2f7a4a; font-weight: 800; }
+.cs-checklist .cs-no { color: #a0610f; font-weight: 800; }
+.cs-checklist small { display: block; color: #6b6478; }
+
+.cs-line-ok { margin: 10px 0 0; font-size: 12.5px; font-weight: 700; color: #2f7a4a; }
+.cs-line-bad { margin: 10px 0 0; font-size: 12.5px; font-weight: 700; color: #8f2b26; }
+
+/* Notices */
+.cs-notice {
+  display: grid;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #4b4458;
+}
+
+.cs-notice b { color: #2a2438; }
+.cs-notice-info { background: rgba(255, 255, 255, 0.75); border-left: 4px solid #6b4fa0; }
+.cs-notice-warn { background: rgba(253, 240, 216, 0.9); border-left: 4px solid #b9761f; }
+.cs-notice-bad { background: rgba(250, 222, 220, 0.92); border-left: 4px solid #c0453f; }
+
+.cs-label-meta {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #6b6478;
+}
+
+.cs-with-rail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 20px;
+  align-items: start;
+}
+
+.cs-rail {
+  position: sticky;
+  top: 16px;
+}
+
+@media (max-width: 960px) {
+  .cs-with-rail {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-rail {
+    position: static;
+  }
+
+  .cs-kv {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cs-stat {
+    padding: 0 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .cs-kv {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cs-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  border: 2px solid #c9b8ec;
+  border-top-color: #6b4fa0;
+  border-radius: 50%;
+  vertical-align: -2px;
+  animation: cs-spin 0.8s linear infinite;
+}
+
+@keyframes cs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-spinner {
+    animation: none;
+  }
+}

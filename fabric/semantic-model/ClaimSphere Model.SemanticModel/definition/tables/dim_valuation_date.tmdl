@@ -1,0 +1,137 @@
+/// Days up to today: the Loss run's "as of" date (no relationships).
+table dim_valuation_date
+
+	/// The loss run's "as of" date: the date picked (today if none). A point on the development chart uses its own month end, up to that date.
+	measure 'Valuation date' =
+			VAR pageDate = [Loss run as of]
+			VAR point = SELECTEDVALUE ( dim_lr_month[month_end] )
+			RETURN IF ( ISBLANK ( point ), pageDate, IF ( point < pageDate, point, pageDate ) )
+		formatString: yyyy-mm-dd
+		displayFolder: Loss run
+
+	/// The date picked on the page, even inside a chart that has a date per point.
+	measure 'Loss run as of' = CALCULATE ( MAX ( dim_valuation_date[valuation_date] ), ALLSELECTED ( dim_valuation_date ) )
+		formatString: yyyy-mm-dd
+		isHidden
+		displayFolder: Loss run
+
+	/// How many years back the loss run looks: last 5 (the app's default) or last 3.
+	measure 'Loss run years' = SELECTEDVALUE ( dim_lr_years[years], 5 )
+		formatString: 0
+		isHidden
+		displayFolder: Loss run
+
+	/// The From date entered on the page, if any: moving the left-hand date box off the first day. It takes over from "last 5 years".
+	measure 'Loss run start picked' =
+			VAR picked = CALCULATE ( MIN ( dim_valuation_date[valuation_date] ), ALLSELECTED ( dim_valuation_date ) )
+			VAR firstDay = CALCULATE ( MIN ( dim_valuation_date[valuation_date] ), REMOVEFILTERS ( dim_valuation_date ) )
+			RETURN IF ( picked > firstDay, picked )
+		formatString: yyyy-mm-dd
+		isHidden
+		displayFolder: Loss run
+
+	/// The loss run's first day: the From date, or the date picked less the years (29 Feb becomes 28 Feb, as in the app).
+	measure 'Loss run from' = COALESCE ( [Loss run start picked], EDATE ( [Loss run as of], -12 * [Loss run years] ) )
+		formatString: yyyy-mm-dd
+		displayFolder: Loss run
+
+	/// By policy year with a From date: only terms starting on or after it. Without one, no limit.
+	measure 'Loss run term floor' = COALESCE ( [Loss run start picked], DATE ( 1900, 1, 1 ) )
+		formatString: yyyy-mm-dd
+		isHidden
+		displayFolder: Loss run
+
+	/// Policy year (the year the term started) or loss year (the year of the accident).
+	measure 'Loss run basis' = SELECTEDVALUE ( dim_lr_basis[basis], "Policy year" )
+		isHidden
+		displayFolder: Loss run
+
+	/// True when only some claims are shown: premium can't be split that way, so the ratio and margin are hidden.
+	measure 'Loss run claim filter on' = NOT ISBLANK ( SELECTEDVALUE ( dim_lr_status[status] ) ) || NOT ISBLANK ( SELECTEDVALUE ( dim_lr_size[min_size] ) ) || ISFILTERED ( fact_claim[cause] )
+		isHidden
+		displayFolder: Loss run
+
+	/// Who the loss run is about: the whole company, or the customer or policy reached from another page.
+	measure 'Loss run subject' =
+			IF (
+			    HASONEVALUE ( dim_policy[policy_number] ),
+			    "Policy " & SELECTEDVALUE ( dim_policy[policy_number] ),
+			    IF ( HASONEVALUE ( dim_customer[customer_label] ), SELECTEDVALUE ( dim_customer[customer_label] ), "Whole company" )
+			)
+		displayFolder: Loss run
+
+	/// "Whole company · valued as of Nov 5, 2026 · last 5 years", or "· from Jan 1, 2024".
+	measure 'Loss run label' =
+			[Loss run subject] & " · valued as of " & FORMAT ( [Loss run as of], "mmm d, yyyy" ) & " · "
+			    & IF (
+			        ISBLANK ( [Loss run start picked] ),
+			        "last " & [Loss run years] & " years",
+			        "from " & FORMAT ( [Loss run start picked], "mmm d, yyyy" )
+			    )
+		displayFolder: Loss run
+
+	/// "Terms ending on or after Nov 5, 2021"; with a From date, "Terms starting on or after Jan 1, 2024"; or the same for losses.
+	measure 'Loss run window' =
+			IF (
+			    [Loss run basis] = "Policy year",
+			    IF ( ISBLANK ( [Loss run start picked] ), "Terms ending on or after ", "Terms starting on or after " ),
+			    "Losses on or after "
+			) & FORMAT ( [Loss run from], "mmm d, yyyy" )
+		displayFolder: Loss run
+
+	/// The years the cards cover: "2021–2026", or the one year clicked.
+	measure 'Loss run years shown' =
+			VAR asOf = [Loss run as of]
+			VAR fromDay = [Loss run from]
+			VAR termFloor = [Loss run term floor]
+			VAR years = VALUES ( dim_lr_year[year] )
+			VAR policyYear = [Loss run basis] = "Policy year"
+			VAR termYears =
+			    CALCULATETABLE (
+			        VALUES ( fact_term[term_year] ),
+			        REMOVEFILTERS ( dim_date ),
+			        KEEPFILTERS ( fact_term[effective_date] <= asOf ),
+			        KEEPFILTERS ( fact_term[effective_date] >= termFloor ),
+			        KEEPFILTERS ( fact_term[expiration_date] >= fromDay ),
+			        TREATAS ( years, fact_term[term_year] )
+			    )
+			VAR firstYear = IF ( policyYear, MINX ( termYears, fact_term[term_year] ), MAX ( YEAR ( fromDay ), MINX ( years, dim_lr_year[year] ) ) )
+			VAR lastYear = IF ( policyYear, MAXX ( termYears, fact_term[term_year] ), MIN ( YEAR ( asOf ), MAXX ( years, dim_lr_year[year] ) ) )
+			RETURN IF ( firstYear = lastYear, FORMAT ( firstYear, "0" ), firstYear & "–" & lastYear )
+		displayFolder: Loss run
+
+	/// What the claim list holds: the year, cause and filters that led to it.
+	measure 'Loss detail scope' =
+			VAR yearPart = IF ( HASONEVALUE ( dim_lr_year[year] ), [Loss run basis] & " " & SELECTEDVALUE ( dim_lr_year[year] ) & " · " )
+			VAR causePart = IF ( HASONEVALUE ( fact_claim[cause] ) && ISFILTERED ( fact_claim[cause] ), SELECTEDVALUE ( fact_claim[cause] ) & " · " )
+			VAR statusPart = IF ( HASONEVALUE ( dim_lr_status[status] ), SELECTEDVALUE ( dim_lr_status[status] ) & " · " )
+			VAR sizePart = IF ( HASONEVALUE ( dim_lr_size[label] ), SELECTEDVALUE ( dim_lr_size[label] ) & " · " )
+			RETURN yearPart & causePart & statusPart & sizePart & "valued as of " & FORMAT ( [Loss run as of], "mmm d, yyyy" )
+		displayFolder: Loss run
+
+	/// The loss ratio: orange when it's above 65%.
+	measure 'Loss ratio (as of) color' = IF ( [Loss ratio (as of)] > [Loss ratio target], "#c4501f", "#1c5cab" )
+		displayFolder: Report text
+
+	/// Margin after claims: orange when claims cost more than the premium.
+	measure 'Margin after claims (as of) color' = IF ( [Margin after claims (as of)] < 0, "#c4501f", "#1b2430" )
+		displayFolder: Report text
+
+	column valuation_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: valuation_date
+
+	/// Month ends and today: the points of the loss development chart.
+	column is_month_end
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_month_end
+
+	partition dim_valuation_date = entity
+		mode: directLake
+		source
+			entityName: dim_valuation_date
+			expressionSource: 'DirectLake - lh_gold'

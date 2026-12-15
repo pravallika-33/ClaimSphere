@@ -1,0 +1,40 @@
+/// 13 products in 4 families; liability shows a "Loss & defence ratio".
+table dim_product
+
+	column product_code
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_code
+
+	column product
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product
+
+	column family_code
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: family_code
+
+	column family
+		dataType: string
+		summarizeBy: none
+		sourceColumn: family
+
+	column is_liability
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_liability
+
+	column ratio_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ratio_label
+
+	partition dim_product = entity
+		mode: directLake
+		source
+			entityName: dim_product
+			expressionSource: 'DirectLake - lh_gold'

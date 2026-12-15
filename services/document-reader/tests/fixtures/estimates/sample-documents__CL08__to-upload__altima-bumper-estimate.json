@@ -1,0 +1,33 @@
+{
+  "file": "sample-documents/CL08/to-upload/altima-bumper-estimate.pdf",
+  "readableText": true,
+  "layout": {
+    "shopName": "Bayside Auto Body",
+    "estimateNumber": "E-24230",
+    "estimateDate": "2026-09-13",
+    "customerName": "Priya Nair",
+    "claimNumber": "CL08",
+    "policyNumber": "PA02",
+    "vin": "1N4CS23B7PC000002",
+    "plate": "NJ-AL2302",
+    "vehicleYear": 2023,
+    "vehicleMake": "Nissan",
+    "vehicleModel": "Altima",
+    "dateOfLoss": "2026-09-12",
+    "typeOfLoss": "Collision",
+    "pointOfImpact": "Rear",
+    "total": 800.00,
+    "lines": [
+      {
+        "description": "Rear bumper scuff repair",
+        "category": "BodyExterior",
+        "amount": 380.00
+      },
+      {
+        "description": "Refinish rear bumper",
+        "category": "PaintRefinish",
+        "amount": 420.00
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "file": "sample-documents/CL01/to-upload/camry-repair-estimate.pdf",
+  "readableText": true,
+  "layout": {
+    "shopName": "Bayside Auto Body",
+    "estimateNumber": "E-24117",
+    "estimateDate": "2026-09-10",
+    "customerName": "Jordan Rivera",
+    "claimNumber": "CL01",
+    "policyNumber": "PA01",
+    "vin": "4T1CS24C5RU000001",
+    "plate": "NJ-CM2401",
+    "vehicleYear": 2024,
+    "vehicleMake": "Toyota",
+    "vehicleModel": "Camry",
+    "dateOfLoss": "2026-09-08",
+    "typeOfLoss": "Collision - rear-ended",
+    "pointOfImpact": "Rear",
+    "total": 4170.00,
+    "lines": [
+      {
+        "description": "Rear bumper cover and reinforcement",
+        "category": "BodyExterior",
+        "amount": 1850.00
+      },
+      {
+        "description": "Trunk lid repair",
+        "category": "BodyExterior",
+        "amount": 900.00
+      },
+      {
+        "description": "Tail lamp assembly, left",
+        "category": "Lighting",
+        "amount": 640.00
+      },
+      {
+        "description": "Refinish rear bumper and trunk lid",
+        "category": "PaintRefinish",
+        "amount": 780.00
+      }
+    ]
+  }
+}

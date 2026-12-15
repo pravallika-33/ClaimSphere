@@ -1,0 +1,19 @@
+/// Loss run: minimum claim size (nothing picked = any size).
+table dim_lr_size
+
+	column label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: label
+		sortByColumn: min_size
+
+	column min_size
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: min_size
+
+	partition dim_lr_size = entity
+		mode: directLake
+		source
+			entityName: dim_lr_size
+			expressionSource: 'DirectLake - lh_gold'

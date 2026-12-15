@@ -1,0 +1,38 @@
+{
+  "file": "sample-documents/intake/1-jordan-rear-end-complete/camry-repair-estimate.pdf",
+  "readableText": true,
+  "layout": {
+    "shopName": "Bayside Auto Body",
+    "estimateNumber": "E-24410",
+    "estimateDate": "2026-10-04",
+    "customerName": "Jordan Rivera",
+    "claimNumber": null,
+    "policyNumber": "PA01",
+    "vin": "4T1CS24C5RU000001",
+    "plate": "NJ-CM2401",
+    "vehicleYear": 2024,
+    "vehicleMake": "Toyota",
+    "vehicleModel": "Camry",
+    "dateOfLoss": "2026-10-02",
+    "typeOfLoss": "Collision - rear-ended",
+    "pointOfImpact": "Rear",
+    "total": 1640.00,
+    "lines": [
+      {
+        "description": "Rear bumper cover repair",
+        "category": "BodyExterior",
+        "amount": 690.00
+      },
+      {
+        "description": "Refinish rear bumper",
+        "category": "PaintRefinish",
+        "amount": 560.00
+      },
+      {
+        "description": "Rear parking sensor, right",
+        "category": "CalibrationElectronics",
+        "amount": 390.00
+      }
+    ]
+  }
+}

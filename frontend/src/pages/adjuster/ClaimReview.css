@@ -1,0 +1,187 @@
+/* Claim Review — visual reference: ClaimSphere_Adjuster_Claim_Review_Prototype_V4_Final.
+   Everything is scoped under .cr-page so the adjuster layout, sidebar and other pages
+   are unaffected. AdjusterLayout provides the page frame (padding and gradient). */
+
+.cr-page {
+  box-sizing: border-box;
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  min-width: 0;
+  color: #27243b;
+}
+
+/* Buttons */
+.cr-btn {
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 14px;
+  font-weight: 700;
+  font-size: 13px;
+  background: #6847b0;
+  color: #fff;
+  cursor: pointer;
+  width: auto;
+}
+
+.cr-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cr-btn-secondary {
+  background: #fff;
+  color: #6847b0;
+  border: 1px solid #795fc0;
+}
+
+.cr-label,
+.cr-hint {
+  color: #6d687c;
+}
+
+.cr-hint {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.cr-small {
+  margin: 0;
+  font-size: 13px;
+}
+
+.cr-doc-note {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #fde4e4;
+  color: #8a1c14;
+  font-size: 13px;
+}
+
+.cr-inline-form {
+  margin: 12px 0 4px;
+  padding: 12px 14px;
+  border: 1px solid #d8cdf0;
+  border-radius: 8px;
+  background: #ffffffc4;
+}
+
+.cr-inline-form .cr-field:first-child {
+  margin-top: 0;
+}
+
+.cr-inline-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.cr-field-inline {
+  margin-top: 0;
+}
+
+.cr-inline-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Modal */
+.cr-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(39, 36, 59, 0.45);
+}
+
+.cr-modal {
+  width: min(520px, 100%);
+  background: #fff;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 12px 40px rgba(39, 36, 59, 0.25);
+  color: #27243b;
+}
+
+.cr-modal h3 {
+  margin: 0 0 6px;
+}
+
+.cr-field {
+  display: block;
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.cr-field textarea,
+.cr-field input,
+.cr-field select {
+  width: 100%;
+  margin-top: 7px;
+  border: 1px solid #bbb7c9;
+  border-radius: 7px;
+  padding: 10px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.cr-doc-types {
+  border: 0;
+  padding: 0;
+  margin: 14px 0 0;
+}
+
+.cr-doc-types legend {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.cr-checkbox {
+  display: flex;
+  flex-direction: row; /* the global label rule stacks label content vertically */
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin: 4px 0;
+}
+
+.cr-checkbox input {
+  width: auto;
+  padding: 0;
+}
+
+.cr-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+@media (max-width: 900px) {
+  .cr-twocol,
+  .cr-checks,
+  .cr-amounts,
+  .cr-decisions,
+  .cr-inline-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Document type selector (lets the adjuster correct a mis-typed upload) */
+.cr-doc-type {
+  border: 1px solid #bbb7c9;
+  border-radius: 7px;
+  padding: 4px 8px;
+  font: inherit;
+  font-weight: 700;
+  background: #fff;
+}

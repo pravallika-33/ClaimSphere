@@ -1,0 +1,53 @@
+/// One row: stream health and the page clock. Read live from eh_live on every refresh.
+table Stream
+
+	measure 'Stream text' = MAX ( Stream[streamText] )
+		displayFolder: Header
+
+	/// Teal while events arrive, orange after 5 minutes of silence
+	measure 'Stream color' = IF ( CALCULATE ( COUNTROWS ( Stream ), Stream[isRunning] = TRUE () ) > 0, "#00d6b4", "#ff8d72" )
+		displayFolder: Header
+
+	measure 'Updated text' = MAX ( Stream[updatedText] )
+		displayFolder: Header
+
+	measure 'Date line' = "ClaimSphere Insurance · " & MAX ( Stream[dateText] )
+		displayFolder: Header
+
+	column streamText
+		dataType: string
+		sourceColumn: streamText
+		summarizeBy: none
+
+	column isRunning
+		dataType: boolean
+		sourceColumn: isRunning
+		summarizeBy: none
+
+	column secondsAgo
+		dataType: int64
+		sourceColumn: secondsAgo
+		summarizeBy: none
+
+	column updatedText
+		dataType: string
+		sourceColumn: updatedText
+		summarizeBy: none
+
+	column dateText
+		dataType: string
+		sourceColumn: dateText
+		summarizeBy: none
+
+	column slotsSince8
+		dataType: double
+		sourceColumn: slotsSince8
+		summarizeBy: none
+
+	partition Stream = m
+		mode: directQuery
+		source =
+				let
+				    Source = AzureDataExplorer.Contents("https://trd-e3r2xvjmme2291stgg.z3.kusto.fabric.microsoft.com", "eh_live", "PbiStream()", [MaxRows=null, MaxSize=null, NoTruncate=null, AdditionalSetStatements=null])
+				in
+				    Source

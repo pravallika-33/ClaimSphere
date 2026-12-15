@@ -1,0 +1,43 @@
+{
+  "file": "sample-documents/intake/7-jordan-hail-claim-collision-estimate/camry-front-estimate.pdf",
+  "readableText": true,
+  "layout": {
+    "shopName": "Bayside Auto Body",
+    "estimateNumber": "E-24452",
+    "estimateDate": "2026-10-07",
+    "customerName": "Jordan Rivera",
+    "claimNumber": null,
+    "policyNumber": "PA01",
+    "vin": "4T1CS24C5RU000001",
+    "plate": "NJ-CM2401",
+    "vehicleYear": 2024,
+    "vehicleMake": "Toyota",
+    "vehicleModel": "Camry",
+    "dateOfLoss": "2026-10-06",
+    "typeOfLoss": "Collision - fixed object",
+    "pointOfImpact": "Front left",
+    "total": 4250.00,
+    "lines": [
+      {
+        "description": "Front bumper cover replacement",
+        "category": "BodyExterior",
+        "amount": 1450.00
+      },
+      {
+        "description": "Fender, left",
+        "category": "BodyExterior",
+        "amount": 980.00
+      },
+      {
+        "description": "Headlamp assembly, left",
+        "category": "Lighting",
+        "amount": 720.00
+      },
+      {
+        "description": "Refinish front bumper and left fender",
+        "category": "PaintRefinish",
+        "amount": 1100.00
+      }
+    ]
+  }
+}

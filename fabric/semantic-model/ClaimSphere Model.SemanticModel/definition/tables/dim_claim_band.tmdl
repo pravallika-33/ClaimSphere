@@ -1,0 +1,62 @@
+/// Bands for "claims per customer": no claims, 1, 2, 3 or more (the chart's axis; made in nb_gold).
+table dim_claim_band
+
+	/// Active customers on the period's last day in this band, by claims reported in the 5 years before it. With a product or state chosen, only those claims count.
+	measure 'Customers by claims' =
+			VAR onDay = [Period end]
+			VAR fromBand = SELECTEDVALUE ( dim_claim_band[claims_from] )
+			VAR actives =
+			    CALCULATETABLE (
+			        VALUES ( fact_term[customer_id] ),
+			        REMOVEFILTERS ( dim_date ),
+			        fact_term[effective_date] <= onDay,
+			        fact_term[last_covered_on] >= onDay
+			    )
+			VAR withClaims =
+			    ADDCOLUMNS (
+			        actives,
+			        "@claims",
+			            VAR customer = fact_term[customer_id]
+			            RETURN
+			                CALCULATE (
+			                    COUNTROWS ( fact_claim ),
+			                    REMOVEFILTERS ( dim_date ),
+			                    fact_claim[customer_id] = customer,
+			                    fact_claim[reported_on] > onDay - 1826,
+			                    fact_claim[reported_on] <= onDay
+			                ) + 0
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( onDay ) && NOT ISBLANK ( fromBand ),
+			        COUNTROWS ( FILTER ( withClaims, IF ( fromBand = 3, [@claims] >= 3, [@claims] = fromBand ) ) ) + 0
+			    )
+		formatString: #,0
+		displayFolder: Customers
+
+	/// Active customers with 3 or more claims in the 5 years before the period's last day.
+	measure 'Customers with 3+ claims' = CALCULATE ( [Customers by claims], TREATAS ( { 3 }, dim_claim_band[claims_from] ) )
+		formatString: #,0
+		displayFolder: Customers
+
+	/// The "3 or more" band orange, the others blue.
+	measure 'Claim band color' = IF ( SELECTEDVALUE ( dim_claim_band[claims_from] ) = 3, "#eb6834", "#2a78d6" )
+		displayFolder: Report text
+
+	column claims_from
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: claims_from
+
+	column band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: band
+		sortByColumn: claims_from
+
+	partition dim_claim_band = entity
+		mode: directLake
+		source
+			entityName: dim_claim_band
+			expressionSource: 'DirectLake - lh_gold'

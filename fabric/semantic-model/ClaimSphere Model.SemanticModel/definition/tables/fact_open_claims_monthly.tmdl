@@ -1,0 +1,120 @@
+/// Open claims on each snapshot day (month ends, today, today's day in earlier years).
+table fact_open_claims_monthly
+
+	/// Claims open (not closed, not denied) on the period's last day, or today. A count on a day: a quarter shows its last day, not a sum.
+	measure 'Open claims' =
+			VAR onDay = [Period end]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( onDay ),
+			        CALCULATE (
+			            COUNTROWS ( fact_open_claims_monthly ),
+			            REMOVEFILTERS ( dim_date ),
+			            fact_open_claims_monthly[snapshot_date] = onDay
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Claims operations
+
+	/// Open claims reported more than 90 days before the period's last day.
+	measure 'Open over 90 days' = CALCULATE ( [Open claims], fact_open_claims_monthly[age_bucket] = "Over 90" )
+		formatString: #,0
+		displayFolder: Claims operations
+
+	/// Open over 90 days ÷ open claims. Target: under 10%.
+	measure 'Open over 90 days %' = DIVIDE ( [Open over 90 days] + 0, [Open claims] )
+		formatString: 0.0%
+		displayFolder: Claims operations
+
+	/// Still set aside (reserves − payments) on the claims open on the period's last day.
+	measure 'Still to pay on open claims' =
+			VAR onDay = [Period end]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( onDay ),
+			        CALCULATE (
+			            SUM ( fact_open_claims_monthly[still_to_pay] ),
+			            REMOVEFILTERS ( dim_date ),
+			            fact_open_claims_monthly[snapshot_date] = onDay
+			        )
+			    )
+		formatString: \$#,0
+		displayFolder: Claims operations
+
+	column claim_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: claim_id
+
+	column policy_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: policy_id
+
+	column customer_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column product_code
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_code
+
+	column state
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: state
+
+	column adjuster_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: adjuster_id
+
+	column snapshot_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: snapshot_date
+
+	column is_today
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_today
+
+	column snapshot_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: snapshot_status
+
+	column age_days
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: age_days
+
+	column age_bucket
+		dataType: string
+		summarizeBy: none
+		sourceColumn: age_bucket
+
+	column still_to_pay
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: still_to_pay
+
+	partition fact_open_claims_monthly = entity
+		mode: directLake
+		source
+			entityName: fact_open_claims_monthly
+			expressionSource: 'DirectLake - lh_gold'

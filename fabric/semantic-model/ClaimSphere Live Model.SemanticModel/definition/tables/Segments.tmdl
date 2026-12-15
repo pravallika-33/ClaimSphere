@@ -1,0 +1,30 @@
+/// One row per product and state: the page's Family, Product and State filters. Read live from eh_live on every refresh.
+table Segments
+
+	column family
+		dataType: string
+		sourceColumn: family
+		summarizeBy: none
+
+	column product
+		dataType: string
+		sourceColumn: product
+		summarizeBy: none
+
+	column state
+		dataType: string
+		sourceColumn: state
+		summarizeBy: none
+
+	column segmentKey
+		dataType: string
+		sourceColumn: segmentKey
+		summarizeBy: none
+
+	partition Segments = m
+		mode: directQuery
+		source =
+				let
+				    Source = AzureDataExplorer.Contents("https://trd-e3r2xvjmme2291stgg.z3.kusto.fabric.microsoft.com", "eh_live", "PbiSegments()", [MaxRows=null, MaxSize=null, NoTruncate=null, AdditionalSetStatements=null])
+				in
+				    Source

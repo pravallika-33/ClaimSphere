@@ -1,0 +1,39 @@
+/* Promised documents panel (Verification tab). */
+.pd-item {
+  display: grid;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(42, 36, 56, 0.1);
+}
+
+.pd-item:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.pd-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pd-note {
+  border-left: 3px solid rgba(107, 79, 160, 0.45);
+  padding: 2px 0 2px 10px;
+  font-size: 13px;
+}
+
+.pd-note small {
+  color: #6b6478;
+}
+
+.pd-waive {
+  display: grid;
+  gap: 8px;
+}
+
+.pd-waive textarea {
+  width: 100%;
+}

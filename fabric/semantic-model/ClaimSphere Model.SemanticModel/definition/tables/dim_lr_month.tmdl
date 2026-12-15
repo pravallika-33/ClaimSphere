@@ -1,0 +1,14 @@
+/// Loss run: the month ends on the development chart's axis.
+table dim_lr_month
+
+	column month_end
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: month_end
+
+	partition dim_lr_month = entity
+		mode: directLake
+		source
+			entityName: dim_lr_month
+			expressionSource: 'DirectLake - lh_gold'

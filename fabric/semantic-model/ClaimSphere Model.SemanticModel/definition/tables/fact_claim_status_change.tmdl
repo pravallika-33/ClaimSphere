@@ -1,0 +1,107 @@
+/// One row per status change (a claim's status on any date).
+table fact_claim_status_change
+
+	column change_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: change_id
+
+	column claim_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: claim_id
+
+	column policy_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: policy_id
+
+	column term_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: term_id
+
+	column customer_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column product_code
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_code
+
+	column state
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: state
+
+	column adjuster_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: adjuster_id
+
+	column reported_on
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: reported_on
+
+	column from_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: from_status
+
+	column status_code
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: status_code
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	column changed_at
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: changed_at
+
+	column changed_on
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: changed_on
+
+	/// The day the next change happened: the status held from changed_on up to, not including, this day.
+	column status_until
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: status_until
+
+	column is_reconstructed
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_reconstructed
+
+	partition fact_claim_status_change = entity
+		mode: directLake
+		source
+			entityName: fact_claim_status_change
+			expressionSource: 'DirectLake - lh_gold'

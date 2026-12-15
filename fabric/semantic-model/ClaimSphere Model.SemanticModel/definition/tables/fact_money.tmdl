@@ -1,0 +1,921 @@
+/// One row per reserve, payment or recovery, by effective date and pot.
+table fact_money
+
+	/// Loss run (LossRunService rules): payments dated on or before the valuation date, on claims reported by then, in the window and filters.
+	measure 'Paid (as of)' =
+			VAR asOf = [Valuation date]
+			VAR fromDay = [Loss run from]
+			VAR termFloor = [Loss run term floor]
+			VAR policyYear = [Loss run basis] = "Policy year"
+			VAR pickedStatus = SELECTEDVALUE ( dim_lr_status[status], "All claims" )
+			VAR minSize = SELECTEDVALUE ( dim_lr_size[min_size], 0 )
+			VAR years = VALUES ( dim_lr_year[year] )
+			VAR closed =
+			    CALCULATETABLE (
+			        VALUES ( fact_claim_status_change[claim_id] ),
+			        REMOVEFILTERS ( dim_date ),
+			        KEEPFILTERS ( fact_claim_status_change[changed_on] <= asOf ),
+			        KEEPFILTERS ( fact_claim_status_change[status_until] > asOf ),
+			        KEEPFILTERS ( fact_claim_status_change[status_code] IN { 5, 7 } )
+			    )
+			VAR claims =
+			    FILTER (
+			        CALCULATETABLE ( fact_claim, REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_claim[reported_on] <= asOf ) ),
+			        IF (
+			            policyYear,
+			            fact_claim[term_start] <= asOf && fact_claim[term_start] >= termFloor && fact_claim[term_end] >= fromDay && fact_claim[term_year] IN years,
+			            fact_claim[date_of_loss] >= fromDay && fact_claim[loss_year] IN years
+			        )
+			            && SWITCH (
+			                pickedStatus,
+			                "Open", NOT ( fact_claim[claim_id] IN closed ),
+			                "Closed", fact_claim[claim_id] IN closed,
+			                "In suit", COALESCE ( fact_claim[lawsuit_filed], FALSE () ) && COALESCE ( fact_claim[lawsuit_filed_on], asOf ) <= asOf,
+			                TRUE ()
+			            )
+			            && IF (
+			                minSize = 0,
+			                TRUE (),
+			                VAR thisClaim = fact_claim[claim_id]
+			                RETURN
+			                    CALCULATE (
+			                        SUM ( fact_money[total_cost_change] ),
+			                        REMOVEFILTERS ( dim_date ),
+			                        REMOVEFILTERS ( fact_money[pot], fact_money[pot_group], fact_money[kind] ),
+			                        KEEPFILTERS ( fact_money[effective_date] <= asOf ),
+			                        fact_money[claim_id] = thisClaim
+			                    ) >= minSize
+			            )
+			    )
+			VAR ids = SELECTCOLUMNS ( claims, "@id", fact_claim[claim_id] )
+			RETURN
+			    IF (
+			        pickedStatus = "All claims" && minSize = 0 && NOT ISFILTERED ( fact_claim[cause] ),
+			        -- Nothing about the claim itself is filtered: a plain filter on the money rows, much faster.
+			        VAR total =
+			            IF (
+			                policyYear,
+			                CALCULATE (
+			                    SUM ( fact_money[paid] ), REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_money[effective_date] <= asOf ), KEEPFILTERS ( fact_money[reported_on] <= asOf ), 
+			                    KEEPFILTERS ( fact_money[term_start] <= asOf ), KEEPFILTERS ( fact_money[term_start] >= termFloor ),
+			                    KEEPFILTERS ( fact_money[term_end] >= fromDay ), TREATAS ( years, fact_money[term_year] )
+			                ),
+			                CALCULATE (
+			                    SUM ( fact_money[paid] ), REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_money[effective_date] <= asOf ), KEEPFILTERS ( fact_money[reported_on] <= asOf ), 
+			                    KEEPFILTERS ( fact_money[date_of_loss] >= fromDay ), TREATAS ( years, fact_money[loss_year] )
+			                )
+			            )
+			        RETURN IF ( ISBLANK ( total ) && HASONEVALUE ( dim_claim[claim_number] ) && NOT ISEMPTY ( claims ), 0, total ),
+			        IF (
+			            NOT ISEMPTY ( claims ),
+			            CALCULATE ( SUM ( fact_money[paid] ), REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_money[effective_date] <= asOf ), TREATAS ( ids, fact_money[claim_id] ) ) + 0
+			        )
+			    )
+		formatString: \$#,0
+		displayFolder: Loss run
+
+	/// Loss run: recoveries dated on or before the valuation date.
+	measure 'Recovered (as of)' =
+			VAR asOf = [Valuation date]
+			VAR fromDay = [Loss run from]
+			VAR termFloor = [Loss run term floor]
+			VAR policyYear = [Loss run basis] = "Policy year"
+			VAR pickedStatus = SELECTEDVALUE ( dim_lr_status[status], "All claims" )
+			VAR minSize = SELECTEDVALUE ( dim_lr_size[min_size], 0 )
+			VAR years = VALUES ( dim_lr_year[year] )
+			VAR closed =
+			    CALCULATETABLE (
+			        VALUES ( fact_claim_status_change[claim_id] ),
+			        REMOVEFILTERS ( dim_date ),
+			        KEEPFILTERS ( fact_claim_status_change[changed_on] <= asOf ),
+			        KEEPFILTERS ( fact_claim_status_change[status_until] > asOf ),
+			        KEEPFILTERS ( fact_claim_status_change[status_code] IN { 5, 7 } )
+			    )
+			VAR claims =
+			    FILTER (
+			        CALCULATETABLE ( fact_claim, REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_claim[reported_on] <= asOf ) ),
+			        IF (
+			            policyYear,
+			            fact_claim[term_start] <= asOf && fact_claim[term_start] >= termFloor && fact_claim[term_end] >= fromDay && fact_claim[term_year] IN years,
+			            fact_claim[date_of_loss] >= fromDay && fact_claim[loss_year] IN years
+			        )
+			            && SWITCH (
+			                pickedStatus,
+			                "Open", NOT ( fact_claim[claim_id] IN closed ),
+			                "Closed", fact_claim[claim_id] IN closed,
+			                "In suit", COALESCE ( fact_claim[lawsuit_filed], FALSE () ) && COALESCE ( fact_claim[lawsuit_filed_on], asOf ) <= asOf,
+			                TRUE ()
+			            )
+			            && IF (
+			                minSize = 0,
+			                TRUE (),
+			                VAR thisClaim = fact_claim[claim_id]
+			                RETURN
+			                    CALCULATE (
+			                        SUM ( fact_money[total_cost_change] ),
+			                        REMOVEFILTERS ( dim_date ),
+			                        REMOVEFILTERS ( fact_money[pot], fact_money[pot_group], fact_money[kind] ),
+			                        KEEPFILTERS ( fact_money[effective_date] <= asOf ),
+			                        fact_money[claim_id] = thisClaim
+			                    ) >= minSize
+			            )
+			    )
+			VAR ids = SELECTCOLUMNS ( claims, "@id", fact_claim[claim_id] )
+			RETURN
+			    IF (
+			        pickedStatus = "All claims" && minSize = 0 && NOT ISFILTERED ( fact_claim[cause] ),
+			        -- Nothing about the claim itself is filtered: a plain filter on the money rows, much faster.
+			        VAR total =
+			            IF (
+			                policyYear,
+			                CALCULATE (
+			                    SUM ( fact_money[recovered] ), REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_money[effective_date] <= asOf ), KEEPFILTERS ( fact_money[reported_on] <= asOf ), 
+			                    KEEPFILTERS ( fact_money[term_start] <= asOf ), KEEPFILTERS ( fact_money[term_start] >= termFloor ),
+			                    KEEPFILTERS ( fact_money[term_end] >= fromDay ), TREATAS ( years, fact_money[term_year] )
+			                ),
+			                CALCULATE (
+			                    SUM ( fact_money[recovered] ), REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_money[effective_date] <= asOf ), KEEPFILTERS ( fact_money[reported_on] <= asOf ), 
+			                    KEEPFILTERS ( fact_money[date_of_loss] >= fromDay ), TREATAS ( years, fact_money[loss_year] )
+			                )
+			            )
+			        RETURN IF ( ISBLANK ( total ) && HASONEVALUE ( dim_claim[claim_number] ) && NOT ISEMPTY ( claims ), 0, total ),
+			        IF (
+			            NOT ISEMPTY ( claims ),
+			            CALCULATE ( SUM ( fact_money[recovered] ), REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_money[effective_date] <= asOf ), TREATAS ( ids, fact_money[claim_id] ) ) + 0
+			        )
+			    )
+		formatString: \$#,0
+		displayFolder: Loss run
+
+	/// Loss run: reserves set and changed − payments, dated on or before the valuation date.
+	measure 'Still to pay (as of)' =
+			VAR asOf = [Valuation date]
+			VAR fromDay = [Loss run from]
+			VAR termFloor = [Loss run term floor]
+			VAR policyYear = [Loss run basis] = "Policy year"
+			VAR pickedStatus = SELECTEDVALUE ( dim_lr_status[status], "All claims" )
+			VAR minSize = SELECTEDVALUE ( dim_lr_size[min_size], 0 )
+			VAR years = VALUES ( dim_lr_year[year] )
+			VAR closed =
+			    CALCULATETABLE (
+			        VALUES ( fact_claim_status_change[claim_id] ),
+			        REMOVEFILTERS ( dim_date ),
+			        KEEPFILTERS ( fact_claim_status_change[changed_on] <= asOf ),
+			        KEEPFILTERS ( fact_claim_status_change[status_until] > asOf ),
+			        KEEPFILTERS ( fact_claim_status_change[status_code] IN { 5, 7 } )
+			    )
+			VAR claims =
+			    FILTER (
+			        CALCULATETABLE ( fact_claim, REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_claim[reported_on] <= asOf ) ),
+			        IF (
+			            policyYear,
+			            fact_claim[term_start] <= asOf && fact_claim[term_start] >= termFloor && fact_claim[term_end] >= fromDay && fact_claim[term_year] IN years,
+			            fact_claim[date_of_loss] >= fromDay && fact_claim[loss_year] IN years
+			        )
+			            && SWITCH (
+			                pickedStatus,
+			                "Open", NOT ( fact_claim[claim_id] IN closed ),
+			                "Closed", fact_claim[claim_id] IN closed,
+			                "In suit", COALESCE ( fact_claim[lawsuit_filed], FALSE () ) && COALESCE ( fact_claim[lawsuit_filed_on], asOf ) <= asOf,
+			                TRUE ()
+			            )
+			            && IF (
+			                minSize = 0,
+			                TRUE (),
+			                VAR thisClaim = fact_claim[claim_id]
+			                RETURN
+			                    CALCULATE (
+			                        SUM ( fact_money[total_cost_change] ),
+			                        REMOVEFILTERS ( dim_date ),
+			                        REMOVEFILTERS ( fact_money[pot], fact_money[pot_group], fact_money[kind] ),
+			                        KEEPFILTERS ( fact_money[effective_date] <= asOf ),
+			                        fact_money[claim_id] = thisClaim
+			                    ) >= minSize
+			            )
+			    )
+			VAR ids = SELECTCOLUMNS ( claims, "@id", fact_claim[claim_id] )
+			RETURN
+			    IF (
+			        pickedStatus = "All claims" && minSize = 0 && NOT ISFILTERED ( fact_claim[cause] ),
+			        -- Nothing about the claim itself is filtered: a plain filter on the money rows, much faster.
+			        VAR total =
+			            IF (
+			                policyYear,
+			                CALCULATE (
+			                    SUM ( fact_money[still_to_pay_change] ), REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_money[effective_date] <= asOf ), KEEPFILTERS ( fact_money[reported_on] <= asOf ), 
+			                    KEEPFILTERS ( fact_money[term_start] <= asOf ), KEEPFILTERS ( fact_money[term_start] >= termFloor ),
+			                    KEEPFILTERS ( fact_money[term_end] >= fromDay ), TREATAS ( years, fact_money[term_year] )
+			                ),
+			                CALCULATE (
+			                    SUM ( fact_money[still_to_pay_change] ), REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_money[effective_date] <= asOf ), KEEPFILTERS ( fact_money[reported_on] <= asOf ), 
+			                    KEEPFILTERS ( fact_money[date_of_loss] >= fromDay ), TREATAS ( years, fact_money[loss_year] )
+			                )
+			            )
+			        RETURN IF ( ISBLANK ( total ) && HASONEVALUE ( dim_claim[claim_number] ) && NOT ISEMPTY ( claims ), 0, total ),
+			        IF (
+			            NOT ISEMPTY ( claims ),
+			            CALCULATE ( SUM ( fact_money[still_to_pay_change] ), REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_money[effective_date] <= asOf ), TREATAS ( ids, fact_money[claim_id] ) ) + 0
+			        )
+			    )
+		formatString: \$#,0
+		displayFolder: Loss run
+
+	/// Loss run's total incurred: paid − recovered + still to pay, as of the valuation date.
+	measure 'Total cost (as of)' =
+			VAR asOf = [Valuation date]
+			VAR fromDay = [Loss run from]
+			VAR termFloor = [Loss run term floor]
+			VAR policyYear = [Loss run basis] = "Policy year"
+			VAR pickedStatus = SELECTEDVALUE ( dim_lr_status[status], "All claims" )
+			VAR minSize = SELECTEDVALUE ( dim_lr_size[min_size], 0 )
+			VAR years = VALUES ( dim_lr_year[year] )
+			VAR closed =
+			    CALCULATETABLE (
+			        VALUES ( fact_claim_status_change[claim_id] ),
+			        REMOVEFILTERS ( dim_date ),
+			        KEEPFILTERS ( fact_claim_status_change[changed_on] <= asOf ),
+			        KEEPFILTERS ( fact_claim_status_change[status_until] > asOf ),
+			        KEEPFILTERS ( fact_claim_status_change[status_code] IN { 5, 7 } )
+			    )
+			VAR claims =
+			    FILTER (
+			        CALCULATETABLE ( fact_claim, REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_claim[reported_on] <= asOf ) ),
+			        IF (
+			            policyYear,
+			            fact_claim[term_start] <= asOf && fact_claim[term_start] >= termFloor && fact_claim[term_end] >= fromDay && fact_claim[term_year] IN years,
+			            fact_claim[date_of_loss] >= fromDay && fact_claim[loss_year] IN years
+			        )
+			            && SWITCH (
+			                pickedStatus,
+			                "Open", NOT ( fact_claim[claim_id] IN closed ),
+			                "Closed", fact_claim[claim_id] IN closed,
+			                "In suit", COALESCE ( fact_claim[lawsuit_filed], FALSE () ) && COALESCE ( fact_claim[lawsuit_filed_on], asOf ) <= asOf,
+			                TRUE ()
+			            )
+			            && IF (
+			                minSize = 0,
+			                TRUE (),
+			                VAR thisClaim = fact_claim[claim_id]
+			                RETURN
+			                    CALCULATE (
+			                        SUM ( fact_money[total_cost_change] ),
+			                        REMOVEFILTERS ( dim_date ),
+			                        REMOVEFILTERS ( fact_money[pot], fact_money[pot_group], fact_money[kind] ),
+			                        KEEPFILTERS ( fact_money[effective_date] <= asOf ),
+			                        fact_money[claim_id] = thisClaim
+			                    ) >= minSize
+			            )
+			    )
+			VAR ids = SELECTCOLUMNS ( claims, "@id", fact_claim[claim_id] )
+			RETURN
+			    IF (
+			        pickedStatus = "All claims" && minSize = 0 && NOT ISFILTERED ( fact_claim[cause] ),
+			        -- Nothing about the claim itself is filtered: a plain filter on the money rows, much faster.
+			        VAR total =
+			            IF (
+			                policyYear,
+			                CALCULATE (
+			                    SUM ( fact_money[total_cost_change] ), REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_money[effective_date] <= asOf ), KEEPFILTERS ( fact_money[reported_on] <= asOf ), 
+			                    KEEPFILTERS ( fact_money[term_start] <= asOf ), KEEPFILTERS ( fact_money[term_start] >= termFloor ),
+			                    KEEPFILTERS ( fact_money[term_end] >= fromDay ), TREATAS ( years, fact_money[term_year] )
+			                ),
+			                CALCULATE (
+			                    SUM ( fact_money[total_cost_change] ), REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_money[effective_date] <= asOf ), KEEPFILTERS ( fact_money[reported_on] <= asOf ), 
+			                    KEEPFILTERS ( fact_money[date_of_loss] >= fromDay ), TREATAS ( years, fact_money[loss_year] )
+			                )
+			            )
+			        RETURN IF ( ISBLANK ( total ) && HASONEVALUE ( dim_claim[claim_number] ) && NOT ISEMPTY ( claims ), 0, total ),
+			        IF (
+			            NOT ISEMPTY ( claims ),
+			            CALCULATE ( SUM ( fact_money[total_cost_change] ), REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_money[effective_date] <= asOf ), TREATAS ( ids, fact_money[claim_id] ) ) + 0
+			        )
+			    )
+		formatString: \$#,0
+		displayFolder: Loss run
+
+	/// Paid, without medical and expense: repairs, replacements, settlements and wages.
+	measure 'Paid indemnity/property (as of)' = IF ( NOT ISBLANK ( [Paid (as of)] ), CALCULATE ( [Paid (as of)], KEEPFILTERS ( fact_money[pot_group] = "Indemnity/property" ) ) + 0 )
+		formatString: \$#,0
+		displayFolder: Loss run
+
+	/// Paid for medical treatment (Workers' Comp).
+	measure 'Paid medical (as of)' = IF ( NOT ISBLANK ( [Paid (as of)] ), CALCULATE ( [Paid (as of)], KEEPFILTERS ( fact_money[pot_group] = "Medical" ) ) + 0 )
+		formatString: \$#,0
+		displayFolder: Loss run
+
+	/// Paid for defence and adjusting.
+	measure 'Paid expense (as of)' = IF ( NOT ISBLANK ( [Paid (as of)] ), CALCULATE ( [Paid (as of)], KEEPFILTERS ( fact_money[pot_group] = "Expense" ) ) + 0 )
+		formatString: \$#,0
+		displayFolder: Loss run
+
+	/// Loss run: claims reported by the valuation date, in the window and filters.
+	measure 'Claims (as of)' =
+			VAR asOf = [Valuation date]
+			VAR fromDay = [Loss run from]
+			VAR termFloor = [Loss run term floor]
+			VAR policyYear = [Loss run basis] = "Policy year"
+			VAR pickedStatus = SELECTEDVALUE ( dim_lr_status[status], "All claims" )
+			VAR minSize = SELECTEDVALUE ( dim_lr_size[min_size], 0 )
+			VAR years = VALUES ( dim_lr_year[year] )
+			VAR closed =
+			    CALCULATETABLE (
+			        VALUES ( fact_claim_status_change[claim_id] ),
+			        REMOVEFILTERS ( dim_date ),
+			        KEEPFILTERS ( fact_claim_status_change[changed_on] <= asOf ),
+			        KEEPFILTERS ( fact_claim_status_change[status_until] > asOf ),
+			        KEEPFILTERS ( fact_claim_status_change[status_code] IN { 5, 7 } )
+			    )
+			VAR claims =
+			    FILTER (
+			        CALCULATETABLE ( fact_claim, REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_claim[reported_on] <= asOf ) ),
+			        IF (
+			            policyYear,
+			            fact_claim[term_start] <= asOf && fact_claim[term_start] >= termFloor && fact_claim[term_end] >= fromDay && fact_claim[term_year] IN years,
+			            fact_claim[date_of_loss] >= fromDay && fact_claim[loss_year] IN years
+			        )
+			            && SWITCH (
+			                pickedStatus,
+			                "Open", NOT ( fact_claim[claim_id] IN closed ),
+			                "Closed", fact_claim[claim_id] IN closed,
+			                "In suit", COALESCE ( fact_claim[lawsuit_filed], FALSE () ) && COALESCE ( fact_claim[lawsuit_filed_on], asOf ) <= asOf,
+			                TRUE ()
+			            )
+			            && IF (
+			                minSize = 0,
+			                TRUE (),
+			                VAR thisClaim = fact_claim[claim_id]
+			                RETURN
+			                    CALCULATE (
+			                        SUM ( fact_money[total_cost_change] ),
+			                        REMOVEFILTERS ( dim_date ),
+			                        REMOVEFILTERS ( fact_money[pot], fact_money[pot_group], fact_money[kind] ),
+			                        KEEPFILTERS ( fact_money[effective_date] <= asOf ),
+			                        fact_money[claim_id] = thisClaim
+			                    ) >= minSize
+			            )
+			    )
+			VAR ids = SELECTCOLUMNS ( claims, "@id", fact_claim[claim_id] )
+			RETURN
+			    IF (
+			        pickedStatus = "All claims" && minSize = 0 && NOT ISFILTERED ( fact_claim[cause] ),
+			        IF (
+			            policyYear,
+			            CALCULATE (
+			                COUNTROWS ( fact_claim ), REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_claim[reported_on] <= asOf ),
+			                KEEPFILTERS ( fact_claim[term_start] <= asOf ), KEEPFILTERS ( fact_claim[term_start] >= termFloor ),
+			                KEEPFILTERS ( fact_claim[term_end] >= fromDay ), TREATAS ( years, fact_claim[term_year] )
+			            ),
+			            CALCULATE (
+			                COUNTROWS ( fact_claim ), REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_claim[reported_on] <= asOf ),
+			                KEEPFILTERS ( fact_claim[date_of_loss] >= fromDay ), TREATAS ( years, fact_claim[loss_year] )
+			            )
+			        ),
+			        IF ( NOT ISEMPTY ( claims ), COUNTROWS ( claims ) )
+			    )
+		formatString: #,0
+		displayFolder: Loss run
+
+	/// Loss run: of Claims (as of), those not Closed or Denied on the valuation date.
+	measure 'Open claims (as of)' =
+			VAR asOf = [Valuation date]
+			VAR fromDay = [Loss run from]
+			VAR termFloor = [Loss run term floor]
+			VAR policyYear = [Loss run basis] = "Policy year"
+			VAR pickedStatus = SELECTEDVALUE ( dim_lr_status[status], "All claims" )
+			VAR minSize = SELECTEDVALUE ( dim_lr_size[min_size], 0 )
+			VAR years = VALUES ( dim_lr_year[year] )
+			VAR closed =
+			    CALCULATETABLE (
+			        VALUES ( fact_claim_status_change[claim_id] ),
+			        REMOVEFILTERS ( dim_date ),
+			        KEEPFILTERS ( fact_claim_status_change[changed_on] <= asOf ),
+			        KEEPFILTERS ( fact_claim_status_change[status_until] > asOf ),
+			        KEEPFILTERS ( fact_claim_status_change[status_code] IN { 5, 7 } )
+			    )
+			VAR claims =
+			    FILTER (
+			        CALCULATETABLE ( fact_claim, REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_claim[reported_on] <= asOf ) ),
+			        IF (
+			            policyYear,
+			            fact_claim[term_start] <= asOf && fact_claim[term_start] >= termFloor && fact_claim[term_end] >= fromDay && fact_claim[term_year] IN years,
+			            fact_claim[date_of_loss] >= fromDay && fact_claim[loss_year] IN years
+			        )
+			            && SWITCH (
+			                pickedStatus,
+			                "Open", NOT ( fact_claim[claim_id] IN closed ),
+			                "Closed", fact_claim[claim_id] IN closed,
+			                "In suit", COALESCE ( fact_claim[lawsuit_filed], FALSE () ) && COALESCE ( fact_claim[lawsuit_filed_on], asOf ) <= asOf,
+			                TRUE ()
+			            )
+			            && IF (
+			                minSize = 0,
+			                TRUE (),
+			                VAR thisClaim = fact_claim[claim_id]
+			                RETURN
+			                    CALCULATE (
+			                        SUM ( fact_money[total_cost_change] ),
+			                        REMOVEFILTERS ( dim_date ),
+			                        REMOVEFILTERS ( fact_money[pot], fact_money[pot_group], fact_money[kind] ),
+			                        KEEPFILTERS ( fact_money[effective_date] <= asOf ),
+			                        fact_money[claim_id] = thisClaim
+			                    ) >= minSize
+			            )
+			    )
+			VAR ids = SELECTCOLUMNS ( claims, "@id", fact_claim[claim_id] )
+			RETURN
+			    IF ( NOT ISEMPTY ( claims ), COUNTROWS ( FILTER ( claims, NOT ( fact_claim[claim_id] IN closed ) ) ) + 0 )
+		formatString: #,0
+		displayFolder: Loss run
+
+	/// Loss run: claims with a lawsuit filed by the valuation date.
+	measure 'Claims in suit (as of)' =
+			VAR asOf = [Valuation date]
+			VAR fromDay = [Loss run from]
+			VAR termFloor = [Loss run term floor]
+			VAR policyYear = [Loss run basis] = "Policy year"
+			VAR pickedStatus = SELECTEDVALUE ( dim_lr_status[status], "All claims" )
+			VAR minSize = SELECTEDVALUE ( dim_lr_size[min_size], 0 )
+			VAR years = VALUES ( dim_lr_year[year] )
+			VAR closed =
+			    CALCULATETABLE (
+			        VALUES ( fact_claim_status_change[claim_id] ),
+			        REMOVEFILTERS ( dim_date ),
+			        KEEPFILTERS ( fact_claim_status_change[changed_on] <= asOf ),
+			        KEEPFILTERS ( fact_claim_status_change[status_until] > asOf ),
+			        KEEPFILTERS ( fact_claim_status_change[status_code] IN { 5, 7 } )
+			    )
+			VAR claims =
+			    FILTER (
+			        CALCULATETABLE ( fact_claim, REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_claim[reported_on] <= asOf ) ),
+			        IF (
+			            policyYear,
+			            fact_claim[term_start] <= asOf && fact_claim[term_start] >= termFloor && fact_claim[term_end] >= fromDay && fact_claim[term_year] IN years,
+			            fact_claim[date_of_loss] >= fromDay && fact_claim[loss_year] IN years
+			        )
+			            && SWITCH (
+			                pickedStatus,
+			                "Open", NOT ( fact_claim[claim_id] IN closed ),
+			                "Closed", fact_claim[claim_id] IN closed,
+			                "In suit", COALESCE ( fact_claim[lawsuit_filed], FALSE () ) && COALESCE ( fact_claim[lawsuit_filed_on], asOf ) <= asOf,
+			                TRUE ()
+			            )
+			            && IF (
+			                minSize = 0,
+			                TRUE (),
+			                VAR thisClaim = fact_claim[claim_id]
+			                RETURN
+			                    CALCULATE (
+			                        SUM ( fact_money[total_cost_change] ),
+			                        REMOVEFILTERS ( dim_date ),
+			                        REMOVEFILTERS ( fact_money[pot], fact_money[pot_group], fact_money[kind] ),
+			                        KEEPFILTERS ( fact_money[effective_date] <= asOf ),
+			                        fact_money[claim_id] = thisClaim
+			                    ) >= minSize
+			            )
+			    )
+			VAR ids = SELECTCOLUMNS ( claims, "@id", fact_claim[claim_id] )
+			RETURN
+			    IF (
+			        NOT ISEMPTY ( claims ),
+			        COUNTROWS ( FILTER ( claims, COALESCE ( fact_claim[lawsuit_filed], FALSE () ) && COALESCE ( fact_claim[lawsuit_filed_on], asOf ) <= asOf ) ) + 0
+			    )
+		formatString: #,0
+		displayFolder: Loss run
+
+	/// Average days from the date of loss to the report.
+	measure 'Days to report (as of)' =
+			VAR asOf = [Valuation date]
+			VAR fromDay = [Loss run from]
+			VAR termFloor = [Loss run term floor]
+			VAR policyYear = [Loss run basis] = "Policy year"
+			VAR pickedStatus = SELECTEDVALUE ( dim_lr_status[status], "All claims" )
+			VAR minSize = SELECTEDVALUE ( dim_lr_size[min_size], 0 )
+			VAR years = VALUES ( dim_lr_year[year] )
+			VAR closed =
+			    CALCULATETABLE (
+			        VALUES ( fact_claim_status_change[claim_id] ),
+			        REMOVEFILTERS ( dim_date ),
+			        KEEPFILTERS ( fact_claim_status_change[changed_on] <= asOf ),
+			        KEEPFILTERS ( fact_claim_status_change[status_until] > asOf ),
+			        KEEPFILTERS ( fact_claim_status_change[status_code] IN { 5, 7 } )
+			    )
+			VAR claims =
+			    FILTER (
+			        CALCULATETABLE ( fact_claim, REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_claim[reported_on] <= asOf ) ),
+			        IF (
+			            policyYear,
+			            fact_claim[term_start] <= asOf && fact_claim[term_start] >= termFloor && fact_claim[term_end] >= fromDay && fact_claim[term_year] IN years,
+			            fact_claim[date_of_loss] >= fromDay && fact_claim[loss_year] IN years
+			        )
+			            && SWITCH (
+			                pickedStatus,
+			                "Open", NOT ( fact_claim[claim_id] IN closed ),
+			                "Closed", fact_claim[claim_id] IN closed,
+			                "In suit", COALESCE ( fact_claim[lawsuit_filed], FALSE () ) && COALESCE ( fact_claim[lawsuit_filed_on], asOf ) <= asOf,
+			                TRUE ()
+			            )
+			            && IF (
+			                minSize = 0,
+			                TRUE (),
+			                VAR thisClaim = fact_claim[claim_id]
+			                RETURN
+			                    CALCULATE (
+			                        SUM ( fact_money[total_cost_change] ),
+			                        REMOVEFILTERS ( dim_date ),
+			                        REMOVEFILTERS ( fact_money[pot], fact_money[pot_group], fact_money[kind] ),
+			                        KEEPFILTERS ( fact_money[effective_date] <= asOf ),
+			                        fact_money[claim_id] = thisClaim
+			                    ) >= minSize
+			            )
+			    )
+			VAR ids = SELECTCOLUMNS ( claims, "@id", fact_claim[claim_id] )
+			RETURN AVERAGEX ( claims, fact_claim[report_delay_days] )
+		formatString: 0.0
+		displayFolder: Loss run
+
+	/// Average days from the report to closing, for claims closed by the valuation date.
+	measure 'Days to close (as of)' =
+			VAR asOf = [Valuation date]
+			VAR fromDay = [Loss run from]
+			VAR termFloor = [Loss run term floor]
+			VAR policyYear = [Loss run basis] = "Policy year"
+			VAR pickedStatus = SELECTEDVALUE ( dim_lr_status[status], "All claims" )
+			VAR minSize = SELECTEDVALUE ( dim_lr_size[min_size], 0 )
+			VAR years = VALUES ( dim_lr_year[year] )
+			VAR closed =
+			    CALCULATETABLE (
+			        VALUES ( fact_claim_status_change[claim_id] ),
+			        REMOVEFILTERS ( dim_date ),
+			        KEEPFILTERS ( fact_claim_status_change[changed_on] <= asOf ),
+			        KEEPFILTERS ( fact_claim_status_change[status_until] > asOf ),
+			        KEEPFILTERS ( fact_claim_status_change[status_code] IN { 5, 7 } )
+			    )
+			VAR claims =
+			    FILTER (
+			        CALCULATETABLE ( fact_claim, REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_claim[reported_on] <= asOf ) ),
+			        IF (
+			            policyYear,
+			            fact_claim[term_start] <= asOf && fact_claim[term_start] >= termFloor && fact_claim[term_end] >= fromDay && fact_claim[term_year] IN years,
+			            fact_claim[date_of_loss] >= fromDay && fact_claim[loss_year] IN years
+			        )
+			            && SWITCH (
+			                pickedStatus,
+			                "Open", NOT ( fact_claim[claim_id] IN closed ),
+			                "Closed", fact_claim[claim_id] IN closed,
+			                "In suit", COALESCE ( fact_claim[lawsuit_filed], FALSE () ) && COALESCE ( fact_claim[lawsuit_filed_on], asOf ) <= asOf,
+			                TRUE ()
+			            )
+			            && IF (
+			                minSize = 0,
+			                TRUE (),
+			                VAR thisClaim = fact_claim[claim_id]
+			                RETURN
+			                    CALCULATE (
+			                        SUM ( fact_money[total_cost_change] ),
+			                        REMOVEFILTERS ( dim_date ),
+			                        REMOVEFILTERS ( fact_money[pot], fact_money[pot_group], fact_money[kind] ),
+			                        KEEPFILTERS ( fact_money[effective_date] <= asOf ),
+			                        fact_money[claim_id] = thisClaim
+			                    ) >= minSize
+			            )
+			    )
+			VAR ids = SELECTCOLUMNS ( claims, "@id", fact_claim[claim_id] )
+			RETURN AVERAGEX ( FILTER ( claims, NOT ISBLANK ( fact_claim[closed_on] ) && fact_claim[closed_on] <= asOf ), fact_claim[days_to_close] )
+		formatString: 0.0
+		displayFolder: Loss run
+
+	/// The date of the claim's last money entry by the valuation date.
+	measure 'Last activity (as of)' =
+			VAR asOf = [Valuation date]
+			RETURN CALCULATE ( MAX ( fact_money[effective_date] ), REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_money[effective_date] <= asOf ) )
+		formatString: m/d/yy
+		displayFolder: Loss run
+
+	/// One claim's money entries up to the valuation date, for its list of entries.
+	measure 'Money entry (as of)' =
+			VAR asOf = [Valuation date]
+			RETURN CALCULATE ( SUM ( fact_money[amount] ), REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_money[effective_date] <= asOf ) )
+		formatString: \$#,0
+		displayFolder: Loss run
+
+	/// Status changes on or before the valuation date, for a claim's status history.
+	measure 'Status change (as of)' =
+			VAR asOf = [Valuation date]
+			RETURN CALCULATE ( COUNTROWS ( fact_claim_status_change ), REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_claim_status_change[changed_on] <= asOf ) )
+		formatString: 0
+		isHidden
+		displayFolder: Loss run
+
+	/// The development chart: total incurred at each month end, and at the valuation date in its month. Nothing after that date.
+	measure 'Development' =
+			-- The value first, then the date test: the other way round fails in the engine when a date is picked.
+			VAR total = [Total cost (as of)]
+			RETURN IF ( SELECTEDVALUE ( dim_lr_month[month_end] ) <= EOMONTH ( [Loss run as of], 0 ), total )
+		formatString: \$#,0
+		displayFolder: Loss run
+
+	/// The cause chart: total incurred, or the claim count when Claims is picked.
+	measure 'Cause value' = IF ( SELECTEDVALUE ( dim_lr_show[show], "Cost" ) = "Claims", [Claims (as of)], [Total cost (as of)] )
+		displayFolder: Loss run
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( dim_lr_show[show], "Cost" ) = "Claims", "#,0", "\$#,0" )
+
+	/// "CL0646 · Collision · Personal Auto · Wren Prescott · #123": the title of one claim.
+	measure 'Claim label' = SELECTEDVALUE ( dim_claim[claim_number] ) & " · " & SELECTEDVALUE ( dim_claim[what_happened] ) & " · " & SELECTEDVALUE ( dim_claim[product] ) & " · " & SELECTEDVALUE ( dim_claim[customer] )
+		displayFolder: Loss run
+
+	/// "127 open · 2,398 closed".
+	measure 'Claims line' = FORMAT ( [Open claims (as of)] + 0, "#,0" ) & " open · " & FORMAT ( [Claims (as of)] - [Open claims (as of)], "#,0" ) & " closed"
+		displayFolder: Loss run
+
+	/// "$444,030 recovered".
+	measure 'Paid line' = FORMAT ( [Recovered (as of)] + 0, "$#,0" ) & " recovered"
+		displayFolder: Loss run
+
+	/// "Set aside on 127 open claims".
+	measure 'Still to pay line' = "Set aside on " & FORMAT ( [Open claims (as of)] + 0, "#,0" ) & " open claims"
+		displayFolder: Loss run
+
+	/// How total incurred is made up.
+	measure 'Incurred line' = "Paid − recovered + still to pay"
+		displayFolder: Loss run
+
+	/// Earned premium and the target, or why the ratio is hidden.
+	measure 'Loss ratio line' =
+			IF (
+			    [Loss run claim filter on],
+			    "Needs all claims: clear Status, Claim size and Cause",
+			    IF ( SELECTEDVALUE ( dim_product[family] ) = "Liability", "Loss & defence · " ) & "Earned " & FORMAT ( [Earned premium (as of)] / 1000000, "$0.0" ) & "M · target 65% or lower"
+			)
+		displayFolder: Loss run
+
+	/// Total incurred of the claims in suit.
+	measure 'Suit line' =
+			VAR suits = [Claims in suit (as of)]
+			RETURN IF ( suits > 0, "Lawsuit filed by the valuation date", "No lawsuits in this list" )
+		displayFolder: Loss run
+
+	/// Loss run, for one claim reported by the valuation date: its status then (the last change on or before it, by time then id); "New" if none yet.
+	measure 'Status on the date' =
+			VAR asOf = [Valuation date]
+			VAR reportedOn = CALCULATE ( MAX ( fact_claim[reported_on] ), REMOVEFILTERS ( dim_date ) )
+			VAR lastChange =
+			    TOPN (
+			        1,
+			        CALCULATETABLE (
+			            fact_claim_status_change,
+			            REMOVEFILTERS ( dim_date ),
+			            fact_claim_status_change[changed_on] <= asOf,
+			            TREATAS ( VALUES ( fact_claim[claim_id] ), fact_claim_status_change[claim_id] )
+			        ),
+			        fact_claim_status_change[changed_at], DESC,
+			        fact_claim_status_change[change_id], DESC
+			    )
+			RETURN
+			    IF (
+			        HASONEVALUE ( fact_claim[claim_id] ) && reportedOn <= asOf,
+			        COALESCE ( MAXX ( lastChange, fact_claim_status_change[status] ), "New" )
+			    )
+		displayFolder: Loss run
+
+	/// Loss run: written premium of the terms in the loss run.
+	measure 'Written premium (as of)' =
+			VAR asOf = [Valuation date]
+			VAR fromDay = [Loss run from]
+			RETURN
+			    SUMX (
+			        CALCULATETABLE ( fact_term, REMOVEFILTERS ( dim_date ), KEEPFILTERS ( fact_term[effective_date] <= asOf ), KEEPFILTERS ( fact_term[expiration_date] >= fromDay ) ),
+			        fact_term[written_premium]
+			    )
+		formatString: \$#,0.00
+		displayFolder: Loss run
+
+	/// Loss run, by policy year: each term's written premium × days in force up to the valuation date (or the day before a cancellation) ÷ days in the term, rounded to the cent per term as .NET's Math.Round (an exact half cent goes to the even cent), then added up. By loss year: the same for the days inside each calendar year.
+	measure 'Earned premium (as of)' =
+			VAR asOf = [Valuation date]
+			VAR fromDay = [Loss run from]
+			VAR termFloor = [Loss run term floor]
+			VAR policyYear = [Loss run basis] = "Policy year"
+			VAR years = VALUES ( dim_lr_year[year] )
+			VAR firstDay = IF ( policyYear, DATE ( 1900, 1, 1 ), MAX ( fromDay, DATE ( MINX ( years, dim_lr_year[year] ), 1, 1 ) ) )
+			VAR lastDay = IF ( policyYear, asOf, MIN ( asOf, DATE ( MAXX ( years, dim_lr_year[year] ), 12, 31 ) ) )
+			-- By policy year a term that ended by the date is fully earned: gold already has that, rounded per term.
+			VAR finished =
+			    IF (
+			        policyYear,
+			        CALCULATE (
+			            SUM ( fact_term[earned_premium_to_date] ),
+			            REMOVEFILTERS ( dim_date ),
+			            KEEPFILTERS ( fact_term[last_covered_on] <= asOf ),
+			            KEEPFILTERS ( fact_term[effective_date] >= termFloor ),
+			            KEEPFILTERS ( fact_term[expiration_date] >= fromDay ),
+			            TREATAS ( years, fact_term[term_year] )
+			        )
+			    )
+			VAR terms =
+			    FILTER (
+			        CALCULATETABLE (
+			            fact_term,
+			            REMOVEFILTERS ( dim_date ),
+			            KEEPFILTERS ( fact_term[effective_date] <= lastDay ),
+			            KEEPFILTERS ( fact_term[expiration_date] >= fromDay )
+			        ),
+			        IF (
+			            policyYear,
+			            fact_term[term_year] IN years && fact_term[effective_date] >= termFloor && fact_term[last_covered_on] > asOf,
+			            fact_term[last_covered_on] >= firstDay
+			        )
+			    )
+			RETURN
+			    IF (
+			        lastDay >= firstDay,
+			        finished + SUMX (
+			            terms,
+			            VAR fromTerm = MAX ( fact_term[effective_date], firstDay )
+			            VAR toTerm = MIN ( fact_term[last_covered_on], lastDay )
+			            VAR days = MAX ( 0, DATEDIFF ( fromTerm, toTerm, DAY ) + 1 )
+			            VAR termDays = fact_term[term_days]
+			            -- In whole cents, so the rounding is exact: written × days ÷ term days.
+			            VAR n = CONVERT ( fact_term[written_premium] * 100, INTEGER ) * days
+			            VAR q = QUOTIENT ( n, termDays )
+			            VAR r = MOD ( n, termDays )
+			            VAR cents = q + IF ( 2 * r > termDays, 1, IF ( 2 * r = termDays, MOD ( q, 2 ), 0 ) )
+			            RETURN
+			                IF (
+			                    NOT ISBLANK ( fact_term[written_premium] ),
+			                    IF ( termDays <= 0, fact_term[written_premium], cents / 100 )
+			                )
+			        )
+			    )
+		formatString: \$#,0
+		displayFolder: Loss run
+
+	/// Loss run: total incurred ÷ earned premium, rounded to one decimal place of a percent; none without earned premium, or when only some claims are shown. "Loss & defence ratio" for liability.
+	measure 'Loss ratio (as of)' =
+			VAR earned = [Earned premium (as of)]
+			RETURN IF ( earned > 0 && NOT [Loss run claim filter on], ROUND ( DIVIDE ( [Total cost (as of)], earned ) * 100, 1 ) / 100 )
+		formatString: 0.0%
+		displayFolder: Loss run
+
+	/// Loss run: earned premium − total incurred, what is left after claims. Not profit: running costs aren't in ClaimSphere. Hidden when only some claims are shown.
+	measure 'Margin after claims (as of)' = IF ( NOT [Loss run claim filter on], [Earned premium (as of)] - [Total cost (as of)] )
+		formatString: \$#,0
+		displayFolder: Loss run
+
+	column money_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: money_id
+
+	column claim_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: claim_id
+
+	column policy_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: policy_id
+
+	column term_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: term_id
+
+	column customer_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column product_code
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_code
+
+	column state
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: state
+
+	column adjuster_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: adjuster_id
+
+	column date_of_loss
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date_of_loss
+
+	column reported_on
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: reported_on
+
+	column effective_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: effective_date
+
+	column kind
+		dataType: string
+		summarizeBy: none
+		sourceColumn: kind
+
+	column pot
+		dataType: string
+		summarizeBy: none
+		sourceColumn: pot
+
+	/// The Loss run's paid columns: Indemnity/property, Medical or Expense.
+	column pot_group
+		dataType: string
+		summarizeBy: none
+		sourceColumn: pot_group
+
+	column amount
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: amount
+
+	column paid
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: paid
+
+	column recovered
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: recovered
+
+	column still_to_pay_change
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: still_to_pay_change
+
+	column total_cost_change
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: total_cost_change
+
+	column is_reconstructed
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_reconstructed
+
+	column term_year
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: term_year
+
+	column loss_year
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: loss_year
+
+	column term_start
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: term_start
+
+	column term_end
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: term_end
+
+	partition fact_money = entity
+		mode: directLake
+		source
+			entityName: fact_money
+			expressionSource: 'DirectLake - lh_gold'

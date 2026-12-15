@@ -1,0 +1,335 @@
+/// One row per policy term: written premium, days in force, renewal.
+table fact_term
+
+	/// Premium of the terms starting in the period (up to today). No refunds are recorded on cancellation, so it isn't reduced.
+	measure 'Written premium' =
+			VAR asOf = [Data as of]
+			RETURN CALCULATE ( SUM ( fact_term[written_premium] ), KEEPFILTERS ( dim_date[date] <= asOf ) )
+		formatString: \$#,0
+		displayFolder: Premium
+
+	/// Each term's premium for its days in force inside the period: written × days ÷ days in the term, counted inclusive, up to today, the term's end or the day before a cancellation.
+	measure 'Earned premium' =
+			VAR firstDay = [Period start]
+			VAR lastDay = [Period end]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( lastDay ),
+			        SUMX (
+			            CALCULATETABLE (
+			                fact_term,
+			                REMOVEFILTERS ( dim_date ),
+			                fact_term[effective_date] <= lastDay,
+			                fact_term[last_covered_on] >= firstDay
+			            ),
+			            VAR fromDay = MAX ( fact_term[effective_date], firstDay )
+			            VAR toDay = MIN ( fact_term[last_covered_on], lastDay )
+			            RETURN DIVIDE ( fact_term[written_premium] * ( DATEDIFF ( fromDay, toDay, DAY ) + 1 ), fact_term[term_days] )
+			        )
+			    )
+		formatString: \$#,0
+		displayFolder: Premium
+
+	/// Policies with a term covering the period's last day (today for a period not over). A count on a day: for a quarter it's the quarter's last day, not a sum.
+	measure 'Policies in force' =
+			VAR onDay = [Period end]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( onDay ),
+			        CALCULATE (
+			            DISTINCTCOUNT ( fact_term[policy_id] ),
+			            REMOVEFILTERS ( dim_date ),
+			            fact_term[effective_date] <= onDay,
+			            fact_term[last_covered_on] >= onDay
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Premium
+
+	/// Customers with a policy in force on the period's last day (today for a period not over). With a state or product chosen: customers with such a policy in force.
+	measure 'Active customers' =
+			VAR onDay = [Period end]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( onDay ),
+			        CALCULATE (
+			            DISTINCTCOUNT ( fact_term[customer_id] ),
+			            REMOVEFILTERS ( dim_date ),
+			            fact_term[effective_date] <= onDay,
+			            fact_term[last_covered_on] >= onDay
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Customers
+
+	/// Customers whose first policy started in the period ("customer since"). With a product chosen: their first policy of that product.
+	measure 'New customers' =
+			VAR firstDay = [Period start]
+			VAR lastDay = [Period end]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( lastDay ),
+			        COUNTROWS (
+			            FILTER (
+			                ADDCOLUMNS (
+			                    CALCULATETABLE ( VALUES ( fact_term[customer_id] ), REMOVEFILTERS ( dim_date ) ),
+			                    "@first", CALCULATE ( MIN ( fact_term[effective_date] ), REMOVEFILTERS ( dim_date ) )
+			                ),
+			                [@first] >= firstDay && [@first] <= lastDay
+			            )
+			        ) + 0
+			    )
+		formatString: #,0
+		displayFolder: Customers
+
+	/// Customers lost in the period: on the day after a cover ended (expired without renewal, or cancelled) when no other policy covers them that day. Counted when it happens, even if they come back later.
+	measure 'Lost customers' =
+			VAR firstDay = [Period start]
+			VAR lastDay = [Period end]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( lastDay ),
+			        COUNTROWS (
+			            FILTER (
+			                CALCULATETABLE (
+			                    SUMMARIZE ( fact_term, fact_term[customer_id], fact_term[last_covered_on] ),
+			                    REMOVEFILTERS ( dim_date ),
+			                    fact_term[last_covered_on] >= firstDay - 1,
+			                    fact_term[last_covered_on] <= lastDay - 1
+			                ),
+			                -- Context transition keeps this customer; the filters below replace the cover-end day.
+			                VAR lostOn = fact_term[last_covered_on] + 1
+			                RETURN
+			                    ISEMPTY (
+			                        CALCULATETABLE (
+			                            fact_term,
+			                            REMOVEFILTERS ( dim_date ),
+			                            fact_term[effective_date] <= lostOn,
+			                            fact_term[last_covered_on] >= lostOn
+			                        )
+			                    )
+			            )
+			        ) + 0
+			    )
+		formatString: #,0
+		displayFolder: Customers
+
+	/// Policies cancelled in the period (by cancellation date).
+	measure Cancellations =
+			VAR firstDay = [Period start]
+			VAR lastDay = [Period end]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( lastDay ),
+			        CALCULATE (
+			            DISTINCTCOUNT ( fact_term[policy_id] ),
+			            REMOVEFILTERS ( dim_date ),
+			            fact_term[cancelled_in_term],
+			            fact_term[cancelled_on] >= firstDay,
+			            fact_term[cancelled_on] <= lastDay
+			        ) + 0
+			    )
+		formatString: #,0
+		displayFolder: Customers
+
+	/// Terms that ran to their end in the period (not cut short by a cancellation): the ones that could be renewed.
+	measure 'Terms due for renewal' =
+			CALCULATE (
+			    COUNTROWS ( fact_term ),
+			    USERELATIONSHIP ( fact_term[expiration_date], dim_date[date] ),
+			    fact_term[came_up_for_renewal]
+			)
+		formatString: #,0
+		displayFolder: Customers
+
+	/// Terms due for renewal in the period that were renewed.
+	measure 'Terms renewed' =
+			CALCULATE (
+			    COUNTROWS ( fact_term ),
+			    USERELATIONSHIP ( fact_term[expiration_date], dim_date[date] ),
+			    fact_term[came_up_for_renewal],
+			    fact_term[has_renewal]
+			)
+		formatString: #,0
+		displayFolder: Customers
+
+	/// Terms renewed ÷ terms due for renewal, by the term's end date. Target: 85% or higher.
+	measure Retention = DIVIDE ( [Terms renewed] + 0, [Terms due for renewal] )
+		formatString: 0.0%
+		displayFolder: Customers
+
+	/// Policies in force ÷ active customers, on the period's last day.
+	measure 'Policies per customer' = DIVIDE ( [Policies in force], [Active customers] )
+		formatString: 0.00
+		displayFolder: Customers
+
+	/// Customers with at least one claim reported in the period.
+	measure 'Customers who claimed' =
+			CALCULATE (
+			    DISTINCTCOUNT ( fact_claim[customer_id] ),
+			    USERELATIONSHIP ( fact_claim[reported_on], dim_date[date] )
+			)
+		formatString: #,0
+		displayFolder: Customers
+
+	/// Customers who claimed ÷ active customers on the period's last day.
+	measure 'Customers who claimed %' = DIVIDE ( [Customers who claimed] + 0, [Active customers] )
+		formatString: 0.0%
+		displayFolder: Customers
+
+	/// Days in force inside the period ÷ 365 (a policy in force a whole year = 1 policy-year). The base for frequency.
+	measure 'Policy-years' =
+			VAR firstDay = [Period start]
+			VAR lastDay = [Period end]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( lastDay ),
+			        DIVIDE (
+			            SUMX (
+			                CALCULATETABLE (
+			                    fact_term,
+			                    REMOVEFILTERS ( dim_date ),
+			                    fact_term[effective_date] <= lastDay,
+			                    fact_term[last_covered_on] >= firstDay
+			                ),
+			                DATEDIFF ( MAX ( fact_term[effective_date], firstDay ), MIN ( fact_term[last_covered_on], lastDay ), DAY ) + 1
+			            ),
+			            365
+			        )
+			    )
+		formatString: #,0.0
+		displayFolder: Premium
+
+	column term_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: term_id
+
+	column policy_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: policy_id
+
+	column customer_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column product_code
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_code
+
+	column state
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: state
+
+	column term_number
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: term_number
+
+	column term_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: term_type
+
+	/// The year the term started: the loss run's "policy year".
+	column term_year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: term_year
+
+	column effective_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: effective_date
+
+	column expiration_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: expiration_date
+
+	column last_covered_on
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: last_covered_on
+
+	column term_days
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: term_days
+
+	column covered_days
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: covered_days
+
+	column written_premium
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: written_premium
+
+	column earned_premium_to_date
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: earned_premium_to_date
+
+	column refund_on_cancellation
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: refund_on_cancellation
+
+	column cancelled_on
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: cancelled_on
+
+	column cancelled_in_term
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: cancelled_in_term
+
+	column came_up_for_renewal
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: came_up_for_renewal
+
+	column has_renewal
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: has_renewal
+
+	column retroactive_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: retroactive_date
+
+	partition fact_term = entity
+		mode: directLake
+		source
+			entityName: fact_term
+			expressionSource: 'DirectLake - lh_gold'

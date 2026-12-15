@@ -1,0 +1,12 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+
+ref table Events
+ref table Segments
+ref table Claims
+ref table OpenByHour
+ref table PaidRunning
+ref table Stream

@@ -1,0 +1,307 @@
+/* Adjuster Dashboard: shared cs-* page frame, counts and panels, plus the two charts. */
+
+.adjuster-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ad-stat {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.ad-stat:hover .cs-stat-v,
+.ad-stat:focus-visible .cs-stat-v {
+  color: #6b4fa0;
+}
+
+.ad-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.ad-muted {
+  margin: 0;
+  font-size: 12.5px;
+  color: #544d62;
+}
+
+/* Charts */
+
+.ad-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+}
+
+.ad-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #544d62;
+}
+
+.ad-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ad-legend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.ad-chart-box {
+  position: relative;
+}
+
+.ad-chart-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ad-axis-label {
+  font-size: 13px;
+  fill: #2a2438;
+}
+
+.ad-tick {
+  font-size: 11.5px;
+  fill: #544d62;
+}
+
+.ad-grid-line {
+  stroke: rgba(42, 36, 56, 0.1);
+}
+
+.ad-axis-line {
+  stroke: rgba(42, 36, 56, 0.25);
+}
+
+.ad-limit-line {
+  stroke: #a0610f;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.ad-limit-text {
+  font-size: 11.5px;
+  fill: #7a4a00;
+}
+
+.ad-dot {
+  cursor: pointer;
+  outline: none;
+}
+
+.ad-dot-hit {
+  fill: transparent;
+}
+
+.ad-dot-mark {
+  stroke: rgba(255, 255, 255, 0.95);
+  stroke-width: 2;
+}
+
+.ad-dot:focus-visible .ad-dot-mark {
+  stroke: #2a2438;
+}
+
+.ad-line {
+  fill: none;
+  stroke: #6b4fa0;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.ad-line-end {
+  fill: #6b4fa0;
+  stroke: rgba(255, 255, 255, 0.95);
+  stroke-width: 2;
+}
+
+.ad-line-label {
+  font-size: 12px;
+  font-weight: 700;
+  fill: #2a2438;
+}
+
+.ad-crosshair {
+  stroke: rgba(42, 36, 56, 0.35);
+}
+
+.ad-hit {
+  fill: transparent;
+}
+
+.ad-tooltip {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, calc(-100% - 14px));
+  padding: 8px 12px;
+  background: #2a2438;
+  color: #ffffff;
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(42, 36, 56, 0.25);
+}
+
+.ad-tooltip span {
+  color: #d9cff0;
+}
+
+/* Needs attention */
+
+.ad-attention {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ad-attention .cs-label {
+  margin: 0;
+}
+
+.ad-attention-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ad-attention-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ad-attention-row:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.ad-attention-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 13.5px;
+}
+
+.ad-attention-main span {
+  font-size: 12px;
+  color: #544d62;
+}
+
+.ad-attention-reason {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #a0610f;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .ad-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* C2: vehicle requests a senior adjuster decides. */
+.vr-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vr-panel .cs-label {
+  margin: 0;
+}
+
+.vr-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vr-list > li {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: inset 3px 0 0 #c98a1b;
+}
+
+.vr-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vr-head span {
+  color: #6b6478;
+  font-size: 0.85rem;
+}
+
+.vr-checks {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.vr-yes {
+  color: #2f7a4a;
+}
+
+.vr-no {
+  color: #a3412f;
+}
+
+.vr-checks b {
+  color: #2a2438;
+}
+
+.vr-decide label {
+  font-size: 0.85rem;
+}
+
+.vr-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.vr-actions button {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+
+.vr-secondary {
+  background: #fff;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}

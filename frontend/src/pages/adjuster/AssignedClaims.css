@@ -1,0 +1,44 @@
+/* Claims list: the shared cs-* building blocks (index.css) on the adjuster frame.
+   Only the page rhythm and pager live here. */
+
+.assigned-claims-page {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  min-width: 0;
+}
+
+.assigned-claims-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #4b4458;
+}
+
+.assigned-claims-page select.cs-filter {
+  appearance: none;
+  padding-right: 28px;
+  background-image: linear-gradient(45deg, transparent 50%, #5a3f8f 50%), linear-gradient(135deg, #5a3f8f 50%, transparent 50%);
+  background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.assigned-claims-page .cs-filter:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* A document the customer promised to send later: due, or overdue. */
+.ac-due {
+  color: #7a4a00;
+  font-weight: 700;
+}
+
+.ac-late {
+  color: #c0453f;
+  font-weight: 800;
+}

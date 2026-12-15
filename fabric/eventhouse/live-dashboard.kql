@@ -1,0 +1,237 @@
+// ClaimSphere Live — the queries behind the Real-Time Dashboard (stage 10, dashboard 5).
+//
+// Layout as in the approved Live mockup (6 Nov 2026): a header with the stream's health and three filters, then three
+// columns that follow a claim's journey — 1 Coming in, 2 Being decided, 3 Money out — and the latest events.
+//
+// Where: Eventhouse `eh_live`, KQL database `eh_live`, table `claim_events` (claim_events.kql). Steps: docs/FABRIC-SETUP.md §6.
+//
+// How to use this file
+//   1. Run the three ".create-or-alter function" commands (SETUP) once, in the database's query window.
+//   2. In the Real-Time Dashboard, add the parameters (PARAMETERS) and one tile per query below (TILES).
+//      Each tile's heading says its name, the visual to choose and where it sits.
+//   3. Auto refresh: every 10 seconds ("Continuous" also works on a trial capacity, but costs more capacity).
+//
+// Notes
+//   - "Today" is the New Jersey day, as in the app (BusinessClock): midnight to now, US Eastern.
+//   - The app sends each event at least once; a retry after a failed save can send one twice. LiveEvents() keeps one
+//     copy, so counts and money never double.
+//   - The stream only knows what happened after it was switched on: "Open claims now" counts open claims the stream
+//     has seen, not the whole book (that number is on the Power BI "Claims operations" page).
+//   - Events carry numbers, product, state, status and amounts only, never names (decision 10.1).
+
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// SETUP — run once (management commands; run each on its own)
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+// Each event once (duplicates from a retried send removed), without the columns the Eventstream adds.
+.create-or-alter function with (folder = "ClaimSphere Live", docstring = "Live events, one copy each")
+LiveEvents() {
+    claim_events
+    | distinct eventType, occurredAt, claimNumber, policyNumber, product, family, state, status, amount, moneyType
+}
+
+// The same, for the dashboard's filters. An empty filter means "all".
+.create-or-alter function with (folder = "ClaimSphere Live", docstring = "Live events for the chosen family, product and state")
+LiveEventsFor(familyFilter: string = "", productFilter: string = "", stateFilter: string = "") {
+    LiveEvents()
+    | where isempty(familyFilter) or family == familyFilter
+    | where isempty(productFilter) or product == productFilter
+    | where isempty(stateFilter) or state == stateFilter
+}
+
+// Midnight in New Jersey today, as a UTC time (events are stored in UTC).
+.create-or-alter function with (folder = "ClaimSphere Live", docstring = "Start of today, New Jersey time, in UTC")
+NewJerseyTodayStart() {
+    datetime_local_to_utc(startofday(datetime_utc_to_local(now(), "America/New_York")), "America/New_York")
+}
+
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// PARAMETERS — in the dashboard: Manage → Parameters → + Add, each "Single selection", default "All" (= empty)
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+//   Label    Variable   Source (query)                                                        Default
+//   Family   _family    LiveEvents() | distinct family  | where isnotempty(family)  | order by family asc     All → ""
+//   Product  _product   LiveEvents() | distinct product | where isnotempty(product) | order by product asc    All → ""
+//   State    _state     LiveEvents() | distinct state   | where isnotempty(state)   | order by state asc      All → ""
+// Every tile starts with LiveEventsFor(_family, _product, _state), so the three filters apply everywhere.
+
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// TILES
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+// ── Header · "Stream" · Stat ──────────────────────────────────────────────────────────────────────────────────
+// Healthy while events keep arriving; after 5 minutes of silence it says so (check the app and its sender).
+// Uses the time Fabric stored each event: the Eventstream does not fill EventEnqueuedUtcTime.
+claim_events
+| summarize LastEvent = max(ingestion_time())
+| extend SecondsAgo = datetime_diff("second", now(), LastEvent)
+| project Stream = iff(isnull(LastEvent) or SecondsAgo >= 300,
+        "No events for 5 minutes: check the app is running",
+        strcat("Stream running · last event ", SecondsAgo, " s ago"))
+
+
+// ─── 1 COMING IN ─────────────────────────────────────────────────────────────────────────────────────────────
+
+// ── 1 · "Reported today" · Stat (value + "vs yesterday") ──────────────────────────────────────────────────────
+// Claims reported since midnight, against yesterday up to the same time.
+let today = NewJerseyTodayStart();
+let sinceMidnight = now() - today;
+LiveEventsFor(_family, _product, _state)
+| where eventType == "claim_reported"
+| summarize Today = countif(occurredAt >= today),
+            SameTimeYesterday = countif(occurredAt >= today - 1d and occurredAt < today - 1d + sinceMidnight)
+| extend VersusYesterday = case(Today == SameTimeYesterday, "Same as yesterday",
+        Today > SameTimeYesterday, strcat("▲ ", Today - SameTimeYesterday, " vs yesterday"),
+        strcat("▼ ", SameTimeYesterday - Today, " vs yesterday"))
+
+// ── 1 · "In the last hour" · Stat ─────────────────────────────────────────────────────────────────────────────
+LiveEventsFor(_family, _product, _state)
+| where eventType == "claim_reported" and occurredAt > ago(1h)
+| summarize ClaimsReported = count()
+
+// ── 1 · "Claims reported per hour" · Column chart (x: Hour, y: Claims) ────────────────────────────────────────
+let today = NewJerseyTodayStart();
+LiveEventsFor(_family, _product, _state)
+| where eventType == "claim_reported" and occurredAt >= today
+| summarize Claims = count() by HourUtc = bin(occurredAt, 1h)
+| make-series Claims = sum(Claims) default = 0 on HourUtc from today to now() step 1h
+| mv-expand HourUtc to typeof(datetime), Claims to typeof(long)
+| project Hour = strcat(format_datetime(datetime_utc_to_local(HourUtc, "America/New_York"), "HH"), ":00"), Claims
+
+// ── 1 · "Claims by product" · Bar chart (today) ───────────────────────────────────────────────────────────────
+LiveEventsFor(_family, _product, _state)
+| where eventType == "claim_reported" and occurredAt >= NewJerseyTodayStart()
+| summarize Claims = count() by product
+| order by Claims desc
+
+
+// ─── 2 BEING DECIDED ─────────────────────────────────────────────────────────────────────────────────────────
+
+// ── 2 · "Decided today" · Stat (value + "vs yesterday") ───────────────────────────────────────────────────────
+// Claims approved or denied since midnight, against yesterday up to the same time.
+let today = NewJerseyTodayStart();
+let sinceMidnight = now() - today;
+LiveEventsFor(_family, _product, _state)
+| where eventType == "claim_status_changed" and status in ("Approved", "Denied")
+| summarize Today = countif(occurredAt >= today),
+            SameTimeYesterday = countif(occurredAt >= today - 1d and occurredAt < today - 1d + sinceMidnight)
+| extend VersusYesterday = case(Today == SameTimeYesterday, "Same as yesterday",
+        Today > SameTimeYesterday, strcat("▲ ", Today - SameTimeYesterday, " vs yesterday"),
+        strcat("▼ ", SameTimeYesterday - Today, " vs yesterday"))
+
+// ── 2 · "Open claims now" · Stat (value + "+reported · −closed today") ────────────────────────────────────────
+// A claim is open while its latest status isn't Closed or Denied.
+let today = NewJerseyTodayStart();
+let events = LiveEventsFor(_family, _product, _state);
+let reportedToday = toscalar(events | where eventType == "claim_reported" and occurredAt >= today | count);
+let closedToday = toscalar(events | where eventType == "claim_status_changed" and status in ("Closed", "Denied")
+    and occurredAt >= today | count);
+events
+| where isnotempty(claimNumber) and isnotempty(status)
+| summarize arg_max(occurredAt, status) by claimNumber
+| where status !in ("Closed", "Denied")
+| summarize OpenNow = count()
+| extend Today = strcat("+", reportedToday, " · −", closedToday, " today")
+
+// ── 2 · "Open claims through the day" · Area chart (x: Hour, y: Open) ─────────────────────────────────────────
+// For each hour today: claims whose latest status by then is open.
+let today = NewJerseyTodayStart();
+let statuses = LiveEventsFor(_family, _product, _state)
+    | where isnotempty(claimNumber) and isnotempty(status) and occurredAt < now()
+    | project claimNumber, occurredAt, status;
+range HourEnd from today + 1h to now() + 1h step 1h
+| extend HourEnd = iff(HourEnd > now(), now(), HourEnd)
+| extend joinKey = 1
+| join kind=inner (statuses | extend joinKey = 1) on joinKey
+| where occurredAt <= HourEnd
+| summarize arg_max(occurredAt, status) by HourEnd, claimNumber
+| summarize Open = countif(status !in ("Closed", "Denied")) by HourEnd
+| project Hour = datetime_utc_to_local(HourEnd, "America/New_York"), Open
+| order by Hour asc
+
+// ── 2 · "Decisions today" · Donut (Approved / Denied) + stat "approved %" ─────────────────────────────────────
+LiveEventsFor(_family, _product, _state)
+| where eventType == "claim_status_changed" and status in ("Approved", "Denied") and occurredAt >= NewJerseyTodayStart()
+| summarize Claims = count() by Decision = status
+| extend ApprovedShare = round(100.0 * toscalar(
+        LiveEventsFor(_family, _product, _state)
+        | where eventType == "claim_status_changed" and status in ("Approved", "Denied") and occurredAt >= NewJerseyTodayStart()
+        | summarize countif(status == "Approved") * 1.0 / count()), 0)
+
+
+// ─── 3 MONEY OUT ─────────────────────────────────────────────────────────────────────────────────────────────
+
+// ── 3 · "Paid today" · Stat ($, value + "vs yesterday") ───────────────────────────────────────────────────────
+// Payments since midnight. Recoveries aren't subtracted (as in the mockup); they show in Latest events.
+let today = NewJerseyTodayStart();
+let sinceMidnight = now() - today;
+LiveEventsFor(_family, _product, _state)
+| where eventType == "payment_made"
+| summarize Today = sumif(amount, occurredAt >= today),
+            SameTimeYesterday = sumif(amount, occurredAt >= today - 1d and occurredAt < today - 1d + sinceMidnight)
+| extend VersusYesterday = case(Today == SameTimeYesterday, "Same as yesterday",
+        Today > SameTimeYesterday, strcat("▲ $", tostring(round(Today - SameTimeYesterday, 0)), " vs yesterday"),
+        strcat("▼ $", tostring(round(SameTimeYesterday - Today, 0)), " vs yesterday"))
+
+// ── 3 · "Closed today" · Stat (value + "vs yesterday") ────────────────────────────────────────────────────────
+let today = NewJerseyTodayStart();
+let sinceMidnight = now() - today;
+LiveEventsFor(_family, _product, _state)
+| where eventType == "claim_status_changed" and status == "Closed"
+| summarize Today = countif(occurredAt >= today),
+            SameTimeYesterday = countif(occurredAt >= today - 1d and occurredAt < today - 1d + sinceMidnight)
+| extend VersusYesterday = case(Today == SameTimeYesterday, "Same as yesterday",
+        Today > SameTimeYesterday, strcat("▲ ", Today - SameTimeYesterday, " vs yesterday"),
+        strcat("▼ ", SameTimeYesterday - Today, " vs yesterday"))
+
+// ── 3 · "Paid in the last hour" · Stat ($, + "N payments") ────────────────────────────────────────────────────
+LiveEventsFor(_family, _product, _state)
+| where eventType == "payment_made" and occurredAt > ago(1h)
+| summarize Paid = sum(amount), Payments = count()
+
+// ── 3 · "Paid today · running total" · Area chart (x: Time, y: PaidToday) ─────────────────────────────────────
+let today = NewJerseyTodayStart();
+LiveEventsFor(_family, _product, _state)
+| where eventType == "payment_made" and occurredAt >= today
+| summarize Paid = sum(amount) by Slot = bin(occurredAt, 5m)
+| make-series Paid = sum(Paid) default = 0 on Slot from today to now() step 5m
+| mv-expand Slot to typeof(datetime), Paid to typeof(real)
+| order by Slot asc
+| extend PaidToday = row_cumsum(Paid)
+| project Time = datetime_utc_to_local(Slot, "America/New_York"), PaidToday
+
+// ── 3 · "Payments in the last hour" · Column chart (x: Time, y: Paid) + line "Usual pace" ─────────────────────
+// Paid per 5 minutes over the last hour; "Usual pace" = today's average per 5 minutes since 8 am New Jersey time.
+let today = NewJerseyTodayStart();
+let workStart = today + 8h;
+let paidToday = toscalar(LiveEventsFor(_family, _product, _state)
+    | where eventType == "payment_made" and occurredAt >= today | summarize sum(amount));
+let slotsSince8 = max_of(1.0, (now() - workStart) / 5m);
+LiveEventsFor(_family, _product, _state)
+| where eventType == "payment_made" and occurredAt > ago(1h)
+| summarize Paid = sum(amount) by Slot = bin(occurredAt, 5m)
+| make-series Paid = sum(Paid) default = 0 on Slot from bin(ago(1h), 5m) to now() step 5m
+| mv-expand Slot to typeof(datetime), Paid to typeof(real)
+| extend UsualPace = round(todouble(paidToday) / slotsSince8, 0)
+| project Time = datetime_utc_to_local(Slot, "America/New_York"), Paid, UsualPace
+
+
+// ─── LATEST EVENTS ───────────────────────────────────────────────────────────────────────────────────────────
+
+// ── "Latest events" · Table (newest first · numbers only, no names) ───────────────────────────────────────────
+LiveEventsFor(_family, _product, _state)
+| top 25 by occurredAt desc
+| project Time = format_datetime(datetime_utc_to_local(occurredAt, "America/New_York"), "HH:mm:ss"),
+          Event = case(eventType == "claim_reported", "Claim reported",
+                       eventType == "claim_status_changed", "Status changed",
+                       eventType == "reserve_changed", "Reserve changed",
+                       eventType == "payment_made", "Payment made",
+                       eventType == "recovery_made", "Recovery",
+                       eventType == "policy_issued", "Policy issued",
+                       eventType == "policy_cancelled", "Policy cancelled",
+                       eventType == "term_renewed", "Term renewed",
+                       eventType),
+          Number = iff(isnotempty(claimNumber), claimNumber, policyNumber),
+          Product = product, State = state, Status = status, Amount = amount

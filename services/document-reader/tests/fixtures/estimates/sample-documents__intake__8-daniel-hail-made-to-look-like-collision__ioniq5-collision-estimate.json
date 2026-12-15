@@ -1,0 +1,43 @@
+{
+  "file": "sample-documents/intake/8-daniel-hail-made-to-look-like-collision/ioniq5-collision-estimate.pdf",
+  "readableText": true,
+  "layout": {
+    "shopName": "Route 1 Quick Fix Auto",
+    "estimateNumber": "Q-40118",
+    "estimateDate": "2026-10-08",
+    "customerName": "Daniel Kim",
+    "claimNumber": null,
+    "policyNumber": "PA05",
+    "vin": "KM8CS24K8RU000007",
+    "plate": "NJ-HI2407",
+    "vehicleYear": 2024,
+    "vehicleMake": "Hyundai",
+    "vehicleModel": "Ioniq 5",
+    "dateOfLoss": "2026-10-07",
+    "typeOfLoss": "Collision - hit and run",
+    "pointOfImpact": "Front",
+    "total": 4950.00,
+    "lines": [
+      {
+        "description": "Front bumper cover replacement",
+        "category": "BodyExterior",
+        "amount": 1650.00
+      },
+      {
+        "description": "Hood panel repair",
+        "category": "BodyExterior",
+        "amount": 1400.00
+      },
+      {
+        "description": "Grille replacement",
+        "category": "BodyExterior",
+        "amount": 600.00
+      },
+      {
+        "description": "Refinish front bumper and hood",
+        "category": "PaintRefinish",
+        "amount": 1300.00
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "file": "sample-documents/CL07/to-upload/camry-hail-estimate.pdf",
+  "readableText": true,
+  "layout": {
+    "shopName": "Bayside Auto Body",
+    "estimateNumber": "E-24211",
+    "estimateDate": "2026-09-13",
+    "customerName": "Jordan Rivera",
+    "claimNumber": "CL07",
+    "policyNumber": "PA01",
+    "vin": "4T1CS24C5RU000001",
+    "plate": "NJ-CM2401",
+    "vehicleYear": 2024,
+    "vehicleMake": "Toyota",
+    "vehicleModel": "Camry",
+    "dateOfLoss": "2026-09-11",
+    "typeOfLoss": "Hail",
+    "pointOfImpact": "Hood and roof",
+    "total": 4700.00,
+    "lines": [
+      {
+        "description": "Paintless dent repair, hood",
+        "category": "BodyExterior",
+        "amount": 1650.00
+      },
+      {
+        "description": "Paintless dent repair, roof",
+        "category": "BodyExterior",
+        "amount": 2100.00
+      },
+      {
+        "description": "Refinish hood",
+        "category": "PaintRefinish",
+        "amount": 950.00
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+/// Loss run: claim status filter (nothing picked = all claims).
+table dim_lr_status
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+		sortByColumn: sort_order
+
+	column sort_order
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	partition dim_lr_status = entity
+		mode: directLake
+		source
+			entityName: dim_lr_status
+			expressionSource: 'DirectLake - lh_gold'

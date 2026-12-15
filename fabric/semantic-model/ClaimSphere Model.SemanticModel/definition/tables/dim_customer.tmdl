@@ -1,0 +1,56 @@
+/// Customers (merged records left out). Names are personal data: dashboards 3–4 only.
+table dim_customer
+
+	column customer_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: name
+
+	/// Name and customer number, e.g. "Fatima Russo · #1234": unique (names repeat), so picking one is one customer.
+	column customer_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_label
+
+	column kind
+		dataType: string
+		summarizeBy: none
+		sourceColumn: kind
+
+	column age_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: age_band
+
+	column gender
+		dataType: string
+		summarizeBy: none
+		sourceColumn: gender
+
+	column state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state
+
+	column customer_since
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: customer_since
+
+	column policies
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: policies
+
+	partition dim_customer = entity
+		mode: directLake
+		source
+			entityName: dim_customer
+			expressionSource: 'DirectLake - lh_gold'

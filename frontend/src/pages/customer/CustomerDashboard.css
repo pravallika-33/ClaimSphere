@@ -1,0 +1,642 @@
+/* Customer Dashboard: the customer's one home page (it absorbed My Coverage & Claims).
+   Content sits on the layout's gradient; translucent panels, purple labels, pills. */
+
+.customer-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cd-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.cd-label {
+  display: block;
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #7a3f75;
+}
+
+.cd-muted {
+  color: #544d62;
+}
+
+.cd-small {
+  font-size: 0.75rem;
+}
+
+.cd-big {
+  font-size: 1.15rem;
+  color: var(--color-text);
+}
+
+.cd-pink {
+  color: #9d174d;
+}
+
+/* Submit a new claim */
+
+.cd-banner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  background: linear-gradient(100deg, #5b4b8a 0%, #8a5d9e 100%);
+  border-radius: 16px;
+  color: #fff;
+}
+
+.cd-banner > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cd-banner b {
+  font-size: 1.1rem;
+}
+
+.cd-banner span {
+  font-size: 0.85rem;
+  color: #f1e8f7;
+}
+
+.cd-banner button {
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: #fff;
+  color: #4a3a7a;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+/* Rows */
+
+.cd-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.cd-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.cd-panel {
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 16px;
+}
+
+.cd-panel-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+/* My claims at a glance */
+
+.cd-glance {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 22px;
+}
+
+.cd-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cd-bar {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) 24px;
+  gap: 12px;
+  align-items: center;
+  padding: 7px 6px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text);
+  font-weight: 400;
+  text-align: left;
+}
+
+.cd-bar:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.cd-bar:hover .cd-bar-name {
+  text-decoration: underline;
+}
+
+.cd-bar-name {
+  font-size: 0.8rem;
+}
+
+.cd-bar-track {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(42, 36, 56, 0.08);
+}
+
+.cd-bar-fill {
+  height: 8px;
+  border-radius: 4px;
+}
+
+.cd-bar-count {
+  text-align: right;
+  font-size: 0.875rem;
+}
+
+/* Unfinished claim / Needs your action / all set */
+
+.cd-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cd-stack > * {
+  flex: 1;
+}
+
+.cd-action,
+.cd-allset {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 16px;
+}
+
+.cd-allset span {
+  font-size: 0.85rem;
+  color: #544d62;
+}
+
+.cd-tag {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.cd-tag-pink {
+  background: #fde7f1;
+  color: #9d174d;
+}
+
+/* A promised document past its due date. */
+.cd-tag-red {
+  background: #fadedc;
+  color: #8f2b26;
+}
+
+.cd-action-late {
+  box-shadow: inset 4px 0 0 #c0453f;
+}
+
+.cd-action-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cd-action-body > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cd-action-body span {
+  font-size: 0.8rem;
+  color: #544d62;
+}
+
+.cd-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.cd-btn:hover {
+  color: #fff;
+  background: var(--color-primary-hover);
+}
+
+/* Collapsible panels: My claims, My policies, Track a claim */
+
+.cd-panel-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--color-text);
+  font-weight: 400;
+  text-align: left;
+}
+
+.cd-panel-head:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.cd-panel-head > span:first-child {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cd-panel-head b {
+  font-size: 0.95rem;
+}
+
+.cd-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(91, 75, 138, 0.12);
+  color: #5b3f8f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.cd-panel-body {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(42, 36, 56, 0.1);
+}
+
+.cd-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 20px;
+}
+
+.cd-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.cd-chip-on {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.cd-search {
+  margin-left: auto;
+  width: 130px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 0.75rem;
+}
+
+.cd-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px 10px;
+  font-size: 0.75rem;
+  color: #544d62;
+}
+
+.cd-filter button {
+  padding: 0;
+  background: none;
+  color: #5b3f8f;
+  font-size: 0.75rem;
+  text-decoration: underline;
+}
+
+.cd-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cd-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 10px;
+  align-items: center;
+  padding: 11px 20px;
+  border-top: 1px solid rgba(42, 36, 56, 0.06);
+}
+
+.cd-item-sub {
+  grid-column: 1 / -1;
+  display: block;
+  font-size: 0.78rem;
+  color: #544d62;
+}
+
+.cd-item .cd-link {
+  grid-column: 1 / -1;
+}
+
+.cd-link {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #5b3f8f;
+}
+
+.cd-pill {
+  justify-self: end;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cd-pill-grey { background: #e6e3ec; color: #3f3a4a; }
+.cd-pill-purple { background: #e2d6f6; color: #4c3380; }
+.cd-pill-pink { background: #fde7f1; color: #9d174d; }
+.cd-pill-green { background: #dcf2e3; color: #1f5c37; }
+
+.cd-empty {
+  margin: 0;
+  padding: 14px 20px;
+  font-size: 0.8rem;
+}
+
+.cd-pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px 14px;
+  font-size: 0.75rem;
+  color: #544d62;
+}
+
+.cd-page-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.cd-page-buttons button {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--color-text);
+  font-size: 0.75rem;
+}
+
+.cd-policy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 20px 18px;
+}
+
+.cd-policy + .cd-policy {
+  border-top: 1px solid rgba(42, 36, 56, 0.06);
+}
+
+.cd-policy-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cd-kv {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.cd-kv dt {
+  color: #544d62;
+}
+
+.cd-kv dd {
+  margin: 0;
+}
+
+.cd-kv-stack {
+  grid-template-columns: 1fr;
+  gap: 2px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(42, 36, 56, 0.1);
+}
+
+.cd-kv-stack dd {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* Track a claim */
+
+.cd-track {
+  gap: 14px;
+  padding: 14px 20px 18px;
+}
+
+.cd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #544d62;
+}
+
+.cd-field select {
+  padding: 9px 14px;
+  border: 1px solid rgba(91, 75, 138, 0.35);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.cd-tracked {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cd-tracked-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cd-tracked .claim-timeline-label {
+  font-size: 0.6rem;
+  letter-spacing: -0.01em;
+}
+
+/* The Unfinished claim row keeps its own styling (UnfinishedClaimRow.css); here it
+   only stretches with its neighbour. */
+.customer-dashboard .unfinished-claim {
+  border-radius: 16px;
+}
+
+@media (max-width: 1100px) {
+  .cd-row-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .cd-row-2,
+  .cd-row-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .cd-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* C1/C2: confirmation line, "Add your policy", cars per policy. */
+.cd-notice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #dff1e5;
+  color: #2f7a4a;
+}
+
+.cd-notice span {
+  color: #544d62;
+}
+
+.cd-notice b {
+  color: #2f7a4a;
+}
+
+.cd-notice-close {
+  background: none;
+  border: none;
+  padding: 0 4px;
+  color: #2f7a4a;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.cd-add-policy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: inset 4px 0 0 #5b4b8a;
+}
+
+.cd-add-policy b {
+  font-size: 1.05rem;
+}
+
+.cd-add-policy span {
+  color: #544d62;
+  font-size: 0.9rem;
+}
+
+.cd-banner button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cd-cars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cd-car {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.cd-declined {
+  color: #8f2b26;
+  font-size: 0.85rem;
+}
+
+.cd-pill-amber {
+  background: #fdf0d8;
+  color: #7a4a00;
+}
+
+.cd-mini-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #5b4b8a;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.cd-policy-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.cd-add-another {
+  margin: 4px 20px 16px;
+}
+
+/* Unread messages line. */
+.cd-messages {
+  align-self: flex-start;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #544d62;
+  font-size: 13.5px;
+  text-decoration: none;
+}
+
+.cd-messages b {
+  color: #6b4fa0;
+}

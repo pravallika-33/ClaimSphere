@@ -1,0 +1,38 @@
+{
+  "file": "sample-documents/CL12/attached/altima-repair-estimate.pdf",
+  "readableText": true,
+  "layout": {
+    "shopName": "Northgate Collision Center",
+    "estimateNumber": "E-31077",
+    "estimateDate": "2026-09-16",
+    "customerName": "Priya Nair",
+    "claimNumber": "CL12",
+    "policyNumber": "PA02",
+    "vin": "5UXCS25X9S0000003",
+    "plate": "not recorded",
+    "vehicleYear": 2025,
+    "vehicleMake": "BMW",
+    "vehicleModel": "X5",
+    "dateOfLoss": "2026-09-15",
+    "typeOfLoss": "Collision - parked",
+    "pointOfImpact": "Front",
+    "total": 3900.00,
+    "lines": [
+      {
+        "description": "Front bumper cover",
+        "category": "BodyExterior",
+        "amount": 2100.00
+      },
+      {
+        "description": "Headlamp assembly",
+        "category": "Lighting",
+        "amount": 950.00
+      },
+      {
+        "description": "Refinish front bumper",
+        "category": "PaintRefinish",
+        "amount": 850.00
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "file": "sample-documents/intake/3-marcus-sideswipe-report-later/model-y-repair-estimate.pdf",
+  "readableText": true,
+  "layout": {
+    "shopName": "Northgate Collision Center",
+    "estimateNumber": "E-31240",
+    "estimateDate": "2026-10-03",
+    "customerName": "Marcus Bell",
+    "claimNumber": null,
+    "policyNumber": "PA03",
+    "vin": "7SACS24Y2RF000004",
+    "plate": "NJ-TY2404",
+    "vehicleYear": 2024,
+    "vehicleMake": "Tesla",
+    "vehicleModel": "Model Y",
+    "dateOfLoss": "2026-10-01",
+    "typeOfLoss": "Collision - sideswipe",
+    "pointOfImpact": "Right side",
+    "total": 3220.00,
+    "lines": [
+      {
+        "description": "Right rear door repair",
+        "category": "BodyExterior",
+        "amount": 1400.00
+      },
+      {
+        "description": "Side mirror assembly, right",
+        "category": "BodyExterior",
+        "amount": 520.00
+      },
+      {
+        "description": "Refinish right doors",
+        "category": "PaintRefinish",
+        "amount": 1300.00
+      }
+    ]
+  }
+}

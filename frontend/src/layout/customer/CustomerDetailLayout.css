@@ -1,0 +1,19 @@
+.customer-detail-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--page-bg-customer);
+}
+
+/* Same padding and full width as the hub pages; detail pages keep header-only chrome. */
+.customer-detail-content {
+  flex: 1;
+  min-width: 0;
+  padding: var(--page-padding);
+}
+
+@media (max-width: 720px) {
+  .customer-detail-content {
+    padding: var(--page-padding-mobile);
+  }
+}

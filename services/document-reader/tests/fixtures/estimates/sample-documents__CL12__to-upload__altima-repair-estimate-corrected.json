@@ -1,0 +1,38 @@
+{
+  "file": "sample-documents/CL12/to-upload/altima-repair-estimate-corrected.pdf",
+  "readableText": true,
+  "layout": {
+    "shopName": "Northgate Collision Center",
+    "estimateNumber": "E-31077-R",
+    "estimateDate": "2026-09-24",
+    "customerName": "Priya Nair",
+    "claimNumber": "CL12",
+    "policyNumber": "PA02",
+    "vin": "1N4CS23B7PC000002",
+    "plate": "NJ-AL2302",
+    "vehicleYear": 2023,
+    "vehicleMake": "Nissan",
+    "vehicleModel": "Altima",
+    "dateOfLoss": "2026-09-15",
+    "typeOfLoss": "Collision - parked",
+    "pointOfImpact": "Front",
+    "total": 3130.00,
+    "lines": [
+      {
+        "description": "Front bumper cover",
+        "category": "BodyExterior",
+        "amount": 1450.00
+      },
+      {
+        "description": "Headlamp assembly",
+        "category": "Lighting",
+        "amount": 780.00
+      },
+      {
+        "description": "Refinish front bumper",
+        "category": "PaintRefinish",
+        "amount": 900.00
+      }
+    ]
+  }
+}

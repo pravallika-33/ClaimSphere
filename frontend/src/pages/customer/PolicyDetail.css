@@ -1,0 +1,204 @@
+.policy-detail-page {
+  max-width: 100%;
+}
+
+.policy-detail-back {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Title block */
+
+.policy-detail-titleblock {
+  margin-bottom: 24px;
+}
+
+.policy-detail-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.policy-detail-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+/* Sections sit directly on the page gradient; tables are translucent panels. */
+
+.policy-detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.policy-detail-label {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #7a3f75;
+}
+
+.policy-detail-muted {
+  color: #544d62;
+}
+
+.policy-detail-note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #544d62;
+}
+
+.policy-detail-vehicles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.policy-detail-vehicle {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 14px;
+}
+
+.policy-detail-vehicle span {
+  font-size: 0.8rem;
+  color: #544d62;
+}
+
+.policy-detail-table {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 14px;
+}
+
+.policy-detail-row {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 260px 110px;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 20px;
+  font-size: 0.85rem;
+  border-top: 1px solid rgba(42, 36, 56, 0.08);
+}
+
+.policy-detail-row:first-child {
+  border-top: 0;
+}
+
+.policy-detail-row-head {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #544d62;
+}
+
+.policy-detail-num {
+  text-align: right;
+}
+
+.policy-detail-span2 {
+  grid-column: span 2;
+  color: #6b6478;
+}
+
+.policy-detail-row-excluded b {
+  color: #6b6478;
+}
+
+.policy-detail-claim {
+  grid-template-columns: 120px minmax(0, 1fr) 140px 170px;
+  color: var(--color-text);
+}
+
+.policy-detail-claim:hover {
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--color-text);
+}
+
+.policy-detail-claim .badge {
+  justify-self: start;
+}
+
+@media (max-width: 860px) {
+  .policy-detail-vehicles {
+    grid-template-columns: 1fr;
+  }
+
+  .policy-detail-row,
+  .policy-detail-claim {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .policy-detail-row-head {
+    display: none;
+  }
+
+  .policy-detail-num {
+    text-align: left;
+  }
+}
+
+/* LOB Phase 4a: the insured home of a Homeowners policy. */
+.policy-detail-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 16px 28px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.62);
+}
+.policy-detail-home-address {
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+.policy-detail-home-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px 24px;
+  margin: 0;
+}
+.policy-detail-home-facts dt {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+.policy-detail-home-facts dd {
+  margin: 0;
+  font-weight: 700;
+}
+@media (max-width: 720px) {
+  .policy-detail-home {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Stage 6: what a customer can still report on a policy that has ended. */
+.policy-detail-ended {
+  margin: 10px 0 0;
+  max-width: 760px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fdf3e3;
+  color: #7a4a0b;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}

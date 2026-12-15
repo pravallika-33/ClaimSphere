@@ -1,0 +1,491 @@
+/* Report a claim from documents (SmartIntake.jsx). Sits inside the existing Report a Claim
+   modal frame and reuses its stepper, footer and leave-panel classes. */
+
+.si-modal {
+  max-width: 700px;
+}
+
+.si-label {
+  margin: 18px 0 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.si-help {
+  margin: 4px 0 8px;
+  font-size: 0.84rem;
+  color: var(--color-text-secondary);
+}
+
+.si-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.si-link:disabled {
+  opacity: 0.5;
+}
+
+.si-small {
+  padding: 5px 12px;
+  font-size: 0.82rem;
+}
+
+/* Status pills */
+.si-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.si-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.si-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.si-pill-ok {
+  color: #15803d;
+  background: #e8f6ed;
+}
+
+.si-pill-you {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.si-pill-warn {
+  color: #b45309;
+  background: #fdf3e2;
+}
+
+.si-pill-miss {
+  color: #be185d;
+  background: #fce8f2;
+}
+
+/* Step 1: documents */
+.si-doc {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.si-doc:last-of-type {
+  border-bottom: 0;
+}
+
+.si-doc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.si-doc-title {
+  font-weight: 600;
+}
+
+.si-doc-title small {
+  margin-left: 6px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.si-files {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.si-files li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.86rem;
+}
+
+.si-file {
+  overflow-wrap: anywhere;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.si-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.si-read-ok {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.si-read-failed {
+  color: #b45309;
+}
+
+.si-spin {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary-light);
+  border-top-color: var(--color-primary);
+  animation: si-spin 0.8s linear infinite;
+}
+
+@keyframes si-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .si-spin {
+    animation: none;
+  }
+}
+
+/* Segmented choices (document choices, yes/no) */
+.si-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.si-seg button {
+  border: 1px solid var(--color-border);
+  background: #fff;
+  color: var(--color-text);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.si-seg button.si-seg-selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* Step 2: questions */
+.si-asks {
+  display: grid;
+  gap: 10px;
+}
+
+.si-ask {
+  border: 1px solid var(--color-border);
+  border-left: 3px solid #be185d;
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  background: #fff;
+}
+
+.si-ask-warn {
+  border-left-color: #b45309;
+}
+
+.si-ask-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.si-options {
+  display: grid;
+  gap: 6px;
+}
+
+.si-option {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 400;
+}
+
+.si-option input {
+  width: auto;
+  margin-top: 3px;
+  accent-color: var(--color-primary);
+}
+
+.si-option small {
+  display: block;
+  color: var(--color-text-secondary);
+}
+
+.si-option-selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.si-input-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.si-input-row input {
+  flex: 1 1 180px;
+  max-width: 320px;
+}
+
+.si-suggest {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+/* Step 2: filled-in details */
+.si-rows {
+  display: grid;
+}
+
+.si-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 34%) minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0eeec;
+}
+
+.si-row-label {
+  font-size: 0.84rem;
+  color: var(--color-text-secondary);
+}
+
+.si-row-value {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+.si-value {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.si-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.si-source {
+  font-size: 0.74rem;
+  color: var(--color-text-secondary);
+}
+
+.si-desc {
+  background: var(--color-primary-light);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.si-desc p {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+}
+
+.si-desc textarea {
+  width: 100%;
+}
+
+.si-desc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.si-cover {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: #e8f6ed;
+  color: #14532d;
+  font-size: 0.88rem;
+}
+
+/* Notices */
+.si-notice {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-size: 0.86rem;
+}
+
+.si-notice-info {
+  background: var(--color-primary-light);
+  color: #3b2f63;
+}
+
+.si-notice-warn {
+  background: #fdf3e2;
+  color: #7c2d12;
+}
+
+/* Step 3: confirm */
+.si-summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.si-summary dt {
+  color: var(--color-text-secondary);
+}
+
+.si-summary dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.si-confirm {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--color-primary-light);
+  font-weight: 400;
+}
+
+.si-confirm input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+}
+
+/* "How would you like to report it?" (ReportClaimModal) */
+.si-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.si-choice {
+  text-align: left;
+  border: 1.5px solid var(--color-border);
+  background: #fff;
+  color: var(--color-text);
+  border-radius: 10px;
+  padding: 14px;
+  font-weight: 400;
+}
+
+.si-choice:hover {
+  border-color: #b9aedb;
+}
+
+.si-choice strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.si-choice span {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+.si-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #e8f6ed;
+  color: #15803d;
+  font-size: 0.68rem;
+  font-weight: 700;
+  vertical-align: 2px;
+}
+
+@media (max-width: 720px) {
+  .si-choices,
+  .si-row {
+    grid-template-columns: 1fr;
+  }
+
+  .si-files li {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+/* Early eligibility, the same checks as the form. */
+.si-checks {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.si-checks li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.si-checks small {
+  display: block;
+  color: #8f2b26;
+}
+
+.si-check-ok > span:first-child {
+  color: #2f7a4a;
+  font-weight: 800;
+}
+
+.si-check-no > span:first-child {
+  color: #c0453f;
+  font-weight: 800;
+}

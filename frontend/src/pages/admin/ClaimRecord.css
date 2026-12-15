@@ -1,0 +1,31 @@
+/* Stage 5: the read-only claim record and policy page */
+.cr-record { display: flex; flex-direction: column; gap: 18px; }
+.crr-pots { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.crr-pot { background: rgba(255, 255, 255, 0.7); border-radius: 12px; padding: 10px 12px; }
+.crr-pot b { display: block; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: #6b4fa0; }
+.crr-pot div { display: flex; justify-content: space-between; gap: 10px; padding-top: 4px; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.crr-neg { color: #b23a34; }
+.crr-history { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.crr-history li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; font-size: 0.85rem; }
+.crr-history li span:first-child { color: #544d62; font-variant-numeric: tabular-nums; }
+.crr-term { padding: 12px 0; border-top: 1px solid rgba(42, 36, 56, 0.12); }
+.crr-term:first-of-type { border-top: 0; padding-top: 0; }
+.crr-term h4 { margin: 0 0 8px; font-size: 0.95rem; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.crr-rowlink { cursor: pointer; }
+.crr-rowlink:hover td { background: rgba(255, 255, 255, 0.85); }
+
+/* Stage 6: the terms list picks which term's coverages are shown; changes at renewal are marked. */
+.crr-termbtn {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; width: 100%;
+  padding: 9px 10px; border: 0; border-top: 1px solid rgba(42, 36, 56, 0.12); border-radius: 0;
+  background: transparent; color: #202124; font: inherit; font-size: 0.9rem; text-align: left; cursor: pointer;
+}
+.crr-termbtn:first-of-type { border-top: 0; }
+.crr-termbtn:hover { background: rgba(255, 255, 255, 0.45); }
+.crr-termbtn[aria-pressed='true'] { background: rgba(255, 255, 255, 0.85); border-radius: 10px; box-shadow: inset 3px 0 0 #6b4fa0; }
+.crr-termbtn .cs-second { display: inline; }
+.crr-termprem { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+.crr-changed {
+  display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+  background: #fdf0db; color: #7a4a0b; font-size: 10.5px; font-weight: 800; white-space: nowrap;
+}

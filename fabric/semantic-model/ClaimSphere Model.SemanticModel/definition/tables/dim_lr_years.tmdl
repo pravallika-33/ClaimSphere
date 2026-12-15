@@ -1,0 +1,19 @@
+/// Loss run: how many years back it looks.
+table dim_lr_years
+
+	column label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: label
+		sortByColumn: years
+
+	column years
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: years
+
+	partition dim_lr_years = entity
+		mode: directLake
+		source
+			entityName: dim_lr_years
+			expressionSource: 'DirectLake - lh_gold'

@@ -1,0 +1,43 @@
+{
+  "file": "sample-documents/intake/4-daniel-conflicting-documents/ioniq5-repair-estimate.pdf",
+  "readableText": true,
+  "layout": {
+    "shopName": "Northgate Collision Center",
+    "estimateNumber": "E-31255",
+    "estimateDate": "2026-10-05",
+    "customerName": "Daniel Kim",
+    "claimNumber": null,
+    "policyNumber": "PA05",
+    "vin": "KM8CS24K8RU000007",
+    "plate": "NJ-HI2407",
+    "vehicleYear": 2024,
+    "vehicleMake": "Hyundai",
+    "vehicleModel": "Ioniq 5",
+    "dateOfLoss": "2026-10-04",
+    "typeOfLoss": "Collision",
+    "pointOfImpact": "Front",
+    "total": 5750.00,
+    "lines": [
+      {
+        "description": "Front bumper cover and grille",
+        "category": "BodyExterior",
+        "amount": 2400.00
+      },
+      {
+        "description": "LED headlamp assembly, left",
+        "category": "Lighting",
+        "amount": 1500.00
+      },
+      {
+        "description": "Front radar calibration",
+        "category": "CalibrationElectronics",
+        "amount": 900.00
+      },
+      {
+        "description": "Refinish front bumper",
+        "category": "PaintRefinish",
+        "amount": 950.00
+      }
+    ]
+  }
+}

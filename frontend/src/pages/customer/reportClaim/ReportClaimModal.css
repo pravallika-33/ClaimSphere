@@ -1,0 +1,656 @@
+.report-claim-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(32, 33, 36, 0.4);
+  backdrop-filter: blur(2px);
+  padding: 16px;
+}
+
+.report-claim-modal {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+}
+
+.report-claim-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  border: none;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.report-claim-close:hover {
+  opacity: 1;
+  color: var(--color-text);
+}
+
+.report-claim-modal h2 {
+  margin-bottom: 20px;
+}
+
+.report-claim-body {
+  overflow-y: auto;
+  padding-right: 4px;
+  margin-bottom: 20px;
+}
+
+.report-claim-question {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+
+.report-claim-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Step 1 — Vehicle & Policy */
+
+.report-claim-policy-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.report-claim-policy-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.report-claim-policy-option input {
+  width: auto;
+}
+
+.report-claim-policy-option-selected {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.report-claim-policy-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.report-claim-policy-vehicle {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.report-claim-policy-number {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+/* Step 2 — Incident */
+
+/* Blocking problem with the incident (e.g. date outside the policy period). */
+.report-claim-block-notice {
+  margin-top: 16px;
+  border: 1px solid #f5b5b5;
+  background-color: #fdecec;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+/* Address field that doesn't meet its rule, and the message under it. */
+.report-claim-input-invalid,
+.report-claim-input-invalid:focus {
+  border-color: #dc2626;
+  outline-color: #dc2626;
+}
+
+.report-claim-field-error {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+/* What happened? — one line per fact: checkbox, fact, and the coverage that handles it
+   (with deductible and limit once ticked). */
+
+.report-claim-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  border: 1px solid #e6e0ec;
+  border-radius: 14px;
+}
+
+.report-claim-facts li + li {
+  border-top: 1px solid #eee8f2;
+}
+
+/* Overrides the global stacked label: everything sits on one row. */
+.report-claim-fact {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 13px 16px;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.report-claim-fact:hover {
+  background: #faf6fc;
+}
+
+.report-claim-fact input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+}
+
+.report-claim-fact-on .report-claim-fact-label {
+  font-weight: 700;
+}
+
+.report-claim-fact-coverage {
+  text-align: right;
+  font-size: 0.8rem;
+  color: #544d62;
+}
+
+.report-claim-fact-hint {
+  font-weight: 600;
+  color: #7a7286;
+}
+
+.report-claim-fact-included {
+  font-weight: 800;
+  color: #1f5c37;
+}
+
+.report-claim-fact-missing {
+  font-weight: 800;
+  color: #9a3412;
+}
+
+.report-claim-fact-review {
+  font-weight: 800;
+  color: #5b3f8f;
+}
+
+.report-claim-fact-note {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  background: #fdf8ef;
+  border: 1px solid #f1d9a8;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #6b3a07;
+}
+
+@media (max-width: 640px) {
+  .report-claim-fact {
+    grid-template-columns: 22px minmax(0, 1fr);
+  }
+
+  .report-claim-fact-coverage {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+.report-claim-eligibility-panel {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+.report-claim-eligibility-panel h4 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+  margin: 0 0 12px;
+}
+
+.report-claim-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.report-claim-check-pass {
+  color: var(--color-success);
+}
+
+.report-claim-check-fail {
+  color: var(--color-error);
+}
+
+.report-claim-check-message {
+  margin: 2px 0 0 20px;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.report-claim-eligibility-result-ok {
+  font-weight: 700;
+  color: var(--color-success);
+  margin: 0 0 4px;
+}
+
+.report-claim-eligibility-result-blocked {
+  font-weight: 700;
+  color: var(--color-error);
+  margin: 0 0 4px;
+}
+
+/* Step 4 — Details */
+
+.report-claim-context-block {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  margin-bottom: 18px;
+}
+
+.report-claim-context-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+}
+
+.report-claim-context-value {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.report-claim-context-sub {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+/* Step 5 — Documents */
+
+.report-claim-block-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.report-claim-block-heading-row h3 {
+  margin-bottom: 0;
+}
+
+.report-claim-add-doc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.report-claim-add-doc-btn:hover {
+  opacity: 1;
+  background-color: var(--color-primary-light);
+}
+
+.report-claim-add-doc-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.report-claim-document-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.report-claim-document-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+}
+
+.report-claim-document-row span:first-child {
+  flex: 1;
+  font-weight: 600;
+}
+
+.report-claim-remove-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-error);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.report-claim-add-document-form {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 360px;
+}
+
+/* Step 6 — Review */
+
+.report-claim-review-section {
+  padding: 16px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.report-claim-review-section:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.report-claim-review-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.report-claim-review-heading h4 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.report-claim-edit-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.report-claim-review-coverage {
+  padding: 8px 0;
+}
+
+.report-claim-review-coverage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.report-claim-review-coverage-name {
+  font-weight: 600;
+}
+
+.report-claim-disclaimer {
+  margin-top: 10px;
+}
+
+/* Success screen */
+
+.report-claim-success,
+.report-claim-resume {
+  text-align: center;
+  max-width: 420px;
+}
+
+.report-claim-success-number {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 8px 0;
+}
+
+.report-claim-success-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+@media (max-width: 560px) {
+  .report-claim-modal {
+    padding: 20px;
+  }
+}
+
+/* Combined Step 1 — divide the stacked sub-sections visually */
+
+.report-claim-step1-sections > * + * {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Address autocomplete */
+
+.report-claim-address-field {
+  position: relative;
+}
+
+.report-claim-address-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hover);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.report-claim-address-suggestions li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.report-claim-address-suggestions button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text);
+  background: none;
+  border: none;
+  border-radius: 0;
+}
+
+.report-claim-address-suggestions button:hover {
+  opacity: 1;
+  background-color: var(--color-primary-light);
+}
+
+/* Draft could not be created/saved: explain and offer a retry instead of failing silently. */
+.report-claim-draft-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: #fde8e8;
+  color: var(--color-error);
+  font-size: 0.9rem;
+}
+
+.report-claim-draft-error button {
+  flex-shrink: 0;
+}
+
+/* Close panel — "Save and finish later" / "Keep editing" / "Discard claim" */
+
+.report-claim-leave {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.report-claim-leave-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  background-color: var(--color-primary-light);
+  border-radius: var(--radius-lg);
+}
+
+.report-claim-leave-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.report-claim-leave-text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.report-claim-leave-summary {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.report-claim-leave-summary strong {
+  color: var(--color-text);
+}
+
+.report-claim-leave-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.report-claim-leave-spacer {
+  flex: 1;
+}
+
+button.report-claim-leave-discard {
+  background: none;
+  color: #b91c1c;
+  padding: 10px 4px;
+  text-decoration: underline;
+}
+
+/* Home claims (LOB Phase 4b): yes / no choices and single checkboxes */
+
+.report-claim-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  border: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+.report-claim-choice-row legend {
+  width: 100%;
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.report-claim-choice-row label,
+.report-claim-checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.report-claim-checkbox {
+  margin-bottom: 12px;
+}
+
+.report-claim-choice-row input,
+.report-claim-checkbox input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+}
+
+.report-claim-fact-since {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0 16px 13px 50px;
+  font-size: 0.85rem;
+  flex-direction: row;
+}

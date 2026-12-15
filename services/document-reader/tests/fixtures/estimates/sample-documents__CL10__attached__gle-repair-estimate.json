@@ -1,0 +1,43 @@
+{
+  "file": "sample-documents/CL10/attached/gle-repair-estimate.pdf",
+  "readableText": true,
+  "layout": {
+    "shopName": "Northgate Collision Center",
+    "estimateNumber": "E-31102",
+    "estimateDate": "2026-09-22",
+    "customerName": "Elena Garcia",
+    "claimNumber": "CL10",
+    "policyNumber": "PA04",
+    "vin": "4JGCS25E6SB000006",
+    "plate": "NJ-MG2506",
+    "vehicleYear": 2025,
+    "vehicleMake": "Mercedes-Benz",
+    "vehicleModel": "GLE",
+    "dateOfLoss": "2026-09-20",
+    "typeOfLoss": "Vandalism",
+    "pointOfImpact": "Left side (driver)",
+    "total": 6100.00,
+    "lines": [
+      {
+        "description": "Door panel repair, both driver-side doors (keyed)",
+        "category": "BodyExterior",
+        "amount": 2200.00
+      },
+      {
+        "description": "Refinish two doors",
+        "category": "PaintRefinish",
+        "amount": 3400.00
+      },
+      {
+        "description": "Side mirror glass, driver",
+        "category": "Glass",
+        "amount": 350.00
+      },
+      {
+        "description": "Oil change and filter",
+        "category": "Other",
+        "amount": 150.00
+      }
+    ]
+  }
+}

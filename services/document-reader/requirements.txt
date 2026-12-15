@@ -1,0 +1,5 @@
+# What the service needs to run.
+fastapi==0.168.1
+uvicorn[standard]==0.57.0
+pypdf==7.4.0
+httpx2==2.18.1

@@ -1,0 +1,29 @@
+/// Money paid so far today, every 5 minutes. Read live from eh_live on every refresh.
+table PaidRunning
+
+	measure 'Paid to date' = SUM ( PaidRunning[paidToDate] )
+		formatString: $#,0
+		displayFolder: 3 Money out
+
+	column slotNJ
+		dataType: dateTime
+		sourceColumn: slotNJ
+		summarizeBy: none
+
+	column segmentKey
+		dataType: string
+		sourceColumn: segmentKey
+		summarizeBy: none
+
+	column paidToDate
+		dataType: double
+		sourceColumn: paidToDate
+		summarizeBy: none
+
+	partition PaidRunning = m
+		mode: directQuery
+		source =
+				let
+				    Source = AzureDataExplorer.Contents("https://trd-e3r2xvjmme2291stgg.z3.kusto.fabric.microsoft.com", "eh_live", "PbiPaidRunningToday()", [MaxRows=null, MaxSize=null, NoTruncate=null, AdditionalSetStatements=null])
+				in
+				    Source

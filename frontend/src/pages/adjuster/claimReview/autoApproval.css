@@ -1,0 +1,10 @@
+/* Automatic approval (Decision tab, Claims list). */
+.aa-box { border-radius: 14px; padding: 14px 16px; display: grid; gap: 10px; margin-bottom: 16px; }
+.aa-approved { background: rgba(223, 241, 229, 0.85); border-left: 4px solid #2f7a4a; }
+.aa-not { background: rgba(255, 255, 255, 0.7); border-left: 4px solid #b9761f; }
+.aa-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; }
+.aa-checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 6px; }
+.aa-checks small { display: block; color: #6b6478; font-size: 12px; }
+.aa-yes { color: #2f7a4a; font-weight: 800; }
+.aa-no { color: #c0453f; font-weight: 800; }
+.aa-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 2px 8px; background: #dff1e5; color: #2f7a4a; white-space: nowrap; }
