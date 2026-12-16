@@ -21,7 +21,7 @@
 - Document AI only summarises/extracts; it never decides eligibility, amounts or approval.
 - Never read or print .env files or secrets in appsettings*.json.
 - Do not commit, push, merge or deploy without explicit approval.
-- Project background: PROJECT_GUIDE.md and CURRENT_PROJECT_STATUS.md.
+- Project background: README.md and docs/ (CONCEPTS.md, CODE_FLOW.md, FOLDER_STRUCTURE.md).
 
 ## Agents
 architect, developer, tester and reviewer live in .claude/agents/.

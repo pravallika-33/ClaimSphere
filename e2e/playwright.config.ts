@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
 // Assumes the normal dev stack (SQL Server, `dotnet run`, `npm run dev`) is already
-// running per the repo's PROJECT_GUIDE.md — this config doesn't try to orchestrate
+// running per the repo's README.md — this config doesn't try to orchestrate
 // three separate processes/languages itself. See e2e/README.md.
 export default defineConfig({
   testDir: './tests',
