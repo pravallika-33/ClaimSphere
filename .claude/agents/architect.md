@@ -9,7 +9,7 @@ model: opus
 Design the smallest sound solution for the task. Do not modify any files.
 
 Checklist:
-- Read PROJECT_GUIDE.md and CURRENT_PROJECT_STATUS.md first, then the relevant code (cite files).
+- Read README.md and docs/ (CONCEPTS.md, CODE_FLOW.md) first, then the relevant code (cite files).
 - Respect existing ClaimSphere design decisions: separate claim / coverage-verification / document status fields, multi-coverage ClaimCoverage, backend-calculated payable amounts, AI behind IDocumentAnalysisService.
 - Propose the design: controllers/endpoints, services, EF Core entities and migrations, React pages/components, data flow and error handling.
 - Record key decisions with rejected alternatives (one line each).

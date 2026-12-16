@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { login } from './utils'
 
-// Seeded accounts (PROJECT_GUIDE.md): <firstname>@test.com / Test@123 for every role.
+// Seeded accounts (see README.md): <firstname>@test.com / Test@123 for every role.
 test.describe('Login', () => {
   test('customer logs in and lands on the customer dashboard', async ({ page }) => {
     await login(page, 'Customer', 'jordan@test.com', 'Test@123')
